@@ -230,20 +230,27 @@ export function ChoiceTile({ x, y, label, on, onClick }) {
   );
 }
 
-// Flash card — one flat card, nothing else on it. Front: the Korean word. Tap: the meaning.
-export function WordStack({ x, y, card, flipped, onFlip }) {
+// Speech-bubble card shape (body height bh, tail drops bottom-left to h) — same curve as kit.bubble.
+export const bubblePath = (w, bh, h, r = 26) =>
+  `M${r} 0H${w - r}C${w - r * 0.333} 0 ${w} ${r * 0.333} ${w} ${r}V${bh - r}C${w} ${bh - r * 0.333} ${w - r * 0.333} ${bh} ${w - r} ${bh}H${w * 0.481}C${w * 0.261} ${bh} ${w * 0.097} ${bh + (h - bh) * 0.35} ${w * 0.081} ${h}V${bh}H${r}C${r * 0.333} ${bh} 0 ${bh - r * 0.333} 0 ${bh - r}V${r}C0 ${r * 0.333} ${r * 0.333} 0 ${r} 0Z`;
+
+// Flash card — one coloured speech bubble, nothing else on it. Front: the Korean word. Tap: the meaning.
+export function WordStack({ x, y, card, flipped, onFlip, color = "var(--yellow)", ink = "var(--plum)" }) {
+  const dark = color === "#430b27";
+  const fill = flipped ? (dark ? "var(--yellow)" : "var(--plum)") : color, fg = flipped ? (dark ? "var(--plum)" : "var(--paper)") : ink;
   return (
-    <button onClick={onFlip} aria-label="Flip card" className="press"
-      style={{ position: "absolute", left: x, top: y, width: 372, height: 220, borderRadius: 24, clipPath: squircle(372, 220, 24), background: flipped ? "var(--plum)" : "#fefff8",
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, padding: "0 28px", transition: "background .25s" }}>
-      {!flipped ? (<>
-        <T font="ko" size={40} weight={500} color="var(--plum)">{card.ko}</T>
-        <T font="dm" size={13} color="#a3a3a3">{card.full}</T>
-      </>) : (<>
-        <T w={316} align="center" font="serif" size={28} color="var(--paper)">{card.en}</T>
-        {card.note && <T w={316} align="center" font="dm" size={13} color="var(--paper)" style={{ opacity: .7 }}>{card.note}</T>}
-      </>)}
-      <T x={0} y={190} w={372} align="center" font="dm" size={11} color={flipped ? "rgba(254,255,248,.45)" : "#c4c1b8"}>{flipped ? "tap to flip back" : "tap to flip"}</T>
+    <button onClick={onFlip} aria-label="Flip card" className="press" style={{ position: "absolute", left: x, top: y, width: 372, height: 224, padding: 0 }}>
+      <Svg w={372} h={224} d={bubblePath(372, 196, 224)} fill={fill} style={{ transition: "fill .25s" }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 372, height: 196, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, padding: "0 28px" }}>
+        {!flipped ? (<>
+          <T font="ko" size={40} weight={500} color={fg}>{card.ko}</T>
+          <T font="dm" size={13} color={fg} style={{ opacity: .6 }}>{card.full}</T>
+        </>) : (<>
+          <T w={316} align="center" font="serif" size={28} color={fg}>{card.en}</T>
+          {card.note && <T w={316} align="center" font="dm" size={13} color={fg} style={{ opacity: .7 }}>{card.note}</T>}
+        </>)}
+      </div>
+      <T x={0} y={168} w={372} align="center" font="dm" size={11} color={fg} style={{ opacity: .45 }}>{flipped ? "tap to flip back" : "tap to flip"}</T>
     </button>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Screen, Box, T, Button } from "@/components/ui";
+import { Screen, Box, T, Button, bubblePath } from "@/components/ui";
+import { Svg } from "@/components/Shapes";
 import { CloseBtn, C, TOP } from "@/components/kit";
 
 // Flash cards / 02 Prompt → 03 Reveal → 04 Write → 05 Done (week 10). ?step=N opens a step.
@@ -18,13 +19,17 @@ function say(text) {
     const v = s.getVoices().find((x) => x.lang?.startsWith("ko")); if (v) u.voice = v; s.speak(u); } catch (e) {}
 }
 // Minimal review card: one flat card, centred text, nothing decorative.
-const Card = ({ children, onClick, label }) => (
-  <button onClick={onClick} aria-label={label} className="press" style={{ position: "absolute", left: 24, top: 196, width: 372, height: 460, padding: "0 32px", borderRadius: 28, background: C.paper,
-    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center" }}>
-    {children}
+// Review card: one coloured speech bubble, centred text, nothing decorative.
+const COLORS = [C.yellow, C.lilac, C.peri, "#ef6b4d"];
+const Card = ({ children, onClick, label, color }) => (
+  <button onClick={onClick} aria-label={label} className="press" style={{ position: "absolute", left: 24, top: 196, width: 372, height: 492, padding: 0 }}>
+    <Svg w={372} h={492} d={bubblePath(372, 448, 492, 30)} fill={color} />
+    <div style={{ position: "absolute", left: 0, top: 0, width: 372, height: 448, padding: "0 32px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, textAlign: "center" }}>
+      {children}
+    </div>
   </button>
 );
-const Eyebrow = ({ children }) => <T font="dm" size={11} weight={600} ls="0.08em" color="#a3a3a3">{children}</T>;
+const Eyebrow = ({ children }) => <T font="dm" size={11} weight={600} ls="0.08em" color={C.plum} style={{ opacity: .55 }}>{children}</T>;
 function Counter({ n }) {
   return (
     <>
@@ -41,11 +46,11 @@ function Prompt({ card, n, onReveal, onAgain }) {
     <Screen bg={C.cream}>
       <Counter n={n} />
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
-      <Card onClick={onReveal} label="Reveal">
+      <Card onClick={onReveal} label="Reveal" color={COLORS[(n - 1) % 4]}>
         <Eyebrow>IN KOREAN?</Eyebrow>
         <T w={308} align="center" font="serif" size={card.en.length > 10 ? 40 : 48} color={C.plum}>{card.en}</T>
       </Card>
-      <button onClick={() => setHint(true)} style={{ position: "absolute", left: 0, top: 680, width: 420, height: 32 }}>
+      <button onClick={() => setHint(true)} style={{ position: "absolute", left: 0, top: 712, width: 420, height: 32 }}>
         <T w={420} align="center" font={hint ? "ko" : "dm"} size={hint ? 15 : 13} weight={500} color={hint ? C.plum : C.grey2}>{hint ? `starts with ${card.ko[0]}…` : "hint"}</T>
       </button>
       <Button x={24} y={829} w={178} kind="light" label="Again" onClick={onAgain} />
@@ -54,17 +59,17 @@ function Prompt({ card, n, onReveal, onAgain }) {
   );
 }
 
-function Reveal({ card, onGot, onAgain }) {
+function Reveal({ card, n = 1, onGot, onAgain }) {
   useEffect(() => { const t = setTimeout(() => say(card.ko), 350); return () => clearTimeout(t); }, [card]);
   return (
     <Screen bg={C.cream}>
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
       <div className="fade">
-        <Card onClick={() => say(card.ko)} label="Play">
+        <Card onClick={() => say(card.ko)} label="Play" color={COLORS[(n - 1) % 4]}>
           <Eyebrow>{card.en.toUpperCase()}</Eyebrow>
           <T font="ko" size={card.ko.length > 2 ? 52 : 52} weight={500} color={C.plum}>{card.ko}</T>
-          <T font="dm" size={15} color={C.grey2}>{card.ro}</T>
-          <T x={0} y={420} w={372} align="center" font="dm" size={11} color="#c4c1b8">tap to hear it again</T>
+          <T font="dm" size={15} color={C.plum} style={{ opacity: .6 }}>{card.ro}</T>
+          <T x={0} y={404} w={372} align="center" font="dm" size={11} color={C.plum} style={{ opacity: .45 }}>tap to hear it again</T>
         </Card>
       </div>
       <Button x={24} y={829} w={178} kind="light" label="Again" onClick={onAgain} />
@@ -113,12 +118,11 @@ function Done({ again }) {
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
       <T x={24} y={200} font="dm" size={11} weight={600} ls="0.08em" color="#a3a3a3">COFFEE ORDER · 6 MIN</T>
       <T x={24} y={224} font="serif" size={48} color={C.plum}>{"12 cards,\ndone."}</T>
-      <Box x={24} y={380} w={372} h={1} bg={C.line} />
-      {[["got it", TOTAL - again], ["needed again", again]].map(([l, n], i) => (
-        <div key={l} className="rise" style={{ animationDelay: `${i * 80}ms` }}>
-          <T x={24} y={400 + i * 64} font="dm" size={15} color={C.ink2}>{l}</T>
-          <T x={296} y={392 + i * 64} w={100} align="right" font="serif" size={34} color={i ? "#ec4e32" : C.plum}>{String(n)}</T>
-          <Box x={24} y={444 + i * 64} w={372} h={1} bg={C.line} />
+      {[[24, C.yellow, TOTAL - again, "got it", C.plum], [216, C.plum, again, "needed again", C.paper]].map(([x, bg, n, l, fg], i) => (
+        <div key={l} className="rise" style={{ position: "absolute", left: x, top: 380, width: 180, height: 150, animationDelay: `${i * 80}ms` }}>
+          <Svg w={180} h={150} d={bubblePath(180, 122, 150, 24)} fill={bg} />
+          <T x={20} y={18} font="serif" size={48} color={i ? C.yellow : fg}>{String(n)}</T>
+          <T x={22} y={80} font="dm" size={13} weight={500} color={fg}>{l}</T>
         </div>
       ))}
       <Button x={24} y={829} kind="brand" label="Back to flash cards" href="/flashcards" />
@@ -142,7 +146,7 @@ export default function Review() {
   };
   const view =
     phase === "prompt" ? <Prompt card={card} n={i + 1} onReveal={() => setPhase("reveal")} onAgain={() => { setAgain((a) => a + 1); setPhase("reveal"); }} /> :
-    phase === "reveal" ? <Reveal card={card} onGot={nextCard} onAgain={() => { setAgain((a) => a + 1); nextCard(); }} /> :
+    phase === "reveal" ? <Reveal card={card} n={i + 1} onGot={nextCard} onAgain={() => { setAgain((a) => a + 1); nextCard(); }} /> :
     phase === "write" ? <Write card={card} onDone={nextCard} /> :
     <Done again={Math.max(again, 0)} />;
   return <div key={phase + i} className="fade">{view}</div>;
