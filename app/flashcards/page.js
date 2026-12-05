@@ -25,10 +25,12 @@ export default function FlashCards() {
       <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <T x={26} y={150} font="serif" size={44} lh="56px" color="#2a2a28">flash cards</T>
       <Link href="/flashcards/review">
-        <Box x={22} y={222} w={376} h={68} r={34} bg="#e1ded1" />
-        <T x={46} y={235} font="serif" size={26} lh="35px" color="#430b27">12 due today</T>
-        <Box x={339} y={232} w={48} h={48} r={24} bg="#430b27" />
-        <T x={339} y={241} w={48} font="dm" size={22} weight={500} lh="29px" align="center" color="#fefff8">→</T>
+        <div style={{ position: "absolute", left: 22, top: 222, width: 376, height: 68, borderRadius: 34, background: "#e1ded1", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 10px 0 26px" }}>
+          <T font="serif" size={26} lh="26px" color="#430b27" style={{ position: "static", marginTop: -2 }}>12 due today</T>
+          <span style={{ width: 48, height: 48, borderRadius: 24, background: "#430b27", display: "grid", placeItems: "center" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fefff8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
       </Link>
       {DECKS.map((d, i) => (
         <div key={i}>

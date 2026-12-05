@@ -38,7 +38,7 @@ function PhoneFrame({ children }) {
   }, []);
 
   return (
-    <main className="stage" style={fit.framed ? { background: "#1d1c1b", paddingLeft: 260 } : { background: "#f7f6f2", height: fit.screenH, placeItems: "start center" }}>
+    <main className="stage" style={fit.framed ? { background: "#1d1c1b", paddingLeft: 260 } : { background: "#f7f6f2", position: "fixed", inset: 0, height: "auto", overflow: "hidden", placeItems: "start center" }}>
       {fit.framed && <Shortcuts />}
       {/* Desktop: iOS-style corners — radius 30, 100% corner smoothing */}
       <div className="phone" style={{ zoom: fit.zoom, height: fit.height,

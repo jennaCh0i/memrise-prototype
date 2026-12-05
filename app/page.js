@@ -20,7 +20,7 @@ const HERO = {
   pharmacy: { name: "Pharmacy", src: "/images/hero-pharmacy.jpg", x: -81, top: "#7a7f79" },
   "airport\ncheck-in": { name: "Airport", src: "/images/hero-airport.jpg", x: -41, top: "#403623" },
   "dinner\nparty": { name: "Dinner party", src: "/images/hero-dinner-party.jpg", x: -41, top: "#5e4642" },
-  "hair\nsalon": { name: "Hair salon", src: "/images/hero-hair-salon.jpg", x: -41, top: "#c6bfbe" },
+  "hair\nsalon": { name: "Hair salon", src: "/images/hero-hair-salon.jpg", x: -41, top: "#b19e8b" },
   "phone\nplan": { name: "Phone plan", src: "/images/hero-phone-plan.jpg", x: -41, top: "#7e5c40" },
   "money\nexchange": { name: "Money exchange", src: "/images/hero-money-exchange.jpg", x: -41, top: "#c6b8ac" },
   "doctor's\nvisit": { name: "Doctor's visit", src: "/images/hero-doctors-visit.jpg", x: -41, top: "#425052" },

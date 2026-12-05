@@ -23,7 +23,7 @@ export default function Community() {
       <T x={44} y={268} font="serif" size={26} lh={26} color="#1f1d1c">Korean speaking room</T>
       {[ME, P2, P3].map((s, i) => <Avatar key={i} x={44 + i * 22} y={326} size={34} src={s} />)}
       <T x={134} y={334} font="dm" size={14} lh={17} color="#8a857e">13 learners</T>
-      <Button x={273} y={323} small kind="brand" label="Join" href="/community/live" />
+      <Button x={306} y={323} small kind="brand" label="Join" href="/community/live" />
 
       <T x={24} y={450} font="dm" size={13} weight={500} lh={16} color="#8a857e">Questions</T>
       {QS.map((q) => (
