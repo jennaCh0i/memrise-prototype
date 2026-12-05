@@ -19,6 +19,16 @@ const HERO = {
   "T-money\ntop-up": { name: "T-money", src: "/images/hero-tmoney.jpg", x: -41, top: "#919592" },
   pharmacy: { name: "Pharmacy", src: "/images/hero-pharmacy.jpg", x: -81, top: "#7a7f79" },
   "airport\ncheck-in": { name: "Airport", src: "/images/hero-airport.jpg", x: -41, top: "#403623" },
+  "dinner\nparty": { name: "Dinner party", src: "/images/hero-dinner-party.jpg", x: -41, top: "#5e4642" },
+  "hair\nsalon": { name: "Hair salon", src: "/images/hero-hair-salon.jpg", x: -41, top: "#c6bfbe" },
+  "phone\nplan": { name: "Phone plan", src: "/images/hero-phone-plan.jpg", x: -41, top: "#7e5c40" },
+  "money\nexchange": { name: "Money exchange", src: "/images/hero-money-exchange.jpg", x: -41, top: "#c6b8ac" },
+  "doctor's\nvisit": { name: "Doctor's visit", src: "/images/hero-doctors-visit.jpg", x: -41, top: "#425052" },
+  takeout: { name: "Takeout", src: "/images/hero-takeout.jpg", x: -41, top: "#8b7b6a" },
+  "taxi\nride": { name: "Taxi ride", src: "/images/hero-taxi-ride.jpg", x: -41, top: "#4c343a" },
+  "museum\ntickets": { name: "Museum tickets", src: "/images/hero-museum-tickets.jpg", x: -41, top: "#b6b1a7" },
+  "hotel\ncheck-in": { name: "Hotel check-in", src: "/images/hero-hotel-check-in.jpg", x: -41, top: "#5d5650" },
+  "asking for\ndirections": { name: "Asking for directions", src: "/images/hero-asking-for-directions.jpg", x: -41, top: "#f7f7f9" },
 };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const LESSONS = [
