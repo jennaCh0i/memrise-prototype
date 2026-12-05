@@ -20,6 +20,7 @@ function say(text) {
 }
 // Minimal review card: one flat card, centred text, nothing decorative.
 // Review card: one coloured speech bubble, centred text, nothing decorative.
+const COLORS = [C.yellow, C.lilac, C.peri, "#ef6b4d"];
 const Card = ({ children, onClick, label, color }) => (
   <button onClick={onClick} aria-label={label} className="press" style={{ position: "absolute", left: 24, top: 196, width: 372, height: 492, padding: 0 }}>
     <Svg w={372} h={492} d={bubblePath(372, 448, 492, 30)} fill={color} />
@@ -45,7 +46,7 @@ function Prompt({ card, n, onReveal, onAgain }) {
     <Screen bg={C.cream}>
       <Counter n={n} />
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
-      <Card onClick={onReveal} label="Reveal" color={C.warm}>
+      <Card onClick={onReveal} label="Reveal" color={COLORS[(n - 1) % 4]}>
         <Eyebrow>IN KOREAN?</Eyebrow>
         <T w={308} align="center" font="serif" size={card.en.length > 10 ? 40 : 48} color={C.plum}>{card.en}</T>
       </Card>
@@ -64,7 +65,7 @@ function Reveal({ card, n = 1, onGot, onAgain }) {
     <Screen bg={C.cream}>
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
       <div className="fade">
-        <Card onClick={() => say(card.ko)} label="Play" color={C.warm}>
+        <Card onClick={() => say(card.ko)} label="Play" color={COLORS[(n - 1) % 4]}>
           <Eyebrow>{card.en.toUpperCase()}</Eyebrow>
           <T font="ko" size={card.ko.length > 2 ? 52 : 52} weight={500} color={C.plum}>{card.ko}</T>
           <T font="dm" size={15} color={C.plum} style={{ opacity: .6 }}>{card.ro}</T>
@@ -117,10 +118,10 @@ function Done({ again }) {
       <CloseBtn href="/flashcards" x={356} y={TOP - 4} bg={C.soft} />
       <T x={24} y={200} font="dm" size={11} weight={600} ls="0.08em" color="#a3a3a3">COFFEE ORDER · 6 MIN</T>
       <T x={24} y={224} font="serif" size={48} color={C.plum}>{"12 cards,\ndone."}</T>
-      {[[24, C.warm, TOTAL - again, "got it", C.plum], [216, C.plum, again, "needed again", C.paper]].map(([x, bg, n, l, fg], i) => (
+      {[[24, C.yellow, TOTAL - again, "got it", C.plum], [216, C.plum, again, "needed again", C.paper]].map(([x, bg, n, l, fg], i) => (
         <div key={l} className="rise" style={{ position: "absolute", left: x, top: 380, width: 180, height: 150, animationDelay: `${i * 80}ms` }}>
           <Svg w={180} h={150} d={bubblePath(180, 122, 150, 24)} fill={bg} />
-          <T x={20} y={18} font="serif" size={48} color={fg}>{String(n)}</T>
+          <T x={20} y={18} font="serif" size={48} color={i ? C.yellow : fg}>{String(n)}</T>
           <T x={22} y={80} font="dm" size={13} weight={500} color={fg}>{l}</T>
         </div>
       ))}
