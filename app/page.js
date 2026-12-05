@@ -10,13 +10,14 @@ import { LESSONS as BASE, TODAY } from "@/lib/lessons";
 // "day N" and big title above switch to that lesson. Tap a tile to jump to it; tap the
 // selected tile again to open the lesson (where there is one).
 const HERO = {
-  "subway\nride": { name: "Subway ride", src: "/images/hero-subway.jpg", x: -41 },
-  "convenience\nstore": { name: "Convenience store", src: "/images/hero-convenience.jpg", x: -41 },
-  "street\nfood": { name: "Street food", src: "/images/hero-streetfood.jpg", x: -41 },
-  "coffee\norder": { name: "Coffee order", src: "/images/barista.jpg", x: -41 },
-  "T-money\ntop-up": { name: "T-money", src: "/images/hero-tmoney.jpg", x: -41 },
-  pharmacy: { name: "Pharmacy", src: "/images/hero-pharmacy.jpg", x: -81 },
-  "airport\ncheck-in": { name: "Airport", src: "/images/hero-airport.jpg", x: -41 },
+  // top = average colour at the top of each photo (for the iPhone status-bar fade)
+  "subway\nride": { name: "Subway ride", src: "/images/hero-subway.jpg", x: -41, top: "#637a68" },
+  "convenience\nstore": { name: "Convenience store", src: "/images/hero-convenience.jpg", x: -41, top: "#ccbda2" },
+  "street\nfood": { name: "Street food", src: "/images/hero-streetfood.jpg", x: -41, top: "#918987" },
+  "coffee\norder": { name: "Coffee order", src: "/images/barista.jpg", x: -41, top: "#dbd0cb" },
+  "T-money\ntop-up": { name: "T-money", src: "/images/hero-tmoney.jpg", x: -41, top: "#919592" },
+  pharmacy: { name: "Pharmacy", src: "/images/hero-pharmacy.jpg", x: -81, top: "#7a7f79" },
+  "airport\ncheck-in": { name: "Airport", src: "/images/hero-airport.jpg", x: -41, top: "#403623" },
 };
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const LESSONS = [
@@ -57,7 +58,7 @@ export default function Lessons() {
   const titleSize = name.length > 14 ? 40 : 50;
 
   return (
-    <Screen bg="#f7f6f2" nav="Lessons">
+    <Screen bg="#f7f6f2" top={cur.hero.top || (cur.special ? "#b1c2fa" : "#6b2a49")} nav="Lessons">
       {/* hero */}
       <div key={sel} className="fade">
         {cur.hero.src ? (

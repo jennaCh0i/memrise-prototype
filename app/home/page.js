@@ -85,7 +85,7 @@ export default function Home() {
   const seoul = useSeoulTime();
   const [left, setLeft] = useState(DAYS_LEFT_TODAY);
   return (
-    <Screen bg="#f7f6f2" nav="Home" height={1349}>
+    <Screen bg="#f7f6f2" top="#FCDE54" nav="Home" height={1349}>
       {/* Header gradient from Figma ("Exclude"): #F7F8EA → #FFCF00, mostly yellow, lightening toward the top */}
       <Svg w={420} h={337} d={HOME_HEADER} fill="url(#homeHeaderGrad)">
         <defs>

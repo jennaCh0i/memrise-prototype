@@ -61,8 +61,22 @@ export const P3 = "/images/av-8d5254.jpg";
 
 // ---------- screen shell ----------
 
-export function Screen({ bg = "#f3f4ef", nav, height = 912, children, overlay }) {
-  const { height: ph } = usePhone();
+// `top` = the colour at the very top of the screen. On iPhone (iOS 26) the status-bar area gets a
+// soft fade in the *page* background colour, so we set the page background to match the screen's
+// top colour — otherwise a cream/white haze shows over the header.
+export function Screen({ bg = "#f3f4ef", top, nav, height = 912, children, overlay }) {
+  const { height: ph, framed } = usePhone();
+  const edge = top || bg;
+  useEffect(() => {
+    if (typeof window === "undefined" || framed !== false) return; // phones only (not the desktop view)
+    const m = edge.match(/^var\((--[\w-]+)\)$/);
+    const color = m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || "#f7f6f2" : edge;
+    document.documentElement.style.background = color;
+    document.body.style.background = color;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
+    meta.content = color;
+  }, [edge, framed]);
   return (
     <div style={{ position: "absolute", inset: 0, background: bg }}>
       <div className="scroll">

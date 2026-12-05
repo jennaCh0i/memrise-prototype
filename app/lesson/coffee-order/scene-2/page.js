@@ -78,7 +78,7 @@ function Listen({ next, back }) {
   const speaking = played > 0 && played < WAVE.length;
   const lit = played >= WAVE.length ? 3 : played > 16 ? 2 : played > 8 ? 1 : played > 0 ? 1 : 0; // words lit: 라떼 / 한 잔 / 주세요.
   return (
-    <Screen bg={PAPER}>
+    <Screen bg={PAPER} top="#dbd0cb">
       <Hero />
       <Svg x={0} y={291} w={420} h={474} d={curve(474)} fill={PAPER} />
       <Box x={0} y={760} w={420} h={152} bg={PAPER} />
@@ -127,7 +127,7 @@ function Speak({ next, back }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const done = lit >= 4 && !listening;
   return (
-    <Screen bg={PAPER}>
+    <Screen bg={PAPER} top="#dbd0cb">
       <Hero />
       <Svg x={0} y={291} w={420} h={474} d={curve(474)} fill={PLUM} />
       <Box x={0} y={600} w={420} h={312} bg={PLUM} />
@@ -171,7 +171,7 @@ function Build({ next, back }) {
     else setWrong(true);
   };
   return (
-    <Screen bg={PAPER}>
+    <Screen bg={PAPER} top="#dbd0cb">
       <Hero />
       <Svg x={0} y={202} w={420} h={570} d={curve(570)} fill={PAPER} />
       <Box x={0} y={760} w={420} h={152} bg={PAPER} />
@@ -211,7 +211,7 @@ function Slowly({ next, back }) {
   const [sel, setSel] = useState(1);
   const [rate, setRate] = useState(0.5);
   return (
-    <Screen bg={PLUM}>
+    <Screen bg={PLUM} top="#dbd0cb">
       <Hero />
       <Svg x={0} y={201} w={420} h={474} d={curve(474)} fill={PLUM} />
       <Box x={0} y={575} w={420} h={337} bg={PLUM} />
@@ -246,7 +246,7 @@ function Curveball({ next, back }) {
   const [wrong, setWrong] = useState(false);
   useEffect(() => { const t = setTimeout(() => say("드시고 가세요?", 0.8), 500); return () => clearTimeout(t); }, []);
   return (
-    <Screen bg={PAPER}>
+    <Screen bg={PAPER} top="#dbd0cb">
       <Hero />
       <Svg x={0} y={200} w={420} h={550} d={curve(550)} fill={PAPER} />
       <Box x={0} y={740} w={420} h={172} bg={PAPER} />

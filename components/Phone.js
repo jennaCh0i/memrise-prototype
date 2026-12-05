@@ -36,7 +36,7 @@ export default function Phone({ children }) {
       {/* Desktop: iOS-style corners — radius 30, 100% corner smoothing */}
       <div className="phone" style={{ zoom: fit.zoom, height: fit.height,
         ...(fit.framed ? { clipPath: `path('${getSvgPath({ width: 420, height: fit.height, cornerRadius: 30, cornerSmoothing: 1 })}')` } : {}) }}>
-        <Ctx.Provider value={{ height: fit.height }}>{children}</Ctx.Provider>
+        <Ctx.Provider value={{ height: fit.height, framed: fit.framed }}>{children}</Ctx.Provider>
       </div>
     </main>
   );

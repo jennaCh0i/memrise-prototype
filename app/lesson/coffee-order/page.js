@@ -19,7 +19,7 @@ const SCENES = [
 export default function SituationDetail() {
   const [toast, setToast] = useState(false);
   return (
-    <Screen bg="#f3f4ef">
+    <Screen bg="#f3f4ef" top="#e1d5d1">
       {/* week 10: photo + dark fade, title on the photo, cream curve below (exact Figma shape) */}
       <Photo x={-48} y={-166} w={516} h={774} src="/images/barista.jpg" />
       <Box x={0} y={125} w={420} h={481} style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.8) 100%)" }} />
