@@ -96,7 +96,7 @@ export default function Home() {
         </defs>
       </Svg>
       <Wordmark />
-      <Avatar x={348} y={90} size={49} src={ME} />
+      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <div style={{ position: "absolute", left: 26, top: 115, lineHeight: "112px", whiteSpace: "pre", color: "#2a2a28" }}>
         {left === 0 ? (
           <span style={{ fontFamily: "var(--serif)", ...type("serif", 80) }}>D-day</span>

@@ -13,7 +13,7 @@ export default function Community() {
   return (
     <Screen bg="#f7f6f2" nav="Community">
       <Wordmark />
-      <Avatar x={348} y={90} size={49} src={ME} />
+      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <T x={24} y={150} font="serif" size={40} lh={40} color="#1f1d1c">Community</T>
       <Segmented x={264} y={152} value="Talk" />
 
@@ -27,15 +27,15 @@ export default function Community() {
 
       <T x={24} y={450} font="dm" size={13} weight={500} lh={16} color="#8a857e">Questions</T>
       {QS.map((q) => (
-        <div key={q.y}>
+        <Link key={q.y} href="/community/question" style={{ display: "block" }}>
           <Avatar x={24} y={q.y} size={32} src={q.av} />
           <T x={66} y={q.y + 8} font="dm" size={13} lh={16} color="#8a857e">{q.who}</T>
           <T x={24} y={q.y + 46} w={372} font="dm" size={17} weight={500} lh="135%" color="#1f1d1c">{q.q}</T>
           <T x={24} y={q.y + 104} font="dm" size={13} lh={16} color="#8a857e">{q.meta}</T>
           <Box x={24} y={q.y + 136} w={372} h={1} bg="#e8e5de" />
-        </div>
+        </Link>
       ))}
-      <Link href="/community/live" aria-label="Ask a question" className="press"
+      <Link href="/community/ask" aria-label="Ask a question" className="press"
         style={{ position: "absolute", left: 336, top: 748, width: 60, height: 60, borderRadius: 30, background: "var(--plum)", color: "var(--paper)", display: "grid", placeItems: "center" }}>
         <Icon name="plus" size={26} />
       </Link>

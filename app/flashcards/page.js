@@ -18,9 +18,9 @@ export default function FlashCards() {
   return (
     <Screen bg="#f7f6f2" nav="Flash cards" height={1146}>
       <Wordmark />
-      <Avatar x={348} y={90} size={49} src={ME} />
+      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <T x={26} y={150} font="serif" size={44} lh="56px" color="#2a2a28">flash cards</T>
-      <Link href="/flashcards/coffee-order">
+      <Link href="/flashcards/review">
         <Box x={22} y={222} w={376} h={68} r={34} bg="#e1ded1" />
         <T x={46} y={235} font="serif" size={26} lh="35px" color="#430b27">12 due today</T>
         <Box x={339} y={232} w={48} h={48} r={24} bg="#430b27" />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Screen, Box, T, Avatar, ME, P2, P3, Button, Segmented, GameCard } from "@/components/ui";
 import { Wordmark } from "@/components/Shapes";
 
@@ -6,7 +7,7 @@ export default function Play() {
   return (
     <Screen bg="#f3f4ef" nav="Community">
       <Wordmark />
-      <Avatar x={348} y={90} size={49} src={ME} />
+      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <T x={24} y={150} font="serif" size={40} lh={40}>Community</T>
       <Segmented x={264} y={152} value="Play" />
       <T x={26} y={204} font="dm" size={15} lh={20} color="var(--ash)">Practice with people, not just flash cards.</T>

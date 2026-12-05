@@ -12,6 +12,31 @@ const GROUPS = [
     ["Community · Talk", "/community"],
     ["Community · Play", "/community/play"],
   ]],
+  ["Onboarding", [
+    ["1 · Welcome", "/onboarding?step=0"],
+    ["2 · Language", "/onboarding?step=1"],
+    ["3 · Korean level", "/onboarding?step=2"],
+    ["4 · Where it takes you", "/onboarding?step=3"],
+    ["5 · Your trip", "/onboarding?step=4"],
+    ["6 · When + daily time", "/onboarding?step=5"],
+    ["7 · Your plan", "/onboarding?step=6"],
+    ["8 · Lock screen widget", "/onboarding?step=7"],
+  ]],
+  ["Profile", [
+    ["Me", "/profile"],
+    ["Edit my life", "/profile/life"],
+    ["Tone", "/profile/tone"],
+  ]],
+  ["Flash card review", [
+    ["Prompt", "/flashcards/review?step=0"],
+    ["Reveal", "/flashcards/review?step=1"],
+    ["Write it", "/flashcards/review?step=2"],
+    ["Done", "/flashcards/review?step=3"],
+  ]],
+  ["Community", [
+    ["Question", "/community/question"],
+    ["Ask", "/community/ask"],
+  ]],
   ["Lesson · coffee order", [
     ["Make it yours", "/lesson/coffee-order/make-it-yours"],
     ["Situation detail", "/lesson/coffee-order"],
@@ -35,7 +60,7 @@ export default function Shortcuts() {
   const path = usePathname();
   const [search, setSearch] = useState("");
   useEffect(() => { setSearch(window.location.search); }, [path]);
-  const here = path + (path.endsWith("scene-2") ? search || "?step=0" : "");
+  const here = path + (/(scene-2|onboarding|review)$/.test(path) ? search || "?step=0" : "");
 
   return (
     <aside style={{ position: "fixed", left: 0, top: 0, bottom: 0, width: 260, padding: "32px 20px", overflowY: "auto", background: "#151413", color: "#fefff8", fontFamily: "var(--dm)" }}>
