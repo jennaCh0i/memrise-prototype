@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Shortcuts from "@/components/Shortcuts";
 import { getSvgPath } from "figma-squircle";
 
@@ -9,6 +10,12 @@ const Ctx = createContext({ height: 912 });
 export const usePhone = () => useContext(Ctx);
 
 export default function Phone({ children }) {
+  // The brand-guidelines site (/brand) is a normal web page, not a phone screen.
+  if (usePathname()?.startsWith("/brand")) return children;
+  return <PhoneFrame>{children}</PhoneFrame>;
+}
+
+function PhoneFrame({ children }) {
   const [fit, setFit] = useState({ zoom: 1, height: 912, framed: true });
 
   useEffect(() => {
