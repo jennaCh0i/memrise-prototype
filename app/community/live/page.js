@@ -170,10 +170,11 @@ export default function SpeakingRoom() {
       <T x={24} y={126} font="serif" size={28} lh={36} color="var(--paper)">Korean speaking room</T>
       <Chip x={24} y={171} kind="accent" label="All levels" />
       <Chip x={108} y={171} kind="tag" label="● LIVE · 14 learners" style={{ textTransform: "none", ...type("dm", 13), fontWeight: 400, background: "var(--paper)" }} />
-      <Box x={333} y={135} w={68} h={55} r={14} bg="#e1b3e3" />
-      <Box x={339} y={135} w={62} h={55} r={14} bg="#b1c2fa" />
-      <Avatar x={346} y={135} size={55} src={P2} style={{ borderRadius: 14 }} />
-      <T x={337} y={200} font="dm" size={12} lh={16} color="#b49aa7">11 active</T>
+      {/* who's in the room: two learners peeking behind the speaker, each with a plum ring to separate them */}
+      <Box x={310} y={142} w={40} h={40} r={20} bg="#e1b3e3" style={{ boxShadow: "0 0 0 3px #430b27" }} />
+      <Box x={330} y={142} w={40} h={40} r={20} bg="#b1c2fa" style={{ boxShadow: "0 0 0 3px #430b27" }} />
+      <Avatar x={351} y={138} size={48} src={P2} ring="0 0 0 3px #430b27" />
+      <T x={300} y={196} w={103} align="right" font="dm" size={12} lh={16} color="#b49aa7">11 active</T>
       <Svg x={0} y={0} w={420} h={912} d={CURVE} fill="#FEFFF8" style={{ pointerEvents: "none" }} />
 
       {phase === "intro" ? (

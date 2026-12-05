@@ -90,3 +90,6 @@ button, input, a { -webkit-tap-highlight-color: transparent; }
 .pulse-bar { animation: bar .6s ease-in-out infinite; }
 @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .shake { animation: shake .3s ease 2; }
+
+/* while the splash plays, hide the status-bar tint strip so the splash fills the whole screen */
+html[data-splash] #status-tint { display: none !important; }

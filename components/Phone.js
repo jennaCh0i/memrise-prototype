@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import Splash from "./Splash";
 import Shortcuts from "@/components/Shortcuts";
 import { getSvgPath } from "figma-squircle";
 
@@ -44,6 +45,7 @@ function PhoneFrame({ children }) {
       <div className="phone" style={{ zoom: fit.zoom, height: fit.height,
         ...(fit.framed ? { clipPath: `path('${getSvgPath({ width: 420, height: fit.height, cornerRadius: 30, cornerSmoothing: 1 })}')` } : {}) }}>
         <Ctx.Provider value={{ height: fit.height, framed: fit.framed }}>{children}</Ctx.Provider>
+        <Splash />
       </div>
     </main>
   );
