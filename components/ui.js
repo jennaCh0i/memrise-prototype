@@ -230,37 +230,31 @@ export function ChoiceTile({ x, y, label, on, onClick }) {
   );
 }
 
+// Flash card — one flat card, nothing else on it. Front: the Korean word. Tap: the meaning.
 export function WordStack({ x, y, card, flipped, onFlip }) {
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: 372, height: 220 }}>
-      <Box x={24} y={0} w={324} h={196} r={20} bg="var(--periwinkle)" />
-      <Box x={12} y={12} w={348} h={196} r={20} bg="var(--lilac)" />
-      <button onClick={onFlip} aria-label="Flip card" style={{ position: "absolute", left: 0, top: 24, width: 372, height: 196, borderRadius: 20, background: flipped ? "var(--plum)" : "var(--yellow)",
-        padding: "18px 24px 16px", display: "flex", flexDirection: "column", gap: 4, transition: "background .25s" }}>
-        {card.usual && <Chip label="Your usual" kind="tag" />}
-        <span style={{ flex: 1 }} />
-        {!flipped ? (<>
-          <T font="ko" size={40} weight={500} lh={44} color="var(--plum)">{card.ko}</T>
-          <T font="dm" size={17} weight={500} lh={22} color="var(--plum)">{card.full}</T>
-          <T font="dm" size={13} lh={17} color="var(--plum)" style={{ opacity: .75 }}>{card.meaning}</T>
-        </>) : (<>
-          <T font="serif" size={24} lh={28} color="var(--paper)">{card.en}</T>
-          <T font="dm" size={13} lh={17} color="var(--paper)" style={{ opacity: .8 }}>{card.note}</T>
-        </>)}
-      </button>
-    </div>
+    <button onClick={onFlip} aria-label="Flip card" className="press"
+      style={{ position: "absolute", left: x, top: y, width: 372, height: 220, borderRadius: 24, clipPath: squircle(372, 220, 24), background: flipped ? "var(--plum)" : "#fefff8",
+        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, padding: "0 28px", transition: "background .25s" }}>
+      {!flipped ? (<>
+        <T font="ko" size={40} weight={500} color="var(--plum)">{card.ko}</T>
+        <T font="dm" size={13} color="#a3a3a3">{card.full}</T>
+      </>) : (<>
+        <T w={316} align="center" font="serif" size={28} color="var(--paper)">{card.en}</T>
+        {card.note && <T w={316} align="center" font="dm" size={13} color="var(--paper)" style={{ opacity: .7 }}>{card.note}</T>}
+      </>)}
+      <T x={0} y={190} w={372} align="center" font="dm" size={11} color={flipped ? "rgba(254,255,248,.45)" : "#c4c1b8"}>{flipped ? "tap to flip back" : "tap to flip"}</T>
+    </button>
   );
 }
 
+// Word list row — hairline list, a small dot for words that are due.
 export function MenuRow({ x, y, word, meaning, full, due, onClick, on }) {
   return (
-    <button onClick={onClick} style={{ position: "absolute", left: x, top: y, width: 372, height: 64, borderRadius: 16, background: on ? "#fff6cc" : "#fff", padding: "0 16px", display: "flex", alignItems: "center", gap: 12 }}>
-      <span style={{ width: 88, flex: "none" }}><T font="ko" size={16} weight={500} color="var(--plum)" lh={24}>{word}</T></span>
-      <span style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-        <T font="dm" size={15} weight={500} lh={20}>{meaning}</T>
-        <T font="dm" size={13} lh={17} color="var(--ash)">{full}</T>
-      </span>
-      {due && <Chip label="due" />}
+    <button onClick={onClick} style={{ position: "absolute", left: x, top: y, width: 372, height: 64, padding: "0 4px", display: "flex", alignItems: "center", gap: 16, borderBottom: "1px solid #e8e5de", background: "transparent" }}>
+      <span style={{ width: 96, flex: "none" }}><T font="ko" size={17} weight={500} color={on ? "var(--plum)" : "#1f1d1c"}>{word}</T></span>
+      <span style={{ flex: 1, minWidth: 0 }}><T font="dm" size={15} color={on ? "var(--plum)" : "#8a857e"} style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{meaning}</T></span>
+      {due && <span aria-label="due" style={{ width: 8, height: 8, borderRadius: 4, background: "#ec4e32", flex: "none" }} />}
     </button>
   );
 }
