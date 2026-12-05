@@ -22,7 +22,7 @@ export default function Deck() {
     <Screen bg="#f7f6f2" nav="Flash cards" height={Math.max(1049, listY + 340)}>
       <Wordmark />
       <Link href="/profile" aria-label="Profile"><Avatar x={350.5} y={92.5} size={44} src={ME} /></Link>
-      <Link href="/flashcards" style={{ position: "absolute", left: 26, top: 122 }}><T font="dm" size={13} weight={500} color="#8a857e">←  all decks</T></Link>
+      <Link href="/flashcards" style={{ position: "absolute", left: 26, top: 122 }}><T font="dm" size={13} weight={500} color="#6f6a64">←  all decks</T></Link>
       <T x={26} y={150} font="serif" size={44} lh={44}>{d.title}</T>
       <div style={{ position: "absolute", left: 26, top: 199, lineHeight: "30px", whiteSpace: "pre", color: "var(--plum)", fontFamily: "var(--serif)" }}>
         <span style={{ ...type("columba", 28) }}>{due}</span><span style={{ ...type("serif", 20) }}> </span><span style={{ ...type("serif", 20) }}>due today</span>

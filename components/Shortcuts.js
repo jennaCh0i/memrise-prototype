@@ -86,10 +86,10 @@ export default function Shortcuts() {
   return (
     <aside style={{ position: "fixed", left: 0, top: 0, bottom: 0, width: 260, padding: "32px 20px", overflowY: "auto", background: "#151413", color: "#fefff8", fontFamily: "var(--dm)" }}>
       <div style={{ fontFamily: "var(--serif)", fontSize: 26, lineHeight: "30px", marginBottom: 4 }}>memrise</div>
-      <div style={{ fontSize: 12, color: "#8a857e", marginBottom: 28 }}>prototype · shortcuts</div>
+      <div style={{ fontSize: 12, color: "#6f6a64", marginBottom: 28 }}>prototype · shortcuts</div>
       {GROUPS.map(([title, items]) => (
         <div key={title} style={{ marginBottom: 22 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#8a857e", marginBottom: 8 }}>{title}</div>
+          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6f6a64", marginBottom: 8 }}>{title}</div>
           {items.map(([label, href]) => {
             const on = href === here;
             const style = { display: "block", padding: "8px 12px", borderRadius: 10, fontSize: 14, lineHeight: "18px", marginBottom: 2,

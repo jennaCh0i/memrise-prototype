@@ -60,7 +60,7 @@ export default function Question() {
       <Hairline y={566 + O + 8} />
       <Box x={24} y={582 + O + 8} w={28} h={28} r={14} bg={C.peri} />
       <T x={24} y={588 + O + 8} w={28} align="center" font="dm" size={11} weight={600} color={C.plum}>LO</T>
-      <T x={62} y={588 + O + 8} font="dm" size={12} color={C.grey2}>Leo · French, day 12</T>
+      <T x={62} y={588 + O + 8} font="dm" size={12} color={C.grey2}>Léa · French, day 12</T>
       <T x={24} y={620 + O + 8} w={372} font="dm" size={13} color={C.ink2}>My host mom laughed when I said 괜찮아요 — apparently it can sound like “it’s fine, I guess.”</T>
       <button onClick={() => setLeo((n) => (n === 6 ? 7 : 6))} style={{ position: "absolute", left: 24, top: 668 + O + 8 }}><T font="dm" size={12} weight={500} color={leo === 7 ? C.plum : C.grey2}>{`${leo === 7 ? "♥" : "♡"} ${leo}`}</T></button>
       <Hairline y={700 + O + 8} />

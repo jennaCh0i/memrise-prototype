@@ -7,7 +7,7 @@ import { say, PLUM, PAPER, YELLOW } from "@/components/scene";
 import { LESSONS } from "@/lib/lessons";
 
 // Day 0 · Final run-through — every situation, one phrase each, out loud.
-const COLORS = ["#b1c2fa", "#e1b3e3", "#ffcf00", "#ef6b4d"];
+const COLORS = Array(4).fill("#430b27");
 
 export default function RunThrough() {
   const router = useRouter();
@@ -49,8 +49,8 @@ export default function RunThrough() {
       <div key={queue[0] + "-" + done + "-" + again} className="rise">
         <Box x={24} y={190} w={372} h={420} r={28} bg={PAPER} />
         <Box x={48} y={218} w={6} h={28} r={3} bg={COLORS[queue[0] % 4]} />
-        <T x={66} y={222} font="dm" size={12} weight={600} ls="0.06em" color="#8a857e">{`DAY ${l.day} · ${l.title.replace("\n", " ").toUpperCase()}`}</T>
-        <T x={48} y={270} w={324} font="dm" size={13} weight={500} color="#8a857e">Say this in Korean:</T>
+        <T x={66} y={222} font="dm" size={12} weight={600} ls="0.06em" color="#6f6a64">{`DAY ${l.day} · ${l.title.replace("\n", " ").toUpperCase()}`}</T>
+        <T x={48} y={270} w={324} font="dm" size={13} weight={500} color="#6f6a64">Say this in Korean:</T>
         <T x={48} y={296} w={324} font="serif" size={34} color="#1f1d1c">{`“${l.en}”`}</T>
         {shown ? (
           <button onClick={() => say(l.ko, 0.8)} className="fade" style={{ position: "absolute", left: 48, top: 470, width: 324, textAlign: "left" }}>

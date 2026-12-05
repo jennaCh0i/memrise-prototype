@@ -57,7 +57,7 @@ export function Avatar({ x, y, size, src, ring, style }) {
 }
 export const ME = "/images/av-37e486.jpg";
 export const P2 = "/images/av-db155a.jpg";
-export const P3 = "/images/av-8d5254.jpg";
+export const P3 = "/images/av-lea.jpg";
 
 // ---------- screen shell ----------
 
@@ -128,7 +128,7 @@ export function NavNew({ active }) {
         background: "rgba(243, 244, 239, 0.85)", backdropFilter: "blur(2px) saturate(1.15)", WebkitBackdropFilter: "blur(2px) saturate(1.15)" }}>
         {TABS.map(([name, href, label], i) => {
           const on = name === active;
-          const c = on ? "#430B27" : "#A3A3A3"; // unselected = mist
+          const c = on ? "#430B27" : "#8f8a84"; // unselected = mist
           const ic = NAV_ICONS[name];
           return (
             <Link key={name} href={href} aria-current={on ? "page" : undefined}
@@ -137,7 +137,7 @@ export function NavNew({ active }) {
                 style={{ position: "absolute", left: 40 - ic.w / 2, top: 37.5 - ic.h }}>
                 {ic.d.map((d, k) => <path key={k} d={d} />)}
               </svg>
-              <span style={{ position: "absolute", left: 0, top: 40, width: 80, textAlign: "center", fontFamily: "var(--dm)", fontWeight: 500, ...type("dm", 10, { tab: true }), color: c }}>{label}</span>
+              <span style={{ position: "absolute", left: 0, top: 40, width: 80, textAlign: "center", fontFamily: "var(--dm)", fontWeight: 500, ...type("dm", 11, { tab: true }), color: c }}>{label}</span>
             </Link>
           );
         })}
@@ -149,7 +149,7 @@ export function NavNew({ active }) {
 // ---------- components (match the Figma components) ----------
 
 const BTN = {
-  dark: { background: "var(--charcoal)", color: "var(--paper)" },
+  dark: { background: "var(--plum)", color: "var(--paper)" },
   brand: { background: "var(--plum)", color: "var(--paper)" },
   accent: { background: "var(--yellow)", color: "var(--plum)" },
   light: { background: "#ecebe4", color: "var(--plum)" },
@@ -260,8 +260,8 @@ export function MenuRow({ x, y, word, meaning, full, due, onClick, on }) {
   return (
     <button onClick={onClick} style={{ position: "absolute", left: x, top: y, width: 372, height: 64, padding: "0 4px", display: "flex", alignItems: "center", gap: 16, borderBottom: "1px solid #e8e5de", background: "transparent" }}>
       <span style={{ width: 96, flex: "none" }}><T font="ko" size={17} weight={500} color={on ? "var(--plum)" : "#1f1d1c"}>{word}</T></span>
-      <span style={{ flex: 1, minWidth: 0 }}><T font="dm" size={15} color={on ? "var(--plum)" : "#8a857e"} style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{meaning}</T></span>
-      {due && <span aria-label="due" style={{ width: 8, height: 8, borderRadius: 4, background: "#ec4e32", flex: "none" }} />}
+      <span style={{ flex: 1, minWidth: 0 }}><T font="dm" size={15} color={on ? "var(--plum)" : "#6f6a64"} style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{meaning}</T></span>
+      {due && <span aria-label="due" style={{ width: 8, height: 8, borderRadius: 4, background: "var(--plum)", flex: "none" }} />}
     </button>
   );
 }
@@ -275,8 +275,8 @@ export function DeckBubble({ x, y, color, title, count, opacity, href, ink = "va
       {locked && (
         // icon-24/lock (week 10 flash cards), centred in the bubble
         <svg width="39" height="39" viewBox="0 0 39 39" style={{ position: "absolute", left: 73, top: 51 }} aria-label="locked">
-          <path d="M7.94211 18.6762V15.2725C7.94211 12.495 9.04548 9.83121 11.0095 7.8672C12.9735 5.90318 15.6373 4.7998 18.4148 4.7998C21.1924 4.7998 23.8562 5.90318 25.8202 7.8672C27.7842 9.83121 28.8876 12.495 28.8876 15.2725V18.6762H24.1748V15.2725C24.1748 13.7449 23.568 12.2798 22.4878 11.1996C21.4076 10.1194 19.9425 9.51253 18.4148 9.51253C16.8872 9.51253 15.4221 10.1194 14.3419 11.1996C13.2617 12.2798 12.6548 13.7449 12.6548 15.2725V18.6762H7.94211Z" fill="#8A857E" />
-          <path d="M8.72757 16.3198H28.1021C30.7203 16.3198 32.0294 17.6289 32.0294 20.2471V28.6253C32.0294 31.2434 30.7203 32.5525 28.1021 32.5525H8.72757C6.10938 32.5525 4.80029 31.2434 4.80029 28.6253V20.2471C4.80029 17.6289 6.10938 16.3198 8.72757 16.3198Z" fill="#524D48" />
+          <path d="M7.94211 18.6762V15.2725C7.94211 12.495 9.04548 9.83121 11.0095 7.8672C12.9735 5.90318 15.6373 4.7998 18.4148 4.7998C21.1924 4.7998 23.8562 5.90318 25.8202 7.8672C27.7842 9.83121 28.8876 12.495 28.8876 15.2725V18.6762H24.1748V15.2725C24.1748 13.7449 23.568 12.2798 22.4878 11.1996C21.4076 10.1194 19.9425 9.51253 18.4148 9.51253C16.8872 9.51253 15.4221 10.1194 14.3419 11.1996C13.2617 12.2798 12.6548 13.7449 12.6548 15.2725V18.6762H7.94211Z" fill="#cdb9c4" />
+          <path d="M8.72757 16.3198H28.1021C30.7203 16.3198 32.0294 17.6289 32.0294 20.2471V28.6253C32.0294 31.2434 30.7203 32.5525 28.1021 32.5525H8.72757C6.10938 32.5525 4.80029 31.2434 4.80029 28.6253V20.2471C4.80029 17.6289 6.10938 16.3198 8.72757 16.3198Z" fill="#b29aa7" />
         </svg>
       )}
     </>

@@ -12,7 +12,7 @@ const PROMPT = { ko: "주말에 뭐 했어요?", en: "what did you do this weeke
 const CURVE = "M0 228H170C290 228 380 262 420 316V912H0Z";
 const PEOPLE = {
   Mina: { src: P2, color: "#e1b3e3" },
-  James: { color: "#b1c2fa", initial: "J" },
+  James: { color: "#ffcf00", initial: "J" },
   You: { color: "var(--yellow)", initial: "나" },
 };
 // What the other learners "say" (cycled). Some have slips on purpose so the fix card shows up.
@@ -172,7 +172,7 @@ export default function SpeakingRoom() {
       <Chip x={108} y={171} kind="tag" label="● LIVE · 14 learners" style={{ textTransform: "none", ...type("dm", 13), fontWeight: 400, background: "var(--paper)" }} />
       {/* who's in the room: two learners peeking behind the speaker, each with a plum ring to separate them */}
       <Box x={310} y={142} w={40} h={40} r={20} bg="#e1b3e3" style={{ boxShadow: "0 0 0 3px #430b27" }} />
-      <Box x={330} y={142} w={40} h={40} r={20} bg="#b1c2fa" style={{ boxShadow: "0 0 0 3px #430b27" }} />
+      <Box x={330} y={142} w={40} h={40} r={20} bg="#ffcf00" style={{ boxShadow: "0 0 0 3px #430b27" }} />
       <Avatar x={351} y={138} size={48} src={P2} ring="0 0 0 3px #430b27" />
       <T x={300} y={196} w={103} align="right" font="dm" size={12} lh={16} color="#b49aa7">11 active</T>
       <Svg x={0} y={0} w={420} h={912} d={CURVE} fill="#FEFFF8" style={{ pointerEvents: "none" }} />
@@ -189,7 +189,7 @@ export default function SpeakingRoom() {
           <T x={32} y={284} font="dm" size={20} lh={24} color="var(--charcoal)">{mmss(clock)}</T>
           <T x={32} y={314} font="dm" size={12} lh={16} color="var(--plum)">lets talk about…</T>
           <T x={32} y={333} font="ko" size={26} weight={700} lh={34} color="var(--plum)">{PROMPT.ko}</T>
-          <T x={32} y={368} font="dm" size={13} lh={16} color="#8a857e">{PROMPT.en}</T>
+          <T x={32} y={368} font="dm" size={13} lh={16} color="#6f6a64">{PROMPT.en}</T>
 
           {/* transcript: previous (faded) → now speaking → fix or next up */}
           {prev && prev !== current && (
@@ -216,7 +216,7 @@ export default function SpeakingRoom() {
               <Chip x={31} y={622} kind="accent" label={current.checking ? "✎  checking…" : "✎  Suggested fix"} style={{ height: 32 }} />
               {!current.checking && (
                 <div style={{ position: "absolute", left: 31, top: 663, width: 360, borderRadius: 16, background: "#f1f1ec", padding: "12px 14px" }}>
-                  <T font="ko" size={12} lh={18} color="#8a857e" style={{ position: "relative", textDecoration: "line-through" }}>{current.text}</T>
+                  <T font="ko" size={12} lh={18} color="#6f6a64" style={{ position: "relative", textDecoration: "line-through" }}>{current.text}</T>
                   <T font="ko" size={15} weight={700} lh={22} color="var(--plum)" style={{ position: "relative" }}>{current.fix.fixed}</T>
                   <T font="ko" size={12} lh={18} color="var(--charcoal)" style={{ position: "relative" }}>{current.fix.note}</T>
                 </div>

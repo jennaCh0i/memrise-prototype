@@ -8,7 +8,7 @@ import { Svg } from "@/components/Shapes";
 // Shared pieces for the onboarding / profile / flash-card / community screens (week 10 frames).
 // All top bars sit at y 96 — below iOS 26's status-bar blur.
 export const TOP = 96;
-export const C = { plum: "#430b27", paper: "#fefff8", cream: "#f3f4ef", yellow: "#ffcf00", ink: "#2a2a28", ink2: "#1f1d1c", grey: "#7e7e7e", grey2: "#8a857e", stone: "#deded8", soft: "#ecebe4", line: "#e8e5de", lilac: "#e1b3e3", peri: "#b1c2fa", sand: "#ddd9c9", warm: "#e1ded1" };
+export const C = { plum: "#430b27", paper: "#fefff8", cream: "#f3f4ef", yellow: "#ffcf00", ink: "#2a2a28", ink2: "#1f1d1c", grey: "#6f6a64", grey2: "#6f6a64", stone: "#deded8", soft: "#ecebe4", line: "#e8e5de", lilac: "#e1b3e3", peri: "#e1b3e3", sand: "#ffffff", warm: "#ffffff" };
 
 export function BackBtn({ href, onClick, color = "#444444", y = TOP }) {
   const router = useRouter();

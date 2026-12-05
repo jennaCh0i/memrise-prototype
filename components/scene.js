@@ -51,7 +51,7 @@ const SpeakIcon = ({ c = "#151515", size = 18 }) => (
 export function ModePill({ kind }) {
   const listen = kind === "listen";
   return (
-    <div style={{ position: "absolute", left: 24, top: 136, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#b1c2fa" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
+    <div style={{ position: "absolute", left: 24, top: 136, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#e1b3e3" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
       {listen ? <ListenIcon /> : <SpeakIcon />}
       <T font="dm" size={11} weight={600} ls="0.08em" lh={14} color={PLUM}>{listen ? "LISTEN" : "SPEAK"}</T>
     </div>
@@ -87,7 +87,7 @@ function Listen({ L, s, next, back }) {
       <ModePill kind="listen" />
       <T x={24} y={190} w={372} font="dm" size={13} weight={500} color={L.src ? "#ffffff" : PLUM}>{`SCENE ${s.n} · ${s.title.toUpperCase()}`}</T>
       <div style={{ position: "absolute", left: 24, top: 228, height: 40, padding: "0 16px 0 14px", borderRadius: 20, background: PAPER, display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ width: 12, height: 12, borderRadius: 6, background: "#b1c2fa" }} />
+        <span style={{ width: 12, height: 12, borderRadius: 6, background: "#e1b3e3" }} />
         <T font="dm" size={13} weight={500} lh={17} color={PLUM}>{`how you'll say it to ${s.who}`}</T>
       </div>
       <Wave x={40} y={455} played={played} />
@@ -196,7 +196,7 @@ function Build({ L, s, next, back }) {
       <Box x={0} y={760} w={420} h={152} bg={PAPER} />
       <Back onClick={back} color={L.src ? "#ffffff" : "#444444"} />
       <T x={24} y={340} font="serif" size={36} lh={44} color="#1f1d1c">Put it in order</T>
-      <T x={24} y={395} w={372} font="serif" size={17} color="#8a857e" italic>{`“${s.en}”`}</T>
+      <T x={24} y={395} w={372} font="serif" size={17} color="#6f6a64" italic>{`“${s.en}”`}</T>
       <div className={wrong ? "shake" : ""} style={{ position: "absolute", left: 24, top: 440, width: 372, minHeight: 104, borderRadius: 16, background: "#f3f4ef", padding: 10, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "flex-start" }}>
         {placed.map((i, k) => (
           <button key={k} onClick={() => take(k)} className="press" style={{ height: 40, padding: "0 14px", borderRadius: 12, background: PLUM }}>
@@ -204,7 +204,7 @@ function Build({ L, s, next, back }) {
           </button>
         ))}
       </div>
-      <T x={32} y={556} font="dm" size={12} weight={500} color={wrong ? "#ef6b4d" : "#8a857e"}>{wrong ? "Not quite — tap a word to take it back" : `${placed.length} of ${answer.length}`}</T>
+      <T x={32} y={556} font="dm" size={12} weight={500} color={wrong ? "#ef6b4d" : "#6f6a64"}>{wrong ? "Not quite — tap a word to take it back" : `${placed.length} of ${answer.length}`}</T>
       <div style={{ position: "absolute", left: 24, top: 590, width: 372, display: "flex", flexWrap: "wrap", gap: 10 }}>
         {bank.map((t) => {
           const gone = placed.includes(t.i);
@@ -243,7 +243,7 @@ function Respond({ L, s, next, back }) {
       <button onClick={() => say(s.them, 0.8)} style={{ position: "absolute", left: 24, top: 404, width: 372, textAlign: "left" }}>
         <T w={372} font="ko" size={28} color="#1f1d1c">{`${s.them} 🔈`}</T>
       </button>
-      <T x={26} y={448} font="dm" size={15} lh={20} color="#8a857e">{`${s.who} says`}</T>
+      <T x={26} y={448} font="dm" size={15} lh={20} color="#6f6a64">{`${s.who} says`}</T>
       {opts.map((o, i) => {
         const on = i === sel;
         return (
@@ -251,7 +251,7 @@ function Respond({ L, s, next, back }) {
             style={{ position: "absolute", left: 24, top: 500 + i * 76, width: 372, height: 64, padding: 0, textAlign: "left" }}>
             <Box x={0} y={0} w={372} h={64} r={16} bg={on ? PLUM : "#ffffff"} style={{ transition: "background .15s" }} />
             <T x={20} y={10} w={340} font="ko" size={17} weight={500} lh={20} color={on ? PAPER : "#1f1d1c"} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{o.ko}</T>
-            <T x={20} y={36} w={340} font="serif" size={14} lh={14} color={on ? "#d9c6cf" : "#8a857e"} italic>{o.en}</T>
+            <T x={20} y={36} w={340} font="serif" size={14} lh={14} color={on ? "#d9c6cf" : "#6f6a64"} italic>{o.en}</T>
           </button>
         );
       })}

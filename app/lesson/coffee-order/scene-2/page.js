@@ -52,7 +52,7 @@ const SpeakIcon = ({ c = "#151515", size = 18 }) => (
 function ModePill({ kind }) {
   const listen = kind === "listen";
   return (
-    <div style={{ position: "absolute", left: 24, top: 136, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#b1c2fa" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
+    <div style={{ position: "absolute", left: 24, top: 136, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#e1b3e3" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
       {listen ? <ListenIcon /> : <SpeakIcon />}
       <T font="dm" size={11} weight={600} ls="0.08em" lh={14} color={PLUM}>{listen ? "LISTEN" : "SPEAK"}</T>
     </div>
@@ -85,7 +85,7 @@ function Listen({ next, back }) {
       <Back onClick={back} />
       <ModePill kind="listen" />
       <div style={{ position: "absolute", left: 24, top: 228, height: 40, width: 214, borderRadius: 20, background: PAPER, display: "flex", alignItems: "center", paddingLeft: 14, gap: 8 }}>
-        <span style={{ width: 12, height: 12, borderRadius: 6, background: "#b1c2fa" }} />
+        <span style={{ width: 12, height: 12, borderRadius: 6, background: "#e1b3e3" }} />
         <T font="dm" size={13} weight={500} lh={17} color={PLUM}>{speaking ? "barista is speaking" : "barista said"}</T>
         <span style={{ display: "flex", gap: 1.6, alignItems: "center", marginLeft: 8 }}>
           {[18, 21, 17, 7, 14, 20, 20, 14, 6].map((h, i) => <span key={i} className={speaking ? "pulse-bar" : ""} style={{ width: 3, height: h, borderRadius: 1.5, background: PLUM, animationDelay: `${i * 60}ms` }} />)}
@@ -177,7 +177,7 @@ function Build({ next, back }) {
       <Box x={0} y={760} w={420} h={152} bg={PAPER} />
       <Back onClick={back} />
       <T x={24} y={340} font="serif" size={36} lh={44} color="#1f1d1c">Put it in order</T>
-      <T x={24} y={395} font="serif" size={17} lh={17} color="#8a857e" style={{ fontStyle: "italic" }}>“An iced americano to go, please.”</T>
+      <T x={24} y={395} font="serif" size={17} lh={17} color="#6f6a64" style={{ fontStyle: "italic" }}>“An iced americano to go, please.”</T>
 
       <div className={wrong ? "shake" : ""}>
         {SLOTS.map(([x, y, w], i) => {
@@ -190,7 +190,7 @@ function Build({ next, back }) {
         })}
         <T x={140} y={504} font="ko" size={18} weight={500} lh={22} color="#000">.</T>
       </div>
-      <T x={32} y={579} font="dm" size={12} weight={500} lh={16} color={wrong ? "#ef6b4d" : "#8a857e"}>{wrong ? "Not quite — 포장해 comes before 주세요" : `${used.length} of 4`}</T>
+      <T x={32} y={579} font="dm" size={12} weight={500} lh={16} color={wrong ? "#ef6b4d" : "#6f6a64"}>{wrong ? "Not quite — 포장해 comes before 주세요" : `${used.length} of 4`}</T>
       {BANK.map(([w, x]) => {
         const gone = placed.includes(w);
         return (
@@ -256,7 +256,7 @@ function Curveball({ next, back }) {
       <button onClick={() => say("드시고 가세요?", 0.8)} style={{ position: "absolute", left: 24, top: 414, textAlign: "left" }}>
         <T font="ko" size={30} lh={43} color="#1f1d1c">드시고 가세요? 🔈</T>
       </button>
-      <T x={26} y={462} font="dm" size={15} lh={20} color="#8a857e">deusigo gaseyo? · “For here?”</T>
+      <T x={26} y={462} font="dm" size={15} lh={20} color="#6f6a64">deusigo gaseyo? · “For here?”</T>
       {ANSWERS.map(([ko, en], i) => {
         const on = i === sel;
         return (
@@ -264,7 +264,7 @@ function Curveball({ next, back }) {
             style={{ position: "absolute", left: 24, top: 516 + i * 76, width: 372, height: 64, padding: 0, textAlign: "left" }}>
             <Box x={0} y={0} w={372} h={64} r={16} bg={on ? PLUM : "#ffffff"} style={{ transition: "background .15s" }} />
             <T x={20} y={10} font="ko" size={17} weight={500} lh={20} color={on ? PAPER : "#1f1d1c"}>{ko}</T>
-            <T x={20} y={36} font="serif" size={14} lh={14} color={on ? "#d9c6cf" : "#8a857e"} style={{ fontStyle: "italic" }}>{en}</T>
+            <T x={20} y={36} font="serif" size={14} lh={14} color={on ? "#d9c6cf" : "#6f6a64"} style={{ fontStyle: "italic" }}>{en}</T>
           </button>
         );
       })}

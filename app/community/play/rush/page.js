@@ -14,7 +14,7 @@ const optsFor = (i) => {
   const a = Q[i][1], o = [a, POOL[(i + 3) % POOL.length], POOL[(i + 5) % POOL.length], POOL[(i + 6) % POOL.length]];
   const r = i % 4; return [...o.slice(r), ...o.slice(0, r)];
 };
-const RIVALS = [["Mina", P3, 6], ["Leo", P2, 4], ["Sam", null, 5]];
+const RIVALS = [["Mina", P2, 6], ["Léa", P3, 4], ["Sam", null, 5]];
 const SECS = 30;
 
 export default function Rush() {

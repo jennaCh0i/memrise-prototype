@@ -9,7 +9,7 @@ import { sceneHref } from "@/lib/content";
 // Lesson / Situation detail — the same layout as the coffee-order frame, for every lesson.
 const DETAIL_CURVE = "M420 602.4C420 605.04 420 606.36 419.18 607.18C418.36 608 417.04 608 414.4 608H5.59961C2.96002 608 1.64037 608 0.820312 607.18C0.000249401 606.36 1.75362e-09 605.04 0 602.4V0H120.565C127.783 0 130.675 2.59375 130.675 7.7793V93.333C218.728 24.6238 288.026 9.49504e-05 364.532 0C367.419 1.116e-05 370.279 0.0277732 373.11 0.0976562L373.333 0H420V602.4Z";
 export const LOCK = "M7.2 9.6V7.6C7.2 4.95 9.35 2.8 12 2.8C14.65 2.8 16.8 4.95 16.8 7.6V9.6C18.75 9.75 20 10.9 20 13.6V16.8C20 20.1 18.9 21.2 15.6 21.2H8.4C5.1 21.2 4 20.1 4 16.8V13.6C4 10.9 5.25 9.75 7.2 9.6ZM9.4 9.56H14.6V7.6C14.6 6.16 13.44 5 12 5C10.56 5 9.4 6.16 9.4 7.6V9.56ZM12 13.2C11.12 13.2 10.4 13.92 10.4 14.8C10.4 15.4 10.73 15.92 11.2 16.2V17.4C11.2 17.84 11.56 18.2 12 18.2C12.44 18.2 12.8 17.84 12.8 17.4V16.2C13.27 15.92 13.6 15.4 13.6 14.8C13.6 13.92 12.88 13.2 12 13.2Z";
-const COLORS = ["#b1c2fa", "#e1b3e3", "#ffcf00", "#ef6b4d", "#b1c2fa"];
+const COLORS = Array(5).fill("#430b27");
 
 export function useToast() {
   const [toast, setToast] = useState(null);
@@ -54,17 +54,17 @@ export default function LessonDetail({ lesson: L, back = "/" }) {
           <button key={s.n} onClick={() => open(s.n)} style={{ position: "absolute", left: 24, top: y, width: 372, height: 56, padding: 0, textAlign: "left" }}>
             <Box x={0} y={0} w={372} h={56} r={16} bg={hot ? "#fefff8" : "#f3f4ef"} />
             <Box x={14} y={14} w={6} h={28} r={3} bg={COLORS[i]} />
-            <T x={34} y={17} font="serif" size={18} lh={22} color="#8a857e">{String(s.n)}</T>
-            <T x={58} y={15} w={250} font="dm" size={17} lh={23} color={locked ? "#8a857e" : "#1f1d1c"} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.title}</T>
+            <T x={34} y={17} font="serif" size={18} lh={22} color="#6f6a64">{String(s.n)}</T>
+            <T x={58} y={15} w={250} font="dm" size={17} lh={23} color={locked ? "#6f6a64" : "#1f1d1c"} style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{s.title}</T>
             {locked ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#8a857e" style={{ position: "absolute", left: 338, top: 19 }} aria-label="locked"><path fillRule="evenodd" d={LOCK} /></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#6f6a64" style={{ position: "absolute", left: 338, top: 19 }} aria-label="locked"><path fillRule="evenodd" d={LOCK} /></svg>
             ) : (
-              <T x={292} y={20} w={64} font="dm" size={12} weight={500} lh={16} align="right" color={hot ? "var(--plum)" : "#8a857e"}>{st}</T>
+              <T x={292} y={20} w={64} font="dm" size={12} weight={500} lh={16} align="right" color={hot ? "var(--plum)" : "#6f6a64"}>{st}</T>
             )}
           </button>
         );
       })}
-      <T x={24} y={782} w={372} font="dm" size={12} lh={16} align="center" color="#8a857e">Listen → say it → build it → answer → ready</T>
+      <T x={24} y={782} w={372} font="dm" size={12} lh={16} align="center" color="#6f6a64">Listen → say it → build it → answer → ready</T>
       {toast}
       <Button x={24} y={814} label={cta[0]} onClick={() => router.push(sceneHref(L, cta[1]))} />
     </Screen>

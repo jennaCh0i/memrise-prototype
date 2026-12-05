@@ -9,7 +9,7 @@ const STATS = [
   ["136", "words"],
   ["42", "day streak"],
 ];
-const COLORS = ["#b1c2fa", "#e1b3e3", "#ffcf00", "#ef6b4d"];
+const COLORS = Array(4).fill("#430b27");
 const ROW = 72; // 64 tall row + 8 gap
 const LIST_Y = 434;
 
@@ -53,7 +53,7 @@ export default function BigRecap() {
             style={{ position: "absolute", left: 24, top: y, width: 372, height: 64, borderRadius: 16, border: 0, padding: 0, textAlign: "left",
               background: on ? "var(--yellow)" : "var(--paper)" }}>
             <Box x={14} y={18} w={6} h={28} r={3} bg={COLORS[i % 4]} />
-            <T x={32} y={12} w={330} font="dm" size={12} weight={500} lh={16} color={on ? "var(--plum)" : "#8a857e"}>
+            <T x={32} y={12} w={330} font="dm" size={12} weight={500} lh={16} color={on ? "var(--plum)" : "#6f6a64"}>
               {on ? l.en : `day ${l.day} · ${l.title.replace("\n", " ")}`}
             </T>
             <T x={32} y={31} w={330} font="ko" size={17} weight={500} lh={22} color="var(--plum)">{l.ko}</T>

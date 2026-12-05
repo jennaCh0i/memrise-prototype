@@ -69,13 +69,13 @@ export default function Lessons() {
   const titleSize = name.length > 14 ? 40 : 50;
 
   return (
-    <Screen bg="#f7f6f2" top={cur.hero.top || (cur.special ? "#b1c2fa" : "#6b2a49")} nav="Lessons">
+    <Screen bg="#f7f6f2" top={cur.hero.top || (cur.special ? "#e1b3e3" : "#6b2a49")} nav="Lessons">
       {/* hero */}
       <div key={sel} className="fade">
         {cur.hero.src ? (
           <Photo x={cur.hero.x} y={-123} w={516} h={774} src={cur.hero.src} />
         ) : (
-          <Box x={0} y={0} w={420} h={651} style={{ background: cur.special ? "linear-gradient(180deg, #b1c2fa 0%, #6d6fb0 100%)" : "linear-gradient(180deg, #6b2a49 0%, #430b27 100%)" }} />
+          <Box x={0} y={0} w={420} h={651} style={{ background: cur.special ? "linear-gradient(180deg, #e1b3e3 0%, #8a4a8c 100%)" : "linear-gradient(180deg, #6b2a49 0%, #430b27 100%)" }} />
         )}
       </div>
       <Box x={-3} y={48} w={431} h={577} style={{ background: DARKEN }} />
@@ -95,7 +95,7 @@ export default function Lessons() {
             const fg = on ? "#430b27" : "#fefff8";
             const tile = l.special ? (
               <>
-                <Box x={x} y={0} w={226} h={106} r={20} bg="#b1c2fa" style={{ scrollSnapAlign: "start" }} />
+                <Box x={x} y={0} w={226} h={106} r={20} bg="#e1b3e3" style={{ scrollSnapAlign: "start" }} />
                 <T x={x + 12} y={12} w={202} font="serif" size={22} lh={22} color="#430b27">the big recap</T>
                 <Box x={x + 12} y={106 - 12 - 24} w={66} h={24} r={12} bg="#ffcf00" />
                 <T x={x + 12} y={106 - 12 - 24 + 4} w={66} font="dm" size={12} weight={600} lh={16} align="center" color="#430b27">day 0 ✈</T>

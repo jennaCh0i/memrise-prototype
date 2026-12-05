@@ -20,7 +20,7 @@ function say(text) {
 }
 // Minimal review card: one flat card, centred text, nothing decorative.
 // Review card: one coloured speech bubble, centred text, nothing decorative.
-const COLORS = [C.yellow, C.lilac, C.peri, "#ef6b4d"];
+const COLORS = [C.yellow, C.lilac, C.yellow, C.lilac];
 const Card = ({ children, onClick, label, color }) => (
   <button onClick={onClick} aria-label={label} className="press" style={{ position: "absolute", left: 24, top: 196, width: 372, height: 492, padding: 0 }}>
     <Svg w={372} h={492} d={bubblePath(372, 448, 492, 30)} fill={color} />
