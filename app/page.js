@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Screen, Box, T, Photo } from "@/components/ui";
 import { Svg, LESSON_CURVE } from "@/components/Shapes";
 import { LESSONS as BASE, TODAY } from "@/lib/lessons";
+import { slugOf } from "@/lib/content";
 
 // Tab / Lessons — week 10 (Coffee order / T-money / Pharmacy / Airport frames).
 // Swipe the tiles: the one sitting in the yellow slot (x 79) is selected, and the hero photo,
 // "day N" and big title above switch to that lesson. Tap a tile to jump to it; tap the
-// selected tile again to open the lesson (where there is one).
+// selected tile again to open the lesson.
 const HERO = {
   // top = average colour at the top of each photo (for the iPhone status-bar fade)
   "subway\nride": { name: "Subway ride", src: "/images/hero-subway.jpg", x: -41, top: "#637a68" },
@@ -24,7 +25,7 @@ const LESSONS = [
   ...BASE.map((l) => ({
     ...l,
     today: l.day === TODAY,
-    href: l.day === TODAY ? "/lesson/coffee-order/make-it-yours" : undefined,
+    href: l.day === TODAY ? "/lesson/coffee-order/make-it-yours" : `/lesson/${slugOf(l.title)}`,
     hero: HERO[l.title] || { name: cap(l.title.replace("\n", " ")) },
   })),
   { day: 0, title: "the big recap", special: true, href: "/lesson/day-0", hero: { name: "The big recap" } },

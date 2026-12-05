@@ -284,9 +284,10 @@ export function DeckBubble({ x, y, color, title, count, opacity, href, ink = "va
   return href ? <Link href={href} style={s}>{inner}</Link> : <div style={s}>{inner}</div>;
 }
 
-export function GameCard({ x, y, color, ko, en, meta }) {
+export function GameCard({ x, y, color, ko, en, meta, href }) {
+  const Wrap = href ? Link : "div";
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: 182, height: 212 }}>
+    <Wrap href={href} className={href ? "press" : undefined} style={{ position: "absolute", left: x, top: y, width: 182, height: 212, display: "block" }}>
       <Svg w={182} h={213}>
         <rect width="182" height="186" rx="20" fill={color} />
         <path d="M30 185H60L30 213Z" fill={color} />
@@ -297,7 +298,7 @@ export function GameCard({ x, y, color, ko, en, meta }) {
         <span style={{ flex: 1 }} />
         <T w={150} font="dm" size={13} lh={17} color="var(--plum)" style={{ opacity: .75 }}>{meta}</T>
       </div>
-    </div>
+    </Wrap>
   );
 }
 

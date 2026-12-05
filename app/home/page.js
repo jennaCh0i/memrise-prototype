@@ -21,9 +21,9 @@ const DATES = Array.from({ length: TOTAL }, (_, i) => {
 });
 const LESSON_CARDS = [
   { tag: "TODAY · DAY 13", title: "coffee order", src: "/images/barista.jpg", href: "/lesson/coffee-order/make-it-yours" },
-  { tag: "TOMORROW · DAY 12", title: "T-money\ntop-up", src: "/images/tmoney.jpg" },
-  { tag: "DAY 11", title: "pharmacy", src: "/images/pharmacy.jpg" },
-  { tag: "DAY 10", title: "dinner party", src: "/images/dinner.jpg" },
+  { tag: "TOMORROW · DAY 12", title: "T-money\ntop-up", src: "/images/tmoney.jpg", href: "/lesson/t-money-top-up" },
+  { tag: "DAY 11", title: "pharmacy", src: "/images/pharmacy.jpg", href: "/lesson/pharmacy" },
+  { tag: "DAY 10", title: "dinner party", src: "/images/dinner.jpg", href: "/lesson/dinner-party" },
 ];
 const CARD_STEP = 303; // card spacing in the Figma lesson-card row
 // [label, labelY, trackY, fillW, countY, count]
@@ -84,6 +84,7 @@ function DateStrip({ onSelect }) {
 export default function Home() {
   const seoul = useSeoulTime();
   const [left, setLeft] = useState(DAYS_LEFT_TODAY);
+  const [f, setF] = useState(false);
   return (
     <Screen bg="#f7f6f2" top="#FCDE54" nav="Home" height={1349}>
       {/* Header gradient from Figma ("Exclude"): #F7F8EA → #FFCF00, mostly yellow, lightening toward the top */}
@@ -139,7 +140,7 @@ export default function Home() {
 
       {/* Before your trip */}
       {sectionLabel(32, 742, "Before your trip")}
-      <Link href="/flashcards/coffee-order">
+      <Link href="/flashcards/review">
         <Box x={31} y={769} w={178} h={175} r={20} bg="#430b27" />
         <T x={51} y={786} font="dm" size={10} weight={600} lh={13} color="#ffffff">Flashcard</T>
         <T x={51} y={806} w={141} font="serif" size={24} lh="90%" color="#fefff8">{"12 words\nto review"}</T>
@@ -149,7 +150,8 @@ export default function Home() {
       <Photo x={219} y={769} w={178} h={175} r={20} src="/images/seoul.jpg" />
       <Box x={219} y={769} w={178} h={175} r={20} bg="rgba(255, 207, 0, 0.4)" />
       <T x={235} y={786} font="dm" size={10} weight={600} lh={13} color="#000000">Seoul now</T>
-      <T x={236} y={849} font="serif" size={24} lh="120%" color="#ffffff">{`${seoul.day}\n${seoul.time}\n6°C`}</T>
+      <T x={236} y={849} font="serif" size={24} lh="120%" color="#ffffff">{`${seoul.day}\n${seoul.time}\n${f ? "43°F" : "6°C"}`}</T>
+      <button aria-label="Switch °C / °F" onClick={() => setF((x) => !x)} style={{ position: "absolute", left: 219, top: 769, width: 178, height: 175 }} />
 
       {/* Trip readiness */}
       <T x={32} y={970} font="dm" size={15} weight={500} lh={18} color="#7e7e7e">Trip readiness</T>
@@ -164,6 +166,7 @@ export default function Home() {
           <T x={337} y={cy} w={40} font="dm" size={13} weight={500} lh={17} align="right" color="#430b27">{count}</T>
         </div>
       ))}
+      <Link href="/" aria-label="See all lessons" style={{ position: "absolute", left: 31, top: 999, width: 366, height: 232 }} />
     </Screen>
   );
 }

@@ -15,7 +15,6 @@ const LIST_Y = 434;
 
 export default function BigRecap() {
   const [open, setOpen] = useState(null);
-  const [toast, setToast] = useState(false);
   const height = LIST_Y + LESSONS.length * ROW + 140;
 
   return (
@@ -24,7 +23,7 @@ export default function BigRecap() {
       height={height}
       overlay={
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "40px 24px 32px", background: "linear-gradient(180deg, rgba(67,11,39,0) 0%, var(--plum) 45%)" }}>
-          <Button kind="accent" label={toast ? "Run-through starting…" : "Start the final run-through"} onClick={() => setToast(true)} style={{ width: "100%" }} />
+          <Button kind="accent" label="Start the final run-through" href="/lesson/day-0/run" style={{ width: "100%" }} />
         </div>
       }
     >

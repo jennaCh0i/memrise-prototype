@@ -6,12 +6,12 @@ import { BackBtn, Bubble, Hairline, C, TOP } from "@/components/kit";
 // Profile / 01 · Me (week 10)
 const STATS = [["13", "day streak"], ["86", "words"], ["4 / 7", "situations ready"]];
 const ROWS = [
-  ["Focus", "Speaking · Hangul"],
+  ["Focus", "Speaking · Hangul", "/profile/focus"],
   ["Tone", "Auntie", "/profile/tone"],
   ["Language + level", "Korean · Some", "/onboarding?step=2"],
-  ["Notifications", "8:30 am"],
+  ["Notifications", "8:30 am", "/profile/notifications"],
   ["Lock screen + widget", "On", "/onboarding?step=7"],
-  ["Subscription", "Trial · 5 days left"],
+  ["Subscription", "Trial · 5 days left", "/profile/subscription"],
 ];
 const O = 24; // everything below the back link moves down 24 to clear the iOS status-bar blur
 

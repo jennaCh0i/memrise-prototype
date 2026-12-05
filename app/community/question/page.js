@@ -11,6 +11,13 @@ export default function Question() {
   const [saved, setSaved] = useState(false);
   const [draft, setDraft] = useState("");
   const [mine, setMine] = useState([]);
+  const [leo, setLeo] = useState(6);
+  const [mic, setMic] = useState(false);
+  const dictate = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { document.querySelector('input[aria-label="Your answer"]')?.focus(); return; }
+    try { const r = new SR(); r.lang = "ko-KR"; r.onresult = (e) => setDraft((d) => (d ? d + " " : "") + e.results[0][0].transcript); r.onend = () => setMic(false); r.onerror = () => setMic(false); setMic(true); r.start(); } catch (e) { setMic(false); }
+  };
   const send = () => { if (draft.trim()) { setMine((m) => [...m, draft.trim()]); setDraft(""); } };
   return (
     <Screen bg={C.cream} height={912 + mine.length * 80}
@@ -19,9 +26,9 @@ export default function Question() {
           <div style={{ position: "absolute", left: 24, top: 30, width: 300, height: 56, borderRadius: 28, background: C.soft, display: "flex", alignItems: "center", padding: "0 8px 0 20px" }}>
             <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Add an answer…" aria-label="Your answer"
               style={{ flex: 1, minWidth: 0, fontFamily: "var(--dm), var(--ko)", fontSize: 15, color: C.ink2 }} />
-            <span style={{ width: 40, height: 40, borderRadius: 20, background: C.plum, display: "grid", placeItems: "center" }}>
+            <button type="button" aria-label="Dictate" onClick={dictate} className={mic ? "pulse" : ""} style={{ width: 40, height: 40, borderRadius: 20, background: C.plum, display: "grid", placeItems: "center" }}>
               <svg width="16" height="20" viewBox="0 0 16 20" fill={C.paper}><rect x="4.5" y="0" width="7" height="12" rx="3.5" /><path d="M1.5 9a6.5 6.5 0 0 0 13 0" stroke={C.paper} strokeWidth="1.8" fill="none" /><rect x="7.1" y="15" width="1.8" height="4" /></svg>
-            </span>
+            </button>
           </div>
           <button type="submit" aria-label="Send" style={{ position: "absolute", left: 336, top: 32, width: 52, height: 52, borderRadius: 26, background: C.plum, display: "grid", placeItems: "center" }}>
             <T font="dm" size={17} weight={500} color={C.paper}>↑</T>
@@ -55,7 +62,7 @@ export default function Question() {
       <T x={24} y={588 + O + 8} w={28} align="center" font="dm" size={11} weight={600} color={C.plum}>LO</T>
       <T x={62} y={588 + O + 8} font="dm" size={12} color={C.grey2}>Leo · French, day 12</T>
       <T x={24} y={620 + O + 8} w={372} font="dm" size={13} color={C.ink2}>My host mom laughed when I said 괜찮아요 — apparently it can sound like “it’s fine, I guess.”</T>
-      <T x={24} y={668 + O + 8} font="dm" size={12} weight={500} color={C.grey2}>♥ 6</T>
+      <button onClick={() => setLeo((n) => (n === 6 ? 7 : 6))} style={{ position: "absolute", left: 24, top: 668 + O + 8 }}><T font="dm" size={12} weight={500} color={leo === 7 ? C.plum : C.grey2}>{`${leo === 7 ? "♥" : "♡"} ${leo}`}</T></button>
       <Hairline y={700 + O + 8} />
       {mine.map((m, k) => {
         const y = 716 + O + 8 + k * 80;

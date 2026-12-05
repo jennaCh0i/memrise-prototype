@@ -1,22 +1,26 @@
+"use client";
 import Link from "next/link";
 import { Screen, Box, T, Avatar, ME, DeckBubble } from "@/components/ui";
 import { Wordmark } from "@/components/Shapes";
+import { useToast } from "@/components/LessonDetail";
 
 // Tab / Flash cards — week 10 (420 × 1146): neutral due bar, 2-column bubbles, locked decks.
 const DECKS = [
   { x: 22, y: 339, c: "#ffcf00", t: "coffee\norder", n: "8", href: "/flashcards/coffee-order" },
-  { x: 214, y: 339, c: "#e1b3e3", t: "takeout", n: "6" },
-  { x: 22, y: 515, c: "#b1c2fa", t: "t-money", n: "5" },
-  { x: 215, y: 516, c: "#430b27", t: "airport", n: "4", ink: "#deded8" },
-  { x: 22, y: 698, c: "#ec4e32", t: "pharmacy", n: "5" },
-  { x: 218, y: 698, c: "#e1ded1", locked: true },
-  { x: 22, y: 874, c: "#e1ded1", locked: true },
-  { x: 218, y: 874, c: "#e1ded1", locked: true },
+  { x: 214, y: 339, c: "#e1b3e3", t: "takeout", n: "6", href: "/flashcards/takeout" },
+  { x: 22, y: 515, c: "#b1c2fa", t: "t-money", n: "5", href: "/flashcards/t-money" },
+  { x: 215, y: 516, c: "#430b27", t: "airport", n: "4", ink: "#deded8", href: "/flashcards/airport" },
+  { x: 22, y: 698, c: "#ec4e32", t: "pharmacy", n: "5", href: "/flashcards/pharmacy" },
+  { x: 218, y: 698, c: "#e1ded1", locked: "dinner party", day: 10 },
+  { x: 22, y: 874, c: "#e1ded1", locked: "hair salon", day: 9 },
+  { x: 218, y: 874, c: "#e1ded1", locked: "phone plan", day: 8 },
 ];
 
 export default function FlashCards() {
+  const [toast, setToast] = useToast();
   return (
-    <Screen bg="#f7f6f2" nav="Flash cards" height={1146}>
+    <Screen bg="#f7f6f2" nav="Flash cards" height={1146}
+      overlay={toast && <div style={{ position: "absolute", left: 0, top: 0, width: 420, height: 912, pointerEvents: "none" }}><div style={{ position: "absolute", left: 0, top: -24 }}>{toast}</div></div>}>
       <Wordmark />
       <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
       <T x={26} y={150} font="serif" size={44} lh="56px" color="#2a2a28">flash cards</T>
@@ -27,7 +31,11 @@ export default function FlashCards() {
         <T x={339} y={241} w={48} font="dm" size={22} weight={500} lh="29px" align="center" color="#fefff8">→</T>
       </Link>
       {DECKS.map((d, i) => (
-        <DeckBubble key={i} x={d.x} y={d.y} color={d.c} title={d.t} count={d.n} href={d.href} ink={d.ink} locked={d.locked} />
+        <div key={i}>
+          <DeckBubble x={d.x} y={d.y} color={d.c} title={d.t} count={d.n} href={d.href} ink={d.ink} locked={!!d.locked} />
+          {d.locked && <button aria-label={`${d.locked} deck, locked`} onClick={() => setToast(`The ${d.locked} deck unlocks after the day ${d.day} lesson`)}
+            style={{ position: "absolute", left: d.x, top: d.y, width: 184, height: 164 }} />}
+        </div>
       ))}
     </Screen>
   );

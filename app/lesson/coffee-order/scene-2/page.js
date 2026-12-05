@@ -285,7 +285,7 @@ function Done() {
       </svg>
       <T x={29} y={354} w={362} align="center" font="serif" size={41} lh="92%" color={PLUM}>{"Awesome.\nContinue learning\nand challenge yourself!"}</T>
       <Button x={24} y={746} kind="light" label="Practice in flash cards" href="/flashcards/coffee-order" />
-      <Button x={24} y={818} kind="brand" label="Next scene: pay and say thanks" href="/lesson/coffee-order" />
+      <Button x={24} y={818} kind="brand" label="Next scene: For here or to go?" href="/lesson/coffee-order/scene/3" />
     </Screen>
   );
 }
