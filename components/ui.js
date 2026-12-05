@@ -235,9 +235,14 @@ export const bubblePath = (w, bh, h, r = 26) =>
   `M${r} 0H${w - r}C${w - r * 0.333} 0 ${w} ${r * 0.333} ${w} ${r}V${bh - r}C${w} ${bh - r * 0.333} ${w - r * 0.333} ${bh} ${w - r} ${bh}H${w * 0.481}C${w * 0.261} ${bh} ${w * 0.097} ${bh + (h - bh) * 0.35} ${w * 0.081} ${h}V${bh}H${r}C${r * 0.333} ${bh} 0 ${bh - r * 0.333} 0 ${bh - r}V${r}C0 ${r * 0.333} ${r * 0.333} 0 ${r} 0Z`;
 
 // Flash card — one coloured speech bubble, nothing else on it. Front: the Korean word. Tap: the meaning.
-export function WordStack({ x, y, card, flipped, onFlip, color = "var(--yellow)", ink = "var(--plum)" }) {
-  const dark = color === "#430b27";
-  const fill = flipped ? (dark ? "var(--yellow)" : "var(--plum)") : color, fg = flipped ? (dark ? "var(--plum)" : "var(--paper)") : ink;
+export function WordStack({ x, y, card, flipped, onFlip, color = "#ffcf00" }) {
+  // soft tint of the deck colour (about a third of it on the cream) — colour, but quiet
+  const tint = (hex) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex); if (!m) return "#f3ecd0";
+    const n = parseInt(m[1], 16), mix = (c, b) => Math.round(c * 0.3 + b * 0.7);
+    return `rgb(${mix(n >> 16, 0xfe)}, ${mix((n >> 8) & 255, 0xff)}, ${mix(n & 255, 0xf8)})`;
+  };
+  const fill = flipped ? "var(--plum)" : tint(color), fg = flipped ? "var(--paper)" : "var(--plum)";
   return (
     <button onClick={onFlip} aria-label="Flip card" className="press" style={{ position: "absolute", left: x, top: y, width: 372, height: 224, padding: 0 }}>
       <Svg w={372} h={224} d={bubblePath(372, 196, 224)} fill={fill} style={{ transition: "fill .25s" }} />

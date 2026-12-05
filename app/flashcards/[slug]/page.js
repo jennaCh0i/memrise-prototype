@@ -27,7 +27,7 @@ export default function Deck() {
       <div style={{ position: "absolute", left: 26, top: 199, lineHeight: "30px", whiteSpace: "pre", color: "var(--plum)", fontFamily: "var(--serif)" }}>
         <span style={{ ...type("columba", 28) }}>{due}</span><span style={{ ...type("serif", 20) }}> </span><span style={{ ...type("serif", 20) }}>due today</span>
       </div>
-      <WordStack x={24} y={244} color={d.color} ink={d.ink || "var(--plum)"} card={d.cards[i]} flipped={flipped} onFlip={() => { if (!flipped) say(d.cards[i].ko); setFlipped((f) => !f); }} />
+      <WordStack x={24} y={244} color={d.color} card={d.cards[i]} flipped={flipped} onFlip={() => { if (!flipped) say(d.cards[i].ko); setFlipped((f) => !f); }} />
       <T x={24} y={484} font="dm" size={13} lh={17} color="var(--ash)">{`In this deck · ${d.cards.length - 1} more words`}</T>
       {d.cards.slice(1).map((c, k) => (
         <MenuRow key={c.ko} x={24} y={513 + k * 72} word={c.ko} meaning={c.meaning} full={c.full} due={c.due}
