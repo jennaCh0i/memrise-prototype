@@ -72,9 +72,32 @@ export function Shell({ children }) {
             <a href="/home" target="_blank" rel="noreferrer">Open the prototype ↗</a>
           </div>
         </aside>
-        <main className="bg-main">{children}</main>
+        <div className="bg-body">
+          <main className="bg-main">{children}</main>
+          <Toc page={cur} key={path} />
+        </div>
       </div>
     </div>
+  );
+}
+
+function Toc({ page }) {
+  const [on, setOn] = useState(page.anchors[0]?.[0]);
+  useEffect(() => {
+    const root = document.getElementById("bg-root"); if (!root) return;
+    const tick = () => {
+      let cur = page.anchors[0]?.[0];
+      for (const [id] of page.anchors) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) cur = id; }
+      setOn(cur);
+    };
+    tick(); root.addEventListener("scroll", tick, { passive: true });
+    return () => root.removeEventListener("scroll", tick);
+  }, [page]);
+  return (
+    <aside className="bg-toc">
+      <div className="t">On this page</div>
+      {page.anchors.map(([id, label]) => <a key={id} href={`#${id}`} className={on === id ? "on" : ""}>{label}</a>)}
+    </aside>
   );
 }
 

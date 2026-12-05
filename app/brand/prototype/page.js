@@ -23,8 +23,8 @@ export default function Prototype() {
   return (
     <Page title="Prototype" lede="Four scenarios, one live app. Everything below is the real prototype — tap through it right here, or open it on your phone.">
       <section id="try-it" className="bg-sec">
-        <div className="bg-grid g2" style={{ alignItems: "center", gap: 40 }}>
-          <div style={{ maxWidth: 360, width: "100%", justifySelf: "center" }}><Phone key={src} src={src} live cap="Live prototype · tap through it" /></div>
+        <div className="bg-grid g2 bg-tryrow" style={{ alignItems: "start", gap: 48 }}>
+          <div className="bg-live bg-try" style={{ justifySelf: "center" }}><Phone key={src} src={src} live cap="Live prototype · tap through it" /></div>
           <div>
             <h2 className="bg-h2">Try it</h2>
             <p className="bg-p">This phone is running the actual app. Pick a scenario to jump straight to its first screen.</p>

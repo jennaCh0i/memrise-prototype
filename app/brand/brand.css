@@ -107,3 +107,33 @@
 .bg-table th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a39e94; padding: 0 12px 10px 0; border-bottom: 1px solid #ebe8df; }
 .bg-table td { padding: 14px 12px 14px 0; border-bottom: 1px solid #ebe8df; vertical-align: middle; color: #4a4640; }
 .bg-scroll-x { overflow-x: auto; }
+
+/* ---------- desktop ---------- */
+.bg-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.bg-toc { display: none; }
+@media (min-width: 1360px) {
+  .bg-body { grid-template-columns: minmax(0, 1fr) 220px; }
+  .bg-toc { display: block; position: sticky; top: 0; align-self: start; height: 100vh; padding: 56px 24px 40px 0; overflow-y: auto; scrollbar-width: none; }
+  .bg-toc::-webkit-scrollbar { display: none; }
+  .bg-toc .t { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a39e94; margin-bottom: 10px; }
+  .bg-toc a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid #ebe8df; font-size: 13px; color: #7a756d; }
+  .bg-toc a:hover { color: var(--plum); }
+  .bg-toc a.on { border-left-color: var(--plum); color: var(--plum); font-weight: 500; }
+}
+@media (min-width: 901px) { .bg-main { max-width: 1440px; padding-left: clamp(40px, 4.5vw, 88px); padding-right: clamp(40px, 4vw, 72px); } .bg-tryrow { grid-template-columns: auto minmax(0, 1fr) !important; } }
+@media (min-width: 1600px) {
+  .bg-p { font-size: 18px; }
+  .bg-lede { font-size: 22px; max-width: 820px; }
+  .bg-p { max-width: 820px; }
+  .bg-card p { font-size: 16px; }
+  .bg-strip > * { flex-basis: 250px; }
+}
+/* the live phone always fits the screen height */
+.bg-live { width: min(380px, calc((100vh - 140px) * 420 / 912 + 18px)); }
+@media (min-width: 901px) { .bg-try { position: sticky; top: 24px; } }
+/* hide the mobile layout until the window is genuinely narrow */
+@media (min-width: 721px) and (max-width: 900px) {
+  .bg-shell { grid-template-columns: 240px minmax(0, 1fr); }
+  .bg-side { position: sticky; inset: auto; width: auto; transform: none; box-shadow: none; z-index: auto; }
+  .bg-top, .bg-scrim { display: none; }
+}
