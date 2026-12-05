@@ -11,7 +11,7 @@ const STATS = [
 ];
 const COLORS = ["#b1c2fa", "#e1b3e3", "#ffcf00", "#ef6b4d"];
 const ROW = 72; // 64 tall row + 8 gap
-const LIST_Y = 426;
+const LIST_Y = 434;
 
 export default function BigRecap() {
   const [open, setOpen] = useState(null);
@@ -28,19 +28,19 @@ export default function BigRecap() {
         </div>
       }
     >
-      <BackLink x={24} y={66} color="var(--paper)" />
+      <BackLink x={24} y={96} color="var(--paper)" />
 
-      <Chip x={24} y={124} kind="accent" label="day 0 · D-day ✈" />
-      <T x={24} y={164} font="serif" size={48} lh={48} color="var(--paper)">the big recap</T>
-      <T x={24} y={222} w={372} font="dm" size={15} lh="140%" color="#d9c6cf">
+      <Chip x={24} y={132} kind="accent" label="day 0 · D-day ✈" />
+      <T x={24} y={172} font="serif" size={48} lh={48} color="var(--paper)">the big recap</T>
+      <T x={24} y={230} w={372} font="dm" size={15} lh="140%" color="#d9c6cf">
         Every situation from the last 17 days in one run-through. One phrase each, out loud, before you land.
       </T>
 
       {STATS.map(([n, label], i) => (
         <div key={label}>
-          <Box x={24 + i * 128} y={296} w={116} h={96} r={20} bg="rgba(254,255,248,0.08)" />
-          <T x={38 + i * 128} y={306} font="columba" size={40} lh={48} color="var(--yellow)">{n}</T>
-          <T x={38 + i * 128} y={358} font="dm" size={12} lh={16} color="#d9c6cf">{label}</T>
+          <Box x={24 + i * 128} y={304} w={116} h={96} r={20} bg="rgba(254,255,248,0.08)" />
+          <T x={38 + i * 128} y={314} font="columba" size={40} lh={48} color="var(--yellow)">{n}</T>
+          <T x={38 + i * 128} y={366} font="dm" size={12} lh={16} color="#d9c6cf">{label}</T>
         </div>
       ))}
 

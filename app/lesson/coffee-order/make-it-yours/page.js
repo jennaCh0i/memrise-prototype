@@ -17,8 +17,8 @@ const WHO = ["Just me", "Someone older", "A friend", "Ordering for a group"];
 function Header() {
   return (
     <>
-      <T x={24} y={121} font="dm" size={12} weight={500} ls="0.06em" lh={16} color="#430b27">DAY 13 · COFFEE ORDER</T>
-      <T x={21} y={143} font="serif" size={34} lh="110%" ls="-0.01em" color="#2a2a28">Make it your order</T>
+      <T x={24} y={137} font="dm" size={12} weight={500} ls="0.06em" lh={16} color="#430b27">DAY 13 · COFFEE ORDER</T>
+      <T x={21} y={159} font="serif" size={34} lh="110%" ls="-0.01em" color="#2a2a28">Make it your order</T>
     </>
   );
 }
@@ -34,17 +34,17 @@ export default function MakeItYours() {
   if (step === 2) {
     return (
       <Screen bg="#f3f4ef">
-        <button onClick={() => setStep(1)} style={{ position: "absolute", left: 24, top: 66, height: 24, display: "flex", alignItems: "center", gap: 8, color: "var(--ink-soft)" }}>
+        <button onClick={() => setStep(1)} style={{ position: "absolute", left: 24, top: 96, height: 24, display: "flex", alignItems: "center", gap: 8, color: "var(--ink-soft)" }}>
           <T font="dm" size={20} lh={24}>←</T><T font="dm" size={15} lh={20}>back</T>
         </button>
         <Header />
-        <T x={24} y={223} font="dm" size={15} weight={500} lh={20} color="#a3a3a3">Who&apos;s with you?</T>
+        <T x={24} y={239} font="dm" size={15} weight={500} lh={20} color="#a3a3a3">Who&apos;s with you?</T>
         <div role="radiogroup">
           {WHO.map((label, i) => {
             const on = who === label;
             return (
               <button key={label} role="radio" aria-checked={on} onClick={() => setWho(label)}
-                style={{ position: "absolute", left: 24, top: 265 + i * 72, width: 363, height: 64, padding: 0, textAlign: "left" }}>
+                style={{ position: "absolute", left: 24, top: 281 + i * 72, width: 363, height: 64, padding: 0, textAlign: "left" }}>
                 <Box x={0} y={0} w={363} h={64} r={20} bg={on ? "#430b27" : "#ecebe4"} style={{ transition: "background .15s" }} />
                 <T x={16} y={22} font="dm" size={15} lh={20} color={on ? "#fefff8" : "#2b2b2b"}>{label}</T>
               </button>
@@ -58,13 +58,13 @@ export default function MakeItYours() {
 
   return (
     <Screen bg="#f3f4ef">
-      <BackLink x={24} y={66} href="/" />
+      <BackLink x={24} y={96} href="/" />
       <Header />
 
       {/* your go-to order */}
-      <Box x={24} y={233} w={370} h={237} r={20} bg="#ecebe4" />
+      <Box x={24} y={257} w={370} h={213} r={20} bg="#ecebe4" />
       <textarea value={order} onChange={(e) => setOrder(e.target.value)} placeholder="what is your go to order?" aria-label="Your go-to order"
-        style={{ position: "absolute", left: 24, top: 233, width: 370, height: 237, padding: "24px 24px 24px 31px", background: "transparent", border: 0, resize: "none",
+        style={{ position: "absolute", left: 24, top: 257, width: 370, height: 213, padding: "24px 24px 24px 31px", background: "transparent", border: 0, resize: "none",
           fontFamily: "var(--dm), var(--ko)", ...type("dm", 22), color: "#2a2a28" }} />
 
       <T x={28} y={487} font="dm" size={15} weight={500} lh={20} color="#a3a3a3">Popular picks:</T>

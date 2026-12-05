@@ -30,7 +30,7 @@ function say(text, rate = 0.8) {
 
 function Back({ onClick, color = "#444444" }) {
   return (
-    <button onClick={onClick} style={{ position: "absolute", left: 24, top: 70, height: 26, display: "flex", alignItems: "center", gap: 12, color }}>
+    <button onClick={onClick} style={{ position: "absolute", left: 24, top: 96, height: 26, display: "flex", alignItems: "center", gap: 12, color }}>
       <T font="dm" size={20} lh={26} color={color}>←</T><T font="dm" size={15} lh={20} color={color}>back</T>
     </button>
   );
@@ -52,7 +52,7 @@ const SpeakIcon = ({ c = "#151515", size = 18 }) => (
 function ModePill({ kind }) {
   const listen = kind === "listen";
   return (
-    <div style={{ position: "absolute", left: 24, top: 112, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#b1c2fa" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
+    <div style={{ position: "absolute", left: 24, top: 136, height: 32, width: listen ? 112 : 104, borderRadius: 16, background: listen ? "#b1c2fa" : YELLOW, display: "flex", alignItems: "center", gap: 4, paddingLeft: 12 }}>
       {listen ? <ListenIcon /> : <SpeakIcon />}
       <T font="dm" size={11} weight={600} ls="0.08em" lh={14} color={PLUM}>{listen ? "LISTEN" : "SPEAK"}</T>
     </div>

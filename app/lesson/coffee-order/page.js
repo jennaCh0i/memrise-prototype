@@ -24,7 +24,7 @@ export default function SituationDetail() {
       <Photo x={-48} y={-166} w={516} h={774} src="/images/barista.jpg" />
       <Box x={0} y={125} w={420} h={481} style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.8) 100%)" }} />
       <Svg x={0} y={321} w={420} h={608} d={DETAIL_CURVE} fill="#F3F4EF" />
-      <Link href="/lesson/coffee-order/make-it-yours"><T x={24} y={72} font="dm" size={15} lh={20} color="var(--paper)">←  back</T></Link>
+      <Link href="/lesson/coffee-order/make-it-yours"><T x={24} y={96} font="dm" size={15} lh={20} color="var(--paper)">←  back</T></Link>
 
       <T x={24} y={212} font="serif" size={48} lh={61} ls="-0.01em" color="#ffffff">coffee order</T>
       <T x={24} y={278} font="dm" size={13} weight={500} lh={17} color="#ffffff">5 scenes · about 6 min each · polite 해요체</T>

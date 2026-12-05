@@ -164,8 +164,8 @@ export default function SpeakingRoom() {
       </>
     }>
       {/* header */}
-      <Link href="/community"><T x={24} y={71} font="dm" size={15} lh={20} color="var(--paper)">←  back</T></Link>
-      <Link href="/community" className="press" style={{ position: "absolute", left: 307, top: 67, width: 96, height: 30, borderRadius: 999, background: "#ef6b4d", color: "var(--paper)",
+      <Link href="/community"><T x={24} y={96} font="dm" size={15} lh={20} color="var(--paper)">←  back</T></Link>
+      <Link href="/community" className="press" style={{ position: "absolute", left: 307, top: 92, width: 96, height: 30, borderRadius: 999, background: "#ef6b4d", color: "var(--paper)",
         display: "grid", placeItems: "center", fontFamily: "var(--dm)", ...type("dm", 13) }}>Leave</Link>
       <T x={24} y={126} font="serif" size={28} lh={36} color="var(--paper)">Korean speaking room</T>
       <Chip x={24} y={171} kind="accent" label="All levels" />
