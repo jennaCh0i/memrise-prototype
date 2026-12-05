@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-// Splash: plays splash.mp4 (420 × 912, ~2s) once each time the app is opened, then fades into the app.
+// Splash: plays splash-v2.mp4 (420 × 912, ~2s) once each time the app is opened, then fades into the app.
 // sessionStorage keeps it from replaying on every tab switch; a fresh launch starts a new session.
 export default function Splash() {
   const [show, setShow] = useState(false);
@@ -25,7 +25,7 @@ export default function Splash() {
   if (!show) return null;
   return (
     <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 1000, background: "#3d092d", opacity: leaving ? 0 : 1, transition: "opacity .38s ease", pointerEvents: leaving ? "none" : "auto" }}>
-      <video ref={v} src="/splash.mp4" poster="/splash-poster.jpg" muted playsInline autoPlay preload="auto"
+      <video ref={v} src="/splash-v2.mp4" poster="/splash-v2-poster.jpg" muted playsInline autoPlay preload="auto"
         onEnded={() => setLeaving(true)} onError={() => setLeaving(true)}
         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
     </div>
