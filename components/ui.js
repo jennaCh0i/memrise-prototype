@@ -73,6 +73,15 @@ export function Screen({ bg = "#f3f4ef", top, nav, height = 912, children, overl
     const color = m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || "#f7f6f2" : edge;
     document.documentElement.style.background = color;
     document.body.style.background = color;
+    // iOS 26 Safari / Home Screen web apps: a fixed element at the very top with its own background
+    // makes Safari paint the status bar in that colour instead of its white fade (WebKit bug 305546).
+    let tint = document.getElementById("status-tint");
+    if (!tint) {
+      tint = document.createElement("div"); tint.id = "status-tint";
+      tint.style.cssText = "position:fixed;top:0;left:0;right:0;height:max(env(safe-area-inset-top),1px);z-index:1000;pointer-events:none;";
+      document.body.appendChild(tint);
+    }
+    tint.style.background = color;
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
     meta.content = color;
