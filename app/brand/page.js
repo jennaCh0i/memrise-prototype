@@ -1,5 +1,5 @@
 "use client";
-import { Page, Sec, Fig, Lockup, Note } from "./kit";
+import { Page, Sec, Fig, Note, Items } from "./kit";
 
 const STATS = [["70–87M", "registered learners (figures vary by source)"], ["20+", "languages offered"], ["4.8", "App Store rating · 287,000+ ratings"], ["2.67", "out of 5 · user-flow rating (Mobbin)"], ["2018", "last funding round, while competitors scaled"]];
 const OFFER = [
@@ -24,20 +24,16 @@ const INSIGHTS = [
 
 export default function Introduction() {
   return (
-    <Page title="Brand guidelines" crumb="Introduction"
-      lede="Memrise, rebranded for the committed learner. How the brand looks, sounds and behaves — from the logo to the app you can try at the end.">
-      <section id="overview" className="bg-sec">
-        <div className="bg-tile" style={{ background: "var(--plum)", padding: "clamp(28px, 6vw, 72px)", display: "grid", gap: 28 }}>
-          <Lockup size={72} dark />
-          <div className="bg-quote" style={{ color: "var(--paper)", fontSize: "clamp(44px, 7vw, 104px)" }}>More than hello.</div>
-          <div style={{ color: "#d9c6cf", fontSize: 15, lineHeight: 1.6 }}>Jenna Choi · Communication Design 5: Visual IxD · Fall 2026</div>
-        </div>
-        <div className="bg-grid g3" style={{ marginTop: 16 }}>
+    <Page title="Brand guidelines"
+      lede="Memrise is the language app for people with a real reason to speak. This is an introduction to who we are, what we stand for, and how the brand shows up — from the logo to the app you can try at the end."
+      extra={
+        <div className="bg-grid g3">
           <Fig src="/brand/poster-01.webp" cap="Poster · the wordmark, unscripted" />
           <Fig src="/brand/poster-03.webp" cap="Poster · Get the joke!" />
           <Fig src="/brand/screens/10-home.webp" cap="App · Home, counting down to Seoul" bg="#f3f4ef" ratio="801 / 1200" pos="top" />
         </div>
-      </section>
+      }>
+      
 
       <Sec id="about" title="About Memrise"
         intro="Memrise is a London-based language app, launched in 2010 as a flashcard and spaced-repetition tool. It has grown into a video-based, AI-assisted platform built around native-speaker content. Its stated mission: help people learn a language well enough to use it in real life — not just pass a test.">
@@ -55,14 +51,14 @@ export default function Introduction() {
       </Sec>
 
       <Sec id="pain-points" title="Pain points" intro="From App Store reviews, Reddit threads and a walk through the current app.">
-        <div className="bg-grid g3">{PAINS.map(([t, d], i) => <div key={t} className="bg-card"><span className="bg-num">{String(i + 1).padStart(2, "0")}</span><h4>{t}</h4><p>{d}</p></div>)}</div>
+        <Items items={PAINS} />
       </Sec>
 
       <Sec id="insights" title="Insights & needs" intro="The committed adult learner, 25–40: relocating for work or love, needing client-facing fluency, or reconnecting with a heritage language. Many already tried Duolingo, kept the streak, and still froze when it counted. They don’t want to be scored — they want to be understood.">
-        <div className="bg-grid g2">{INSIGHTS.map(([t, d], i) => <div key={t} className="bg-card"><span className="bg-num">{String(i + 1).padStart(2, "0")}</span><h4>{t}</h4><p>{d}</p></div>)}</div>
-        <div className="bg-tile pad" style={{ marginTop: 16, background: "#fff4c2" }}>
+        <Items items={INSIGHTS} />
+        <div className="bg-tile pad" style={{ marginTop: 48, background: "var(--yellow)", padding: "48px 24px" }}>
           <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>The need, in one line</span>
-          <div className="bg-quote" style={{ fontSize: "clamp(28px, 3.4vw, 44px)", marginTop: 10 }}>Turn Memrise from a passive study app into an active language habit — built around real human voices, daily structure and visible progress.</div>
+          <div className="bg-quote" style={{ fontSize: "clamp(28px, 3.4vw, 44px)", marginTop: 10, color: "var(--plum)" }}>Turn Memrise from a passive study app into an active language habit — built around real human voices, daily structure and visible progress.</div>
         </div>
         <Note>Stats and pain points are from your week 2 research page in Figma. Double-check the user numbers before presenting — sources disagree.</Note>
       </Sec>

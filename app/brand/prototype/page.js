@@ -42,10 +42,10 @@ export default function Prototype() {
 
       {SCENARIOS.map((s) => (
         <section key={s.id} id={s.id} className="bg-sec">
-          <span className="bg-eyebrow">{`Scenario ${s.n}`}</span>
-          <h2 className="bg-h2" style={{ marginTop: 6 }}>{s.title}</h2>
-          <p className="bg-p">{s.text}</p>
-          <button className="bg-btn" style={{ marginTop: 18 }} onClick={() => play(s.start)}>Play this scenario ▶</button>
+          <div className="bg-sec-head">
+            <div><span className="bg-eyebrow">{`Scenario ${s.n}`}</span><h2 className="bg-h2" style={{ marginTop: 4 }}>{s.title}</h2></div>
+            <div><p className="bg-p">{s.text}</p><button className="bg-btn" style={{ marginTop: 18 }} onClick={() => play(s.start)}>Play this scenario ▶</button></div>
+          </div>
           <div className="bg-strip">
             {s.shots.map(([f, c], i) => <Phone key={f} src={`/brand/screens/${f}.webp`} cap={`${i + 1} · ${c}`} />)}
           </div>
@@ -53,9 +53,8 @@ export default function Prototype() {
       ))}
 
       <section id="iphone" className="bg-sec">
-        <h2 className="bg-h2">On iPhone</h2>
-        <p className="bg-p">The same app runs as a native iPhone app: a small SwiftUI shell built in Xcode wraps the live prototype, so it opens full screen with its own icon and picks up every design update without a rebuild. It can also be added to the home screen from Safari.</p>
-        <div className="bg-grid g3" style={{ marginTop: 24 }}>
+        <div className="bg-sec-head"><h2 className="bg-h2">On iPhone</h2><p className="bg-p">The same app runs as a native iPhone app: a small SwiftUI shell built in Xcode wraps the live prototype, so it opens full screen with its own icon and picks up every design update without a rebuild. It can also be added to the home screen from Safari.</p></div>
+        <div className="bg-grid g3" style={{ marginTop: 48 }}>
           <div className="bg-card"><span className="bg-num">01</span><h4>Live on the web</h4><p>memrise-prototype.vercel.app — Next.js, deployed on Vercel.</p></div>
           <div className="bg-card"><span className="bg-num">02</span><h4>Native shell</h4><p>SwiftUI + WKWebView, built and signed in Xcode, installed on iPhone Air.</p></div>
           <div className="bg-card"><span className="bg-num">03</span><h4>Real speech</h4><p>Korean text-to-speech and the phone’s speech recognition in every scene.</p></div>

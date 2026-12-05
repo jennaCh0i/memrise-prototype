@@ -5,105 +5,125 @@ import { useEffect, useMemo, useState } from "react";
 import { PAGES, href, UPDATED } from "./nav";
 
 // ---------- logo (built from the Figma components: mark paths + FAIRE Octave wordmark) ----------
-export function Mark({ size = 48, bottom = "#4F002B", top = "#FFC500" }) {
+export function Mark({ size = 48, bottom = "#4F002B", top = "#FFC500", style }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 142 142" aria-hidden="true" style={{ display: "block", flex: "none" }}>
+    <svg width={size} height={size} viewBox="0 0 142 142" aria-hidden="true" style={{ display: "block", flex: "none", ...style }}>
       <path d="M0 20.3121C0 9.09403 9.09404 0 20.3121 0H121.4C132.618 0 141.712 9.09403 141.712 20.3121V70.8561H0V20.3121Z" fill={top} />
       <path d="M0 70.8561H141.712V121.4C141.712 132.618 132.618 141.712 121.4 141.712H20.3121C9.09403 141.712 0 132.618 0 121.4V70.8561Z" fill={bottom} />
       <path d="M112.836 70.883C112.06 70.8639 111.276 70.8561 110.484 70.8561C89.5044 70.8561 70.5014 77.5859 46.3552 96.3643V72.9824C46.3552 71.5651 45.5621 70.8561 43.5829 70.8561H110.484H112.897L112.836 70.883Z" fill={top} />
     </svg>
   );
 }
-export function Lockup({ size = 48, dark = false, stacked = false }) {
-  const ink = dark ? "#F3F4EF" : "#4F002B";
+export function Lockup({ size = 48, dark = false, stacked = false, ink }) {
+  const c = ink || (dark ? "#F3F4EF" : "#4F002B");
   return (
     <span style={{ display: "inline-flex", flexDirection: stacked ? "column" : "row", alignItems: "center", gap: stacked ? size * 0.08 : size * 0.18 }} aria-label="memrise">
       <Mark size={size} bottom={dark ? "#EC4E32" : "#4F002B"} />
-      <span style={{ fontFamily: "var(--serif)", fontSize: size * (stacked ? 0.46 : 0.8), lineHeight: 1, color: ink, letterSpacing: "-0.01em", marginTop: stacked ? 0 : -size * 0.08 }}>memrise</span>
+      <span style={{ fontFamily: "var(--serif)", fontSize: size * (stacked ? 0.46 : 0.8), lineHeight: 1, color: c, letterSpacing: "-0.01em", marginTop: stacked ? 0 : -size * 0.08 }}>memrise</span>
     </span>
   );
 }
 
-// ---------- page shell ----------
+const SearchIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
+const PanelIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>;
+
+// ---------- page shell: sidebar + content ----------
 export function Shell({ children }) {
   const path = usePathname();
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);       // mobile drawer
+  const [collapsed, setCollapsed] = useState(false); // desktop sidebar
+  const [active, setActive] = useState(null);
   useEffect(() => { setOpen(false); }, [path]);
   const cur = PAGES.find((p) => href(p) === path) || PAGES[0];
+
+  // which section is on screen (for the sub-nav), and reveal-on-scroll
+  useEffect(() => {
+    const root = document.getElementById("bg-root"); if (!root) return;
+    const tick = () => {
+      let id = cur.anchors[0]?.[0];
+      for (const [a] of cur.anchors) { const el = document.getElementById(a); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) id = a; }
+      setActive(id);
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root, threshold: 0.05 });
+    const watch = () => document.querySelectorAll(".bg-reveal:not(.in)").forEach((el) => io.observe(el));
+    watch(); const t = setTimeout(watch, 300);
+    tick(); root.addEventListener("scroll", tick, { passive: true });
+    return () => { root.removeEventListener("scroll", tick); io.disconnect(); clearTimeout(t); };
+  }, [cur]);
+
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return PAGES;
     return PAGES.filter((p) => (p.title + " " + p.keywords + " " + p.anchors.map((a) => a[1]).join(" ")).toLowerCase().includes(s));
   }, [q]);
-  let lastGroup = null;
+
   return (
     <div className="bg-root" id="bg-root">
       <div className="bg-top">
-        <Link href="/brand"><Lockup size={28} /></Link>
-        <button className="bg-btn light" style={{ height: 36 }} onClick={() => setOpen(true)}>Menu</button>
+        <Link href="/brand" className="bg-brand"><Mark size={28} /><span><b>Memrise</b><small>Brand guidelines</small></span></Link>
+        <button className="bg-btn light" style={{ height: 34 }} onClick={() => setOpen(true)}>Menu</button>
       </div>
       {open && <div className="bg-scrim" onClick={() => setOpen(false)} />}
-      <div className="bg-shell">
+      {collapsed && <button className="bg-reopen" aria-label="Show sidebar" onClick={() => setCollapsed(false)}><PanelIcon /></button>}
+      <div className={`bg-shell${collapsed ? " collapsed" : ""}`}>
         <aside className={`bg-side${open ? " open" : ""}`}>
-          <Link href="/brand" className="bg-brand"><Lockup size={34} /></Link>
-          <div className="bg-brand-sub">Brand guidelines · Korean for real life</div>
-          <input className="bg-search" placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the guidelines" />
-          <nav>
+          <div className="bg-side-head">
+            <Link href="/brand" className="bg-brand"><Mark size={28} /><span><b>Memrise</b><small>Brand guidelines</small></span></Link>
+            <button className="bg-icon-btn" aria-label="Hide sidebar" onClick={() => (window.innerWidth <= 860 ? setOpen(false) : setCollapsed(true))}><PanelIcon /></button>
+          </div>
+          <label className="bg-search"><SearchIcon /><input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the guidelines" /></label>
+          <nav className="bg-nav">
             {list.map((p) => {
-              const on = p === cur && !q;
-              const head = p.group !== lastGroup ? (lastGroup = p.group) : null;
+              const on = p === cur;
               return (
                 <div key={p.slug}>
-                  {head && <div className="bg-group">{head}</div>}
                   <Link href={href(p)} className={`bg-link${on ? " on" : ""}`}>{p.title}</Link>
                   {(on || q) && (
                     <div className="bg-sub">
-                      {p.anchors.map(([id, label]) => <Link key={id} href={`${href(p)}#${id}`} onClick={() => setOpen(false)}>{label}</Link>)}
+                      {p.anchors.map(([id, label]) => <Link key={id} href={`${href(p)}#${id}`} className={on && active === id ? "on" : ""} onClick={() => setOpen(false)}>{label}</Link>)}
                     </div>
                   )}
                 </div>
               );
             })}
-            {!list.length && <div className="bg-p" style={{ fontSize: 14, padding: "4px 10px" }}>No matches.</div>}
+            {!list.length && <div style={{ fontSize: 13, color: "#707070", padding: "4px" }}>No matches.</div>}
           </nav>
-          <div className="bg-side-foot">
-            Jenna Choi · CD5 Visual IxD · Fall 2026<br />
-            <a href="/home" target="_blank" rel="noreferrer">Open the prototype ↗</a>
-          </div>
+          <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the prototype ↗</a></div>
         </aside>
-        <div className="bg-body">
-          <main className="bg-main">{children}</main>
-          <Toc page={cur} key={path} />
-        </div>
+        <main style={{ minWidth: 0 }}>{children}</main>
       </div>
     </div>
   );
 }
 
-function Toc({ page }) {
-  const [on, setOn] = useState(page.anchors[0]?.[0]);
-  useEffect(() => {
-    const root = document.getElementById("bg-root"); if (!root) return;
-    const tick = () => {
-      let cur = page.anchors[0]?.[0];
-      for (const [id] of page.anchors) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) cur = id; }
-      setOn(cur);
-    };
-    tick(); root.addEventListener("scroll", tick, { passive: true });
-    return () => root.removeEventListener("scroll", tick);
-  }, [page]);
-  return (
-    <aside className="bg-toc">
-      <div className="t">On this page</div>
-      {page.anchors.map(([id, label]) => <a key={id} href={`#${id}`} className={on === id ? "on" : ""}>{label}</a>)}
-    </aside>
-  );
+// Decorative cover art
+function CoverArt({ c }) {
+  if (c.pattern) { // giant marks, tone on tone — like Gleam's oversized logo pattern
+    return (
+      <div className="bg-cover-art" style={{ opacity: .22 }}>
+        <Mark size={720} top="#8a3a63" bottom="#8a3a63" style={{ position: "absolute", right: "-6%", top: "-18%" }} />
+        <Mark size={520} top="#8a3a63" bottom="#8a3a63" style={{ position: "absolute", right: "38%", bottom: "-30%" }} />
+      </div>
+    );
+  }
+  if (c.mark) return <div className="bg-cover-art"><Mark size={360} style={{ position: "absolute", right: "6%", top: "50%", transform: "translateY(-50%)" }} /></div>;
+  if (c.bubbles) {
+    return (
+      <div className="bg-cover-art">
+        <svg viewBox="0 0 420 200" style={{ position: "absolute", right: 0, bottom: 0, width: "62%" }}><path d="M0 0H120.565C127.783 0 130.675 2.59375 130.675 7.7793V93.333C218.728 24.6238 288.026 0 364.532 0C367.419 0 370.279 0.0278 373.11 0.0977L373.333 0H420V200H0Z" fill="#FFCF00" /></svg>
+      </div>
+    );
+  }
+  if (c.img) return <div className="bg-cover-art"><img className="bg-cover-img" src={c.img} alt="" /><div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,0) 30%, rgba(0,0,0,.45))" }} /></div>;
+  return null;
 }
 
-export function Page({ title, lede, children, crumb }) {
+export function Page({ title, lede, children, extra }) {
   const path = usePathname();
   const i = Math.max(0, PAGES.findIndex((p) => href(p) === path));
+  const page = PAGES[i];
+  const c = page.cover || { bg: "#e9e9e9", fg: "#111" };
   const prev = PAGES[i - 1], next = PAGES[i + 1];
   useEffect(() => { // land at the top of a new page, or at its #anchor
     const root = document.getElementById("bg-root"); if (!root) return;
@@ -113,26 +133,55 @@ export function Page({ title, lede, children, crumb }) {
   }, [path]);
   return (
     <>
-      <div className="bg-crumb">Memrise / <b>{crumb || PAGES[i].title}</b> · {UPDATED}</div>
-      <h1 className="bg-h1">{title}</h1>
-      {lede && <p className="bg-lede">{lede}</p>}
-      {children}
-      <div className="bg-pn">
-        {prev && <Link href={href(prev)}><small>← Previous</small><strong>{prev.title}</strong></Link>}
-        {next && <Link href={href(next)} className="next"><small>Next →</small><strong>{next.title}</strong></Link>}
+      <header className={`bg-cover${c.full ? " full" : ""}`} style={{ background: c.bg, color: c.fg }}>
+        <CoverArt c={c} />
+        <div className="bg-cover-top">
+          {c.full ? <Lockup size={30} dark /> : <span />}
+          <span style={{ opacity: .8 }}>{UPDATED}</span>
+        </div>
+        <h1 className="bg-h1">{page.coverTitle || title}</h1>
+      </header>
+      <div className="bg-page">
+        {lede && (
+          <section id={page.anchors[0]?.[0] === "overview" ? "overview" : undefined} className="bg-sec bg-reveal" style={{ borderTop: 0 }}>
+            <div className="bg-over-label">Overview</div>
+            <p className="bg-lede">{lede}</p>
+            {extra && <div className="bg-sec-body">{extra}</div>}
+          </section>
+        )}
+        {children}
+        <nav className="bg-pn">
+          {prev ? <Link href={href(prev)}><small>Previous</small><span><strong>{prev.title}</strong><br />←</span></Link> : <div />}
+          {next ? <Link href={href(next)} className="next"><small>Next</small><span><strong>{next.title}</strong><br />→</span></Link> : <div />}
+        </nav>
       </div>
-      <div className="bg-foot"><span>{UPDATED}</span><span>Memrise rebrand · Jenna Choi · Communication Design 5: Visual IxD</span></div>
     </>
   );
 }
 
+// Two-column section, as on Gleam: serif label left, grey copy right, visuals full width below.
 export function Sec({ id, title, children, intro }) {
   return (
-    <section id={id} className="bg-sec">
-      <h2 className="bg-h2">{title}</h2>
-      {intro && <p className="bg-p">{intro}</p>}
-      {children}
+    <section id={id} className="bg-sec bg-reveal">
+      <div className="bg-sec-head">
+        <h2 className="bg-h2">{title}</h2>
+        <div>{intro && <p className="bg-p">{intro}</p>}</div>
+      </div>
+      <div className="bg-sec-body">{children}</div>
     </section>
+  );
+}
+// Numbered list in the right column (Gleam's "What we stand for")
+export function Items({ items }) {
+  return (
+    <div className="bg-sec-head">
+      <div />
+      <div className="bg-items" style={{ marginTop: 0 }}>
+        {items.map(([t, d], i) => (
+          <div key={t} className="bg-item"><span className="bg-num">{String(i + 1).padStart(2, "0")}</span><div><b>{t}</b><p>{d}</p></div></div>
+        ))}
+      </div>
+    </div>
   );
 }
 export function Fig({ src, cap, alt, pad, bg, style, contain, ratio, pos }) {

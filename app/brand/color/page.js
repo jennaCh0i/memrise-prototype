@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { Page, Sec, Copy, Note } from "../kit";
 
 const rgb = (h) => { const n = parseInt(h.slice(1), 16); return `${n >> 16}, ${(n >> 8) & 255}, ${n & 255}`; };
@@ -18,22 +19,22 @@ const LESSONS = [["Listen", "#B1C2FA", "Hear a local say it"], ["Speak", "#FFCF0
 const ink = (bg) => (lum(bg) > 0.4 ? "#430B27" : "#FEFFF8");
 
 export default function Color() {
+  const [mode, setMode] = useState("HEX");
   return (
     <Page title="Color" lede="Less colorful, more polished. Plum and cream carry the brand; yellow and tomato do the talking; lilac and periwinkle keep lessons easy to tell apart.">
-      <Sec id="palette" title="Palette">
+      <Sec id="palette" title="Palette" intro="Three families. Plum and the warm accents carry the brand; lilac and periwinkle soften it and color-code lessons; the neutrals hold the text. Cream is the page, plum is the ink.">
+        <div style={{ display: "flex", justifyContent: "flex-end" }}><div className="bg-seg">{["HEX", "RGB"].map((m) => <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>{m}</button>)}</div></div>
         {GROUPS.map(([g, d, list]) => (
           <div key={g}>
-            <h3 className="bg-h3">{g}</h3>
-            <p className="bg-p" style={{ fontSize: 15 }}>{d}</p>
+            <h3 className="bg-h3">{g} <span style={{ fontFamily: "var(--dm)", fontSize: 13, fontWeight: 400, color: "#5c5c5c", letterSpacing: 0 }}>· {d}</span></h3>
             <div className={`bg-grid ${list.length > 3 ? "g5" : "g3"} keep2`}>
               {list.map(([n, h, u]) => (
                 <div key={n} className="bg-sw">
-                  <div className="bg-sw-chip" style={{ background: h, color: ink(h), boxShadow: h === "#FEFFF8" || h === "#F3F4EF" ? "inset 0 0 0 1px #e8e5de" : undefined }}>{n}</div>
-                  <div className="bg-sw-meta">
-                    <div className="r"><span>HEX</span><span style={{ display: "flex", gap: 8, alignItems: "center" }}>{h}<Copy text={h} /></span></div>
-                    <div className="r"><span>RGB</span><span>{rgb(h)}</span></div>
-                    <div style={{ marginTop: 6, color: "#6f6a63" }}>{u}</div>
+                  <div className="bg-sw-chip" style={{ background: h, color: ink(h), boxShadow: h === "#FEFFF8" || h === "#F3F4EF" ? "inset 0 0 0 1px #e3e3e3" : undefined }}>
+                    <b>{n}</b>
+                    <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, opacity: .8 }}>{mode === "HEX" ? h : `rgb(${rgb(h)})`}<Copy text={mode === "HEX" ? h : `rgb(${rgb(h)})`} /></span>
                   </div>
+                  <div className="bg-sw-meta"><span>{u}</span></div>
                 </div>
               ))}
             </div>
@@ -42,7 +43,7 @@ export default function Color() {
       </Sec>
 
       <Sec id="proportion" title="Proportion" intro="Cream does most of the work. Plum anchors; yellow is the one loud note per screen.">
-        <div style={{ display: "flex", height: 120, borderRadius: 22, overflow: "hidden", marginTop: 24, boxShadow: "inset 0 0 0 1px #e8e5de" }}>
+        <div style={{ display: "flex", height: 160, borderRadius: 4, overflow: "hidden", marginTop: 24, boxShadow: "inset 0 0 0 1px #e8e5de" }}>
           {PROPORTION.map(([n, h, p]) => (
             <div key={n} style={{ flex: p, background: h, color: ink(h), padding: 12, display: "flex", flexDirection: "column", justifyContent: "flex-end", fontSize: 12, minWidth: 0 }}>
               <b style={{ fontFamily: "var(--columba)", fontWeight: 400, fontSize: 22 }}>{p}%</b><span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{n}</span>
@@ -58,7 +59,7 @@ export default function Color() {
             const r = ratio(fg, bg);
             return (
               <div key={n} className="bg-sw">
-                <div className="bg-sw-chip" style={{ background: bg, color: fg, height: 130, fontSize: 44, alignItems: "center", justifyContent: "center" }}>Aa</div>
+                <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 150, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center" }}>Aa</div>
                 <div className="bg-sw-meta"><div className="r"><span style={{ color: "#4a4640" }}>{n}</span><span>{`${r.toFixed(1)}:1 ${r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "AA large"}`}</span></div></div>
               </div>
             );
@@ -70,7 +71,7 @@ export default function Color() {
         <div className="bg-grid g4 keep2">
           {LESSONS.map(([n, h, d]) => (
             <div key={n} className="bg-card" style={{ background: "#f3f2ec" }}>
-              <span style={{ display: "inline-flex", height: 30, padding: "0 12px", borderRadius: 15, background: h, alignItems: "center", fontSize: 11, fontWeight: 600, letterSpacing: ".08em", color: "#430B27" }}>{n.toUpperCase()}</span>
+              <span style={{ display: "inline-flex", alignSelf: "flex-start", height: 26, padding: "0 12px", borderRadius: 15, background: h, alignItems: "center", fontSize: 11, fontWeight: 600, letterSpacing: ".08em", color: "#430B27" }}>{n.toUpperCase()}</span>
               <h4>{n}</h4><p>{d}</p>
             </div>
           ))}
@@ -81,7 +82,7 @@ export default function Color() {
         <div className="bg-grid g4 keep2">
           {MISUSE.map(([fg, bg, n]) => (
             <div key={n} className="bg-sw">
-              <div className="bg-sw-chip" style={{ background: bg, color: fg, height: 130, fontSize: 44, alignItems: "center", justifyContent: "center", boxShadow: "inset 0 0 0 1px #e8e5de" }}>Aa</div>
+              <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 150, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center", boxShadow: "inset 0 0 0 1px #e8e5de" }}>Aa</div>
               <div className="bg-sw-meta"><div className="r"><span style={{ color: "#4a4640" }}>✕ {n}</span><span>{`${ratio(fg, bg).toFixed(1)}:1`}</span></div></div>
             </div>
           ))}
