@@ -174,7 +174,7 @@ export default function SpeakingRoom() {
       <Box x={339} y={135} w={62} h={55} r={14} bg="#b1c2fa" />
       <Avatar x={346} y={135} size={55} src={P2} style={{ borderRadius: 14 }} />
       <T x={337} y={200} font="dm" size={12} lh={16} color="#b49aa7">11 active</T>
-      <Svg x={0} y={0} w={420} h={912} d={CURVE} fill="#FEFFF8" />
+      <Svg x={0} y={0} w={420} h={912} d={CURVE} fill="#FEFFF8" style={{ pointerEvents: "none" }} />
 
       {phase === "intro" ? (
         <button onClick={() => setPhase("room")} style={{ position: "absolute", left: 0, top: 316, width: 420, height: 476, background: "transparent", border: 0 }}>
