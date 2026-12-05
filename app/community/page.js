@@ -13,7 +13,7 @@ export default function Community() {
   return (
     <Screen bg="#f7f6f2" nav="Community">
       <Wordmark />
-      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
+      <Link href="/profile" aria-label="Profile"><Avatar x={350.5} y={92.5} size={44} src={ME} /></Link>
       <T x={24} y={150} font="serif" size={40} lh={40} color="#1f1d1c">Community</T>
       <Segmented x={264} y={152} value="Talk" />
 

@@ -22,7 +22,7 @@ export default function CoffeeOrders() {
   return (
     <Screen bg="#f7f6f2" nav="Flash cards" height={1049}>
       <Wordmark />
-      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
+      <Link href="/profile" aria-label="Profile"><Avatar x={350.5} y={92.5} size={44} src={ME} /></Link>
       <T x={26} y={150} font="serif" size={44} lh={44}>coffee order</T>
       <div style={{ position: "absolute", left: 26, top: 199, lineHeight: "30px", whiteSpace: "pre", color: "var(--plum)", fontFamily: "var(--serif)" }}>
         <span style={{ ...type("columba", 28) }}>3</span><span style={{ ...type("serif", 20) }}> </span><span style={{ ...type("serif", 20) }}>due today</span>

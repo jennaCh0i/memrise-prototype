@@ -22,7 +22,7 @@ export default function FlashCards() {
     <Screen bg="#f7f6f2" nav="Flash cards" height={1146}
       overlay={toast && <div style={{ position: "absolute", left: 0, top: 0, width: 420, height: 912, pointerEvents: "none" }}><div style={{ position: "absolute", left: 0, top: -24 }}>{toast}</div></div>}>
       <Wordmark />
-      <Link href="/profile" aria-label="Profile"><Avatar x={348} y={90} size={49} src={ME} /></Link>
+      <Link href="/profile" aria-label="Profile"><Avatar x={350.5} y={92.5} size={44} src={ME} /></Link>
       <T x={26} y={150} font="serif" size={44} lh="56px" color="#2a2a28">flash cards</T>
       <Link href="/flashcards/review">
         <div style={{ position: "absolute", left: 22, top: 222, width: 376, height: 68, borderRadius: 34, background: "#e1ded1", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 10px 0 26px" }}>
