@@ -30,7 +30,7 @@ function Hellos() {
 
 export default function Language() {
   return (
-    <Page title="Language" lede="How we write is part of how we teach. Memrise sounds like someone who believes you can do it: warm, direct, and never cold about your goal. Same lessons, two voices, and one line that sums it up.">
+    <Page title="Language" lede="How we write is part of how we teach. Memrise sounds like someone who believes you can do it: warm, direct, and never cold about your goal. Same lessons, two voices.">
       <Sec id="voice" title="Voice" intro="Learners pick a voice in onboarding and can switch any time in Profile › Tone. Both teach the same thing; they just talk to you differently.">
         <div className="bg-grid g2">
           <div className="bg-card" style={{ background: "var(--plum)" }}>
@@ -48,10 +48,7 @@ export default function Language() {
         </div>
       </Sec>
 
-      <Sec id="tagline" title="Tagline" intro="The line that positions Memrise for committed learners, going past the basics. Set in FAIRE Octave, sentence case, with the full stop.">
-        <Tile big bg="#f3f2ec" cap="Tagline">
-          <div className="bg-quote" style={{ margin: "0 auto", textAlign: "center", fontSize: "clamp(48px, 8vw, 112px)", color: "#222121" }}>More than hello.</div>
-        </Tile>
+      <Sec id="in-practice" title="In practice" intro="The voice in real copy: the supporting line from the billboards, and hello in the languages learners bring with them.">
         <div className="bg-grid g2">
           <Tile big cap="Supporting line" inStyle={{ placeItems: "stretch" }}><Supporting /></Tile>
           <Tile big cap="Hello, in many languages: the multilingual texture" inStyle={{ placeItems: "stretch" }}><Hellos /></Tile>

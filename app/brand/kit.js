@@ -170,9 +170,10 @@ export function Page({ title, lede, children, extra }) {
           <CoverArt c={c} />
           {c.full && (
             <div className="bg-cover-top" style={{ justifyContent: "flex-end" }}>
-              <span style={{ opacity: .8, textAlign: "right" }}>{UPDATED}</span>
+              <span style={{ opacity: .8, textAlign: "right" }}>{BYLINE}<br />{UPDATED}</span>
             </div>
           )}
+          {!c.full && page.group && <div className="bg-cover-group">{page.group}</div>}
           <h1 className="bg-h1">{page.coverTitle || title}</h1>
         </header>
       )}
