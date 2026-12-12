@@ -1,6 +1,7 @@
 "use client";
 import { Page, Sec, Fig, Mark } from "../kit";
 import { BrandIcon } from "../board";
+import { IAMap } from "../ia";
 
 const COMPETITORS = [["Duolingo", "owns play", "#58cc02"], ["Babbel", "owns structure", "#ff6f2c"], ["Rosetta Stone", "owns immersion", "#f2b705"], ["Memrise", "owns real situations", "var(--plum)"]];
 const GOALS = [
@@ -114,7 +115,7 @@ export default function Strategy() {
 
       <Sec id="ia" title="IA & user flow" intro="Four tabs, a first-run onboarding, and system surfaces outside the app. The structure follows the learner’s calendar: the situations they’ll face, in the order they’ll face them. Here is why it’s built this way." items={IA_WHY}>
         <div className="bg-grid bg-rows">
-          <Fig src="/brand/ia-map.webp" cap="IA map: onboarding, plan, pocket, explore, me, and outside the app" />
+          <IAMap />
           <Fig src="/brand/user-flow.webp" cap="User flow: from first open to ready in real life" />
           <Fig src="/brand/lesson-flow.webp" cap="Lesson flow: one scene, Memrise today (A) vs. the rebrand (B), plus the language layer" />
         </div>

@@ -43,7 +43,7 @@ export default function Introduction() {
     <Page title="Brand guidelines"
       lede="Memrise is the language app for people with a real reason to speak. This is the rebrand: who Memrise is today, why it needed to change, and how the new brand and app show up.">
       <Sec id="about" title="About Memrise"
-        intro={["Memrise is a London-based language-learning app, originally launched in 2010 as a flashcard and spaced-repetition tool. It has since evolved into a video-based, AI-assisted platform built around native-speaker content and conversational practice.", "Current mission: help people learn a language well enough to actually use it in real life, not just pass a test. Real people, not robotic voices. Values: playfulness, curiosity, authenticity, and effectiveness grounded in memory science."]}>
+        intro="A London language app, launched in 2010 as a flashcard tool. Today it is video-based and AI-assisted, built on native-speaker clips. Its mission: use a language in real life, not just pass a test.">
         <div className="bg-grid g3">{STATS.map(([n, l]) => <div key={l} className="bg-stat"><b>{n}</b><span>{l}</span></div>)}</div>
         <div className="bg-grid g4 keep2">{OFFER.map(([t, d]) => <div key={t} className="bg-card"><span className="bg-eyebrow">Core offering today</span><h4>{t}</h4><p>{d}</p></div>)}</div>
       </Sec>
@@ -81,7 +81,7 @@ export default function Introduction() {
       <Sec id="insights" title="Insights & needs"
         intro={["The committed adult learner, 25–40: relocating for work or love, needing client-facing fluency, or reconnecting with a heritage language to use with family.", "Emotionally, they feel behind. They have tried Duolingo, collected the streak, and still froze when it counted. They don’t want to be scored. They want to be understood. Their belief: “I’m bad at languages.” The truth is they were never given structure, or a reason to speak."]}
         items={INSIGHTS}>
-        <div className="bg-tile pad" style={{ padding: "48px 24px" }}>
+        <div>
           <span className="bg-eyebrow">The need, in one line</span>
           <div className="bg-quote" style={{ fontSize: "clamp(28px, 3.4vw, 44px)", marginTop: 10 }}>Turn Memrise from a passive study app into an active language habit, built around real human voices, daily structure and visible progress.</div>
           <p className="bg-p" style={{ marginTop: 14 }}>Stick. Active. Return.</p>

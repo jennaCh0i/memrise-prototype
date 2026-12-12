@@ -20,7 +20,7 @@ export const PAGES = [
     anchors: [["typeface", "Typeface"], ["try-it", "Try it"], ["hierarchy", "Hierarchy"], ["korean", "Korean & other scripts"], ["numbers", "Numbers"]],
     keywords: "typography type font faire octave dm sans faustina noto sans kr korean scale hierarchy" },
   { group: "Brand elements", slug: "illustration", cover: { bg: "#EC4E32", fg: "#FEFFF8", bubbles: true }, title: "Illustration",
-    anchors: [["overview", "Overview"], ["style", "Style"], ["marks", "Marks"], ["patterns", "Patterns"]],
+    anchors: [["overview", "Overview"], ["style", "Style"], ["marks", "Marks"]],
     keywords: "illustration hand drawn marks underline circle arrow bubble tail shape pattern" },
   { group: "Brand elements", slug: "photography", cover: { bg: "#EC4E32", fg: "#FEFFF8" }, title: "Photography",
     anchors: [["overview", "Overview"], ["principles", "Principles"], ["image", "Image"], ["style", "Style"]],

@@ -1,17 +1,9 @@
 "use client";
-import { Page, Sec, Phone, Mosaic, Tile, Mark } from "../kit";
+import { Page, Sec, Phone, Mosaic, Fig } from "../kit";
 import { BoardWidgets } from "../board";
 
 const POSTERS = [["01", "memrise, unscripted"], ["02", "Learn the words that locals live by."], ["03", "Get the joke!"], ["04", "Memorize it. Memrise it. Master it."], ["05", "For conversations that change direction"], ["06", "For everyday life"], ["07", "Real phrases for real moments."], ["08", "Hello · everything in between · Goodbye"], ["13", "Learn → Live it"], ["14", "Practice everyday language."]];
 const HERO = [["10-home", "Home · countdown to Seoul"], ["11-lessons", "Lessons · day by day"], ["22-scene-listen", "Scene · listen to a local"], ["23-scene-speak", "Scene · your turn"], ["12-flashcards", "Flash cards · decks"], ["40-live-room", "Community · speaking room"]];
-
-function AppIcon({ size, dark }) {
-  return (
-    <div style={{ width: size, height: size, borderRadius: size * 0.225, background: dark ? "#2a2a28" : "#F3F4EF", display: "grid", placeItems: "center", boxShadow: "0 12px 30px rgba(0,0,0,.18)" }}>
-      <Mark size={size * 0.62} bottom={dark ? "#EC4E32" : "#4F002B"} />
-    </div>
-  );
-}
 
 export default function Applications() {
   return (
@@ -32,15 +24,8 @@ export default function Applications() {
         </div>
       </Sec>
 
-      <Sec id="app-icon" title="App icon" intro="The mark, alone, in the iOS rounded square: yellow over plum on cream, so it reads at every size and in dark mode. It is what people see on their phone before anything else.">
-        <div className="bg-grid g2">
-          <Tile cap="Home screen" bg="linear-gradient(160deg, #b1c2fa, #e1b3e3)">
-            <div style={{ display: "grid", justifyItems: "center", gap: 10 }}><AppIcon size={140} /><span style={{ fontSize: 14, color: "#fff", fontWeight: 500 }}>Memrise</span></div>
-          </Tile>
-          <Tile cap="Sizes · dark mode" bg="#1d1c1b" dark>
-            <div style={{ display: "flex", gap: 22, alignItems: "flex-end" }}>{[120, 76, 48].map((s) => <AppIcon key={s} size={s} dark />)}</div>
-          </Tile>
-        </div>
+      <Sec id="app-icon" title="App icon" intro="The mark, alone, in a rounded square: yellow over plum, so it stands out in the dock at any size. It is what people see before anything else.">
+        <Fig src="/brand/icon/dock.webp" alt="The Memrise app icon in the dock" cap="In the dock" ratio="1980 / 1104" />
       </Sec>
 
       <Sec id="screens" title="App screens" intro="The app as it runs today, from the live app. Cream backgrounds, plum type, one yellow moment per screen, and the bubble tail wherever a photo meets the page.">
