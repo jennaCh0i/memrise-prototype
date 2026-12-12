@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { PAGES, href, UPDATED, BYLINE } from "./nav";
 
@@ -51,6 +51,38 @@ export function Shell({ children }) {
     tick(); root.addEventListener("scroll", tick, { passive: true });
     return () => { root.removeEventListener("scroll", tick); io.disconnect(); clearTimeout(t); };
   }, [cur]);
+
+  // Presenting: with the sidebar collapsed, ↓ / ↑ step through the page one frame (cover, section, pager) at a time,
+  // and carry on to the next / previous page at the ends.
+  const router = useRouter();
+  useEffect(() => {
+    if (!collapsed) return;
+    const onKey = (e) => {
+      if (!["ArrowDown", "ArrowUp", "PageDown", "PageUp"].includes(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target; if (t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+      const root = document.getElementById("bg-root"); if (!root) return;
+      e.preventDefault();
+      const down = e.key === "ArrowDown" || e.key === "PageDown";
+      const y = root.scrollTop, vh = root.clientHeight, max = root.scrollHeight - vh;
+      const tops = [...root.querySelectorAll("main header.bg-cover, main .bg-sec, main .bg-pn")]
+        .map((el) => Math.min(max, Math.round(el.getBoundingClientRect().top - root.getBoundingClientRect().top + y)))
+        .filter((v, i, a) => a.indexOf(v) === i).sort((p, q) => p - q);
+      const i = PAGES.findIndex((p) => href(p) === path);
+      let to;
+      if (down) {
+        const next = tops.find((v) => v > y + 4);
+        if (next === undefined || y >= max - 4) { if (PAGES[i + 1]) router.push(href(PAGES[i + 1])); return; }
+        to = next - y > vh + 4 ? y + Math.round(vh * 0.9) : next; // a frame taller than the screen: page through it
+      } else {
+        if (y <= 4) { if (i > 0) router.push(href(PAGES[i - 1])); return; }
+        const prev = [...tops].reverse().find((v) => v < y - 4) ?? 0;
+        to = y - prev > vh + 4 ? y - Math.round(vh * 0.9) : prev;
+      }
+      root.scrollTo({ top: to, behavior: "smooth" });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [collapsed, path, router]);
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
