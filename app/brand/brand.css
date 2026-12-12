@@ -120,8 +120,8 @@
 .bg-seg button.on { background: #fff; color: var(--ink); }
 
 /* phones */
-.bg-phone { position: relative; border-radius: 44px; padding: 8px; background: #111; }
-.bg-phone img, .bg-phone iframe { display: block; width: 100%; height: auto; border-radius: 36px; border: 0; background: var(--cream); }
+.bg-phone { position: relative; border-radius: 40px; padding: 2px; background: #111; }
+.bg-phone img, .bg-phone iframe { display: block; width: 100%; height: auto; border-radius: 38px; border: 0; background: var(--cream); }
 .bg-strip { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 16px; margin-top: 32px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .bg-strip > * { flex: 0 0 230px; scroll-snap-align: start; }
 .bg-strip .bg-cap { text-align: center; }

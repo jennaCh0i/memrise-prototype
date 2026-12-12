@@ -37,7 +37,7 @@ export default function Motion() {
         <div className="bg-grid g3">
           <Tile big className="span2" cap="Logo animation · on a loop here" bg="#f3f4ef" style={{ padding: 0 }}><div style={{ position: "relative", width: "100%", height: "100%", minHeight: 448 }}><LogoLoop style={{ position: "absolute", inset: 0 }} /></div></Tile>
           <Tile big cap="Splash screen · first open">
-            <div className="bg-phone" style={{ width: "min(100%, 200px)", lineHeight: 0 }}><div style={{ aspectRatio: "420 / 912", borderRadius: 36, overflow: "hidden", background: "#f6f4f0" }}><LogoLoop /></div></div>
+            <div className="bg-phone" style={{ width: "min(100%, 200px)", lineHeight: 0 }}><div style={{ aspectRatio: "420 / 912", borderRadius: 38, overflow: "hidden", background: "#f6f4f0" }}><LogoLoop /></div></div>
           </Tile>
         </div>
       </Sec>
