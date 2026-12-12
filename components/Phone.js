@@ -16,8 +16,16 @@ export default function Phone({ children }) {
   return <PhoneFrame>{children}</PhoneFrame>;
 }
 
+// Desktop frame: the orange iPhone bezel (public/bezel.png, 405 × 828 with a see-through screen at
+// x 22–382, y 20–807). It is scaled so its screen is exactly 420 app units wide.
+const BZ = 420 / 361;
+const BEZEL = { w: 405 * BZ, h: 828 * BZ, x: 22 * BZ, y: 20 * BZ, screenH: Math.round(788 * BZ) };
+
 function PhoneFrame({ children }) {
-  const [fit, setFit] = useState({ zoom: 1, height: 912, framed: true });
+  const [fit, setFit] = useState({ zoom: 1, height: BEZEL.screenH, framed: true });
+  const [navOpen, setNavOpen] = useState(true);
+  useEffect(() => { if (localStorage.getItem("memrise-nav") === "closed") setNavOpen(false); }, []);
+  const toggleNav = (v) => { setNavOpen(v); localStorage.setItem("memrise-nav", v ? "open" : "closed"); };
 
   useEffect(() => {
     const measure = () => {
@@ -30,7 +38,7 @@ function PhoneFrame({ children }) {
         const zoom = w / 420;
         setFit({ zoom, height: Math.round(h / zoom), framed: false, screenH: h });
       } else {
-        setFit({ zoom: Math.min(1, (h - 32) / 912), height: 912, framed: true });
+        setFit({ zoom: Math.min(1, (h - 48) / BEZEL.h), height: BEZEL.screenH, framed: true });
       }
     };
     measure();
@@ -38,14 +46,31 @@ function PhoneFrame({ children }) {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
+  const app = (
+    <>
+      <Ctx.Provider value={{ height: fit.height, framed: fit.framed }}>{children}</Ctx.Provider>
+      <Splash />
+    </>
+  );
+
+  if (!fit.framed) {
+    return (
+      <main className="stage" style={{ background: "#f7f6f2", position: "fixed", inset: 0, height: "auto", overflow: "hidden", placeItems: "start center" }}>
+        <div className="phone" style={{ zoom: fit.zoom, height: fit.height }}>{app}</div>
+      </main>
+    );
+  }
+
   return (
-    <main className="stage" style={fit.framed ? { background: "#1d1c1b", paddingLeft: 260 } : { background: "#f7f6f2", position: "fixed", inset: 0, height: "auto", overflow: "hidden", placeItems: "start center" }}>
-      {fit.framed && <Shortcuts />}
-      {/* Desktop: iOS-style corners — radius 30, 100% corner smoothing */}
-      <div className="phone" style={{ zoom: fit.zoom, height: fit.height,
-        ...(fit.framed ? { clipPath: `path('${getSvgPath({ width: 420, height: fit.height, cornerRadius: 30, cornerSmoothing: 1 })}')` } : {}) }}>
-        <Ctx.Provider value={{ height: fit.height, framed: fit.framed }}>{children}</Ctx.Provider>
-        <Splash />
+    <main className={`stage stage-framed${navOpen ? " nav-open" : ""}`}>
+      <Shortcuts open={navOpen} onToggle={toggleNav} />
+      <div className="bezel" style={{ zoom: fit.zoom, width: BEZEL.w, height: BEZEL.h }}>
+        {/* The screen sits under the bezel; its squircle corners tuck behind the bezel's inner edge. */}
+        <div className="phone" style={{ position: "absolute", left: BEZEL.x, top: BEZEL.y, height: fit.height,
+          clipPath: `path('${getSvgPath({ width: 420, height: fit.height, cornerRadius: 62, cornerSmoothing: 0.6 })}')` }}>
+          {app}
+        </div>
+        <img className="bezel-img" src="/bezel.png" alt="" draggable={false} />
       </div>
     </main>
   );

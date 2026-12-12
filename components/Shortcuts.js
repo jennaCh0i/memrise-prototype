@@ -77,28 +77,40 @@ const GROUPS = [
   ]],
 ];
 
-export default function Shortcuts() {
+const PanelIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>;
+
+// Styled like the /brand sidebar (light rail, Geist, panel button to hide it). Classes live in globals.css.
+export default function Shortcuts({ open = true, onToggle = () => {} }) {
   const path = usePathname();
   const [search, setSearch] = useState("");
   useEffect(() => { setSearch(window.location.search); }, [path]);
   const here = path + (/(scene-2|scene\/\d+|onboarding|review)$/.test(path) ? search || "?step=0" : "");
 
   return (
-    <aside style={{ position: "fixed", left: 0, top: 0, bottom: 0, width: 260, padding: "32px 20px", overflowY: "auto", background: "#151413", color: "#fefff8", fontFamily: "var(--dm)" }}>
-      <div style={{ fontFamily: "var(--serif)", fontSize: 26, lineHeight: "30px", marginBottom: 4 }}>memrise</div>
-      <div style={{ fontSize: 12, color: "#6f6a64", marginBottom: 28 }}>prototype · shortcuts</div>
-      {GROUPS.map(([title, items]) => (
-        <div key={title} style={{ marginBottom: 22 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6f6a64", marginBottom: 8 }}>{title}</div>
-          {items.map(([label, href]) => {
-            const on = href === here;
-            const style = { display: "block", padding: "8px 12px", borderRadius: 10, fontSize: 14, lineHeight: "18px", marginBottom: 2,
-              background: on ? "#ffcf00" : "transparent", color: on ? "#430b27" : "#e4e2da", fontWeight: on ? 500 : 400 };
-            // Scene steps reload the page so the chosen step opens directly.
-            return href.includes("?") ? <a key={href} href={href} style={style}>{label}</a> : <Link key={href} href={href} style={style}>{label}</Link>;
-          })}
+    <>
+      {!open && <button className="sc-reopen" aria-label="Show shortcuts" onClick={() => onToggle(true)}><PanelIcon /></button>}
+      <aside className="sc-side" aria-hidden={!open}>
+        <div className="sc-head">
+          <div>
+            <span className="sc-wordmark">memrise</span>
+            <small>prototype · shortcuts</small>
+          </div>
+          <button className="sc-icon-btn" aria-label="Hide shortcuts" onClick={() => onToggle(false)}><PanelIcon /></button>
         </div>
-      ))}
-    </aside>
+        <nav className="sc-nav">
+          {GROUPS.map(([title, items]) => (
+            <div key={title} className="sc-group">
+              <div className="sc-group-title">{title}</div>
+              {items.map(([label, href]) => {
+                const cls = `sc-link${href === here ? " on" : ""}`;
+                // Scene steps reload the page so the chosen step opens directly.
+                return href.includes("?") ? <a key={href} href={href} className={cls}>{label}</a> : <Link key={href} href={href} className={cls}>{label}</Link>;
+              })}
+            </div>
+          ))}
+        </nav>
+        <div className="sc-foot"><a href="/brand" target="_blank" rel="noreferrer">Brand guidelines ↗</a></div>
+      </aside>
+    </>
   );
 }
