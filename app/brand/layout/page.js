@@ -13,7 +13,7 @@ export default function Layout() {
         </div>
       </Sec>
 
-      <Sec id="components" title="Components" intro="The pieces every screen is built from, the same components the prototype runs on: pill buttons, chips and a pill input; bubble-shaped deck cards; a floating glass tab bar.">
+      <Sec id="components" title="Components" intro="The pieces every screen is built from, the same components the app is built from: pill buttons, chips and a pill input; bubble-shaped deck cards; a floating glass tab bar.">
         <div className="bg-grid g3">
           <Tile cap="Buttons · primary, accent, quiet" bg="#f3f4ef" inStyle={{ display: "grid", gap: 12, alignContent: "center", placeItems: "stretch", padding: "0 8%" }}>
             <Button label="Start learning" w="100%" />

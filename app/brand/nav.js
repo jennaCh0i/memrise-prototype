@@ -1,12 +1,12 @@
 // Brand guidelines: same pages, order and section pattern as joisti.com/gleam, filled with Memrise.
-// (Gleam's "Tools" slot holds the playable prototype.)
+// (Gleam's "Tools" slot holds the live app.)
 export const PAGES = [
   { slug: "", coverTitle: "Brand\nGuidelines", cover: { bg: "#430B27", fg: "#FEFFF8", full: true, pattern: true }, title: "Introduction",
     anchors: [["overview", "Overview"], ["who-we-are", "Who we are"], ["what-we-stand-for", "What we stand for"], ["about-this-guide", "About this guide"], ["contact", "Contact"]],
     keywords: "about memrise who we are stand for insights needs guide contact" },
   { slug: "strategy", cover: { bg: "#FFCF00", fg: "#430B27" }, title: "Strategy",
-    anchors: [["overview", "Overview"], ["mission", "Mission"], ["brand", "Brand"], ["current-state", "Current state"], ["pain-points", "Pain points"], ["key-words", "Key words"], ["who-its-for", "Who it’s for"], ["user-scenarios", "User scenarios"], ["ia", "IA & user flow"]],
-    keywords: "positioning mission brand story competitors research current state pain points keywords personas scenarios ia information architecture user flow" },
+    anchors: [["overview", "Overview"], ["mission", "Mission"], ["brand", "Brand"], ["key-words", "Key words"], ["audience", "Audience"]],
+    keywords: "positioning mission brand keywords audience learners" },
   { slug: "logo", cover: { bg: "#430B27", fg: "#FEFFF8" }, title: "Logo",
     anchors: [["construction", "Construction"], ["logos", "Logos"], ["clearspace", "Clearspace"], ["scale", "Scale"], ["logo-colors", "Logo colors"], ["misuse", "Misuse"]],
     keywords: "logo mark speech bubble wordmark lockup clearspace clear space scale minimum size misuse" },
@@ -26,7 +26,7 @@ export const PAGES = [
     anchors: [["overview", "Overview"], ["principles", "Principles"], ["style", "Style"]],
     keywords: "photography photos people candid daylight" },
   { slug: "applications", cover: { bg: "#430B27", fg: "#FEFFF8" }, title: "Applications",
-    anchors: [["overview", "Overview"], ["in-use", "In use"], ["posters", "Posters"], ["app-icon", "App icon"], ["screens", "Hero UI screens"], ["widgets", "Widgets & lock screen"]],
+    anchors: [["overview", "Overview"], ["in-use", "In use"], ["posters", "Posters"], ["app-icon", "App icon"], ["screens", "App screens"], ["widgets", "Widgets & lock screen"]],
     keywords: "applications posters billboard mockup app icon ui screens hero widgets lock screen" },
   { slug: "illustration", cover: { bg: "#EC4E32", fg: "#FEFFF8", bubbles: true }, title: "Illustration",
     anchors: [["overview", "Overview"], ["style", "Style"], ["patterns", "Patterns"]],
@@ -37,12 +37,12 @@ export const PAGES = [
   { slug: "language", cover: { bg: "#B1C2FA", fg: "#111111" }, title: "Language",
     anchors: [["overview", "Overview"], ["voice", "Voice"], ["tagline", "Tagline"]],
     keywords: "language voice tone auntie warm tagline more than hello copy writing" },
-  { slug: "prototype", cover: { bg: "#430B27", fg: "#FFCF00" }, title: "Prototype",
-    anchors: [["try-it", "Try it"], ["scenario-1", "1 · Tell the app your life"], ["scenario-2", "2 · Rehearse with a local"], ["scenario-3", "3 · Pocket cards"], ["scenario-4", "4 · Speaking room"], ["iphone", "On iPhone"]],
-    keywords: "prototype tools scenarios onboarding lesson scene flash cards speaking room live iphone xcode" },
+  { slug: "prototype", cover: { bg: "#430B27", fg: "#FFCF00" }, title: "The app",
+    anchors: [["try-it", "Try it"], ["scenario-1", "Onboarding"], ["scenario-2", "Lessons"], ["scenario-3", "Flash cards"], ["scenario-4", "Community"]],
+    keywords: "app product onboarding lesson scene flash cards speaking room community live" },
   { slug: "resources", cover: null, title: "Resources",
-    anchors: [["downloads", "Resources"], ["mission", "Back to the mission"], ["ai", "AI acknowledgments"]],
-    keywords: "resources downloads links figma github wrap up mission ai acknowledgments thank you" },
+    anchors: [["downloads", "Resources"]],
+    keywords: "resources downloads links figma fonts" },
 ];
 export const href = (p) => (p.slug ? `/brand/${p.slug}` : "/brand");
 export const UPDATED = "Updated Dec 12, 2026";

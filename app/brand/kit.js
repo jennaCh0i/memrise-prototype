@@ -89,7 +89,7 @@ export function Shell({ children }) {
             })}
             {!list.length && <div style={{ fontSize: 13, color: "#707070", padding: "4px" }}>No matches.</div>}
           </nav>
-          <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the prototype ↗</a></div>
+          <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the app ↗</a></div>
         </aside>
         <main style={{ minWidth: 0 }}>{children}</main>
       </div>
@@ -138,7 +138,7 @@ export function Page({ title, lede, children, extra }) {
           <CoverArt c={c} />
           {c.full && (
             <div className="bg-cover-top" style={{ justifyContent: "flex-end" }}>
-              <span style={{ opacity: .8, textAlign: "right" }}>{BYLINE}<br />{UPDATED}</span>
+              <span style={{ opacity: .8, textAlign: "right" }}>{UPDATED}</span>
             </div>
           )}
           <h1 className="bg-h1">{page.coverTitle || title}</h1>

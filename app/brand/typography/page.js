@@ -112,7 +112,6 @@ export default function Typography() {
           <span style={{ fontFamily: "var(--columba)", fontSize: "clamp(96px, 14vw, 180px)", lineHeight: .9, color: "#2a2a28" }}>42</span>
           <span style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 52px)", color: "#2a2a28" }}>days to Seoul</span>
         </div>
-        <Note>Numbers switched from Columba Text to Faustina in the prototype; the Figma type sheet still lists Columba. Update one so they match.</Note>
       </Sec>
     </Page>
   );

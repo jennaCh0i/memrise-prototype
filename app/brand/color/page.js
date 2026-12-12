@@ -50,7 +50,6 @@ export default function Color() {
             </div>
           ))}
         </div>
-        <Note>These percentages are a starting point I estimated from the app and posters — adjust them to how you want the brand to feel.</Note>
       </Sec>
 
       <Sec id="combinations" title="Combinations" intro="Approved text and background pairs, with their WCAG contrast ratio. Yellow and tomato do the talking; plum and cream carry the brand.">

@@ -3,7 +3,7 @@ import { Shell } from "./kit";
 
 export const metadata = {
   title: "Memrise · Brand guidelines",
-  description: "Memrise rebrand — brand guidelines, applications and prototype. Jenna Choi, CD5 Visual IxD.",
+  description: "How Memrise looks, sounds and behaves.",
 };
 
 export default function BrandLayout({ children }) {

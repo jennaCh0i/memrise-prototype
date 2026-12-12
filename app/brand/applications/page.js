@@ -45,7 +45,7 @@ export default function Applications() {
         </div>
       </Sec>
 
-      <Sec id="screens" title="Hero UI screens" intro="The app as it runs today, captured from the live prototype. Cream backgrounds, plum type, one yellow moment per screen, and the bubble tail wherever a photo meets the page.">
+      <Sec id="screens" title="App screens" intro="The app as it runs today, from the live app. Cream backgrounds, plum type, one yellow moment per screen, and the bubble tail wherever a photo meets the page.">
         <div className="bg-grid g3 keep2" style={{ gap: 28 }}>
           {HERO.map(([f, c]) => <Phone key={f} src={`/brand/screens/${f}.webp`} cap={c} />)}
         </div>
