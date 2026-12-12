@@ -5,14 +5,18 @@ import { scriptLink } from "./link";
 
 // Speaker script: open in its own window. While /brand is presenting (nav collapsed) in another window
 // of the same browser, the slides announce where they are and this page follows along.
+// pace: about 140 spoken words a minute, plus a beat for each slide change
+const secsFor = (say) => (say.trim().split(/\s+/).length / 140) * 60 + 0.8;
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
 const FLAT = (() => {
-  const out = []; let n = 0;
+  const out = []; let n = 0, t = 0;
   SCRIPT.forEach((p) => {
     const seen = {};
-    p.slides.forEach((s) => { const i = seen[s.sec] || 0; seen[s.sec] = i + 1; out.push({ ...s, n: ++n, i, slug: p.slug, page: p.page }); });
+    p.slides.forEach((s) => { const i = seen[s.sec] || 0; seen[s.sec] = i + 1; out.push({ ...s, n: ++n, i, slug: p.slug, page: p.page, at: t }); t += secsFor(s.say); });
   });
   return out;
 })();
+const TOTAL = FLAT.length ? FLAT[FLAT.length - 1].at + secsFor(FLAT[FLAT.length - 1].say) : 0;
 const find = (slug, sec, i) => {
   const same = FLAT.filter((s) => s.slug === slug && s.sec === sec);
   if (!same.length) return -1;
@@ -75,7 +79,7 @@ export default function Script() {
     <div className="spk-root" style={{ "--spk-size": size + "px" }}>
       <header className="spk-top">
         <div className="spk-title"><span className="bg-wordmark">memrise</span><span>Speaker script</span></div>
-        <div className="spk-now">Slide <b>{now.n}</b> of {FLAT.length} · {now.page}</div>
+        <div className="spk-now">Slide <b>{now.n}</b> of {FLAT.length} · {now.page} · <b>{clock(now.at)}</b> of about {clock(TOTAL)}</div>
         <div className="spk-tools">
           <span className={`spk-dot${linked && follow ? " on" : ""}`}>
             {linked ? (follow ? "Linked to the slides" : "Paused") : "Not linked yet: reload the slides window"}
@@ -93,7 +97,7 @@ export default function Script() {
               const k = s.n - 1;
               return (
                 <article key={k} ref={(el) => (refs.current[k] = el)} className={`spk-slide${k === cur ? " on" : ""}`} onClick={() => move(k)}>
-                  <div className="spk-meta"><span className="spk-n">{s.n}</span>{s.label}</div>
+                  <div className="spk-meta"><span className="spk-n">{s.n}</span>{s.label}<span className="spk-at">{clock(s.at)}</span></div>
                   <p>{s.say}</p>
                 </article>
               );
