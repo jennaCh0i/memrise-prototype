@@ -93,7 +93,7 @@ export function Shell({ children }) {
   return (
     <div className="bg-root" id="bg-root">
       <div className="bg-top">
-        <Link href="/brand" className="bg-brand"><Mark size={28} /><span><b>Memrise</b><small>Brand guidelines</small></span></Link>
+        <Link href="/brand" className="bg-brand" aria-label="memrise"><span className="bg-wordmark">memrise</span></Link>
         <button className="bg-btn light" style={{ height: 34 }} onClick={() => setOpen(true)}>Menu</button>
       </div>
       {open && <div className="bg-scrim" onClick={() => setOpen(false)} />}
@@ -101,7 +101,7 @@ export function Shell({ children }) {
       <div className={`bg-shell${collapsed ? " collapsed" : ""}`}>
         <aside className={`bg-side${open ? " open" : ""}`}>
           <div className="bg-side-head">
-            <Link href="/brand" className="bg-brand"><Mark size={28} /><span><b>Memrise</b><small>Brand guidelines</small></span></Link>
+            <Link href="/brand" className="bg-brand" aria-label="memrise"><span className="bg-wordmark">memrise</span></Link>
             <button className="bg-icon-btn" aria-label="Hide sidebar" onClick={() => (window.innerWidth <= 860 ? setOpen(false) : setCollapsed(true))}><PanelIcon /></button>
           </div>
           <label className="bg-search"><SearchIcon /><input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the guidelines" /></label>

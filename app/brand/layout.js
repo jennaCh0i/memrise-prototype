@@ -2,7 +2,7 @@ import "./brand.css";
 import { Shell } from "./kit";
 
 export const metadata = {
-  title: "Memrise · Brand guidelines",
+  title: "memrise",
   description: "How Memrise looks, sounds and behaves.",
 };
 

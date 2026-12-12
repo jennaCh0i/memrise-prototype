@@ -211,3 +211,4 @@
 .bg-res a { color: inherit; }
 
 .bg-cover-group { position: absolute; top: 24px; left: 20px; z-index: 1; font-size: 13px; line-height: 1.5; opacity: .8; }
+.bg-wordmark { font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -0.01em; color: #4F002B; }

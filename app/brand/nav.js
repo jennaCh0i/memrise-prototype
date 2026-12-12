@@ -1,7 +1,7 @@
 // Brand guidelines: Gleam's look, in the CD5 presentation order
 // (Brand overview → Proposal → Brand identity → Applications → Prototype → Wrap-up).
 export const PAGES = [
-  { group: "Brand overview", slug: "", coverTitle: "Brand\nGuidelines", cover: { bg: "#430B27", fg: "#FEFFF8", full: true, pattern: true }, title: "Introduction",
+  { group: "Brand overview", slug: "", coverTitle: "memrise", cover: { bg: "#430B27", fg: "#FEFFF8", full: true, pattern: true }, title: "Introduction",
     anchors: [["overview", "Overview"], ["about", "About Memrise"], ["current-state", "Current state"], ["pain-points", "Pain points"], ["insights", "Insights & needs"]],
     keywords: "about memrise who we are stand for insights needs guide contact" },
   { group: "Proposal", slug: "strategy", cover: { bg: "#FFCF00", fg: "#430B27" }, title: "Strategy",
