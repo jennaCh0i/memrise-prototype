@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PAGES, href, UPDATED, BYLINE } from "./nav";
 
 // ---------- logo (built from the Figma components: mark paths + FAIRE Octave wordmark) ----------
@@ -45,7 +45,7 @@ export function Shell({ children }) {
       for (const [a] of cur.anchors) { const el = document.getElementById(a); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) id = a; }
       setActive(id);
     };
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root, threshold: 0.05 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root, rootMargin: "0px 0px -8% 0px", threshold: 0.08 }); // Gleam g-area: 8% into view
     const watch = () => document.querySelectorAll(".bg-reveal:not(.in)").forEach((el) => io.observe(el));
     watch(); const t = setTimeout(watch, 300);
     tick(); root.addEventListener("scroll", tick, { passive: true });
@@ -65,7 +65,7 @@ export function Shell({ children }) {
       const down = e.key === "ArrowDown" || e.key === "PageDown";
       const y = root.scrollTop, vh = root.clientHeight, max = root.scrollHeight - vh;
       const tops = [...root.querySelectorAll("main header.bg-cover, main .bg-fr")]
-        .map((el) => Math.min(max, Math.round(el.getBoundingClientRect().top - (el.classList.contains("bg-fr") && el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - root.getBoundingClientRect().top + y)))
+        .map((el) => Math.min(max, Math.round(layTop(el) - (el.classList.contains("bg-fr") && el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - root.getBoundingClientRect().top + y)))
         .filter((v, i, a) => a.indexOf(v) === i).sort((p, q) => p - q);
       const i = PAGES.findIndex((p) => href(p) === path);
       let to;
@@ -142,17 +142,17 @@ export function Shell({ children }) {
       items.forEach((it) => { if (R(it).height > avail) fit(it, avail); });
       const groups = []; let cur = [];
       items.forEach((it) => {
-        if (cur.length && R(it).bottom - R(cur[0]).top > avail) { groups.push(cur); cur = []; }
+        if (cur.length && layTop(it) + R(it).height - layTop(cur[0]) > avail) { groups.push(cur); cur = []; }
         cur.push(it);
       });
       if (cur.length) groups.push(cur);
-      groups.map((g) => [g, R(g[g.length - 1]).bottom - R(g[0]).top]).forEach(([g, gh]) => {
+      groups.map((g) => [g, layTop(g[g.length - 1]) + R(g[g.length - 1]).height - layTop(g[0])]).forEach(([g, gh]) => {
         const mt = Math.max(PAD, Math.floor((vh - gh) / 2));
         set(g[0], "marginTop", mt + "px"); set(g[g.length - 1], "marginBottom", Math.max(PAD, vh - gh - mt) + "px");
         g[0].classList.add("bg-fr");
       });
     };
-    const frameTop = (el) => R(el).top - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - R(root).top + root.scrollTop;
+    const frameTop = (el) => layTop(el) - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - R(root).top + root.scrollTop;
     const run = () => {
       // keep the frame on screen where it is while sizes are recomputed (images arriving, window resized)
       const frames = [...root.querySelectorAll("main header.bg-cover, main .bg-fr")];
@@ -192,7 +192,7 @@ export function Shell({ children }) {
         <aside className={`bg-side${open ? " open" : ""}`}>
           <div className="bg-side-head">
             <Link href="/brand" className="bg-brand" aria-label="memrise"><span className="bg-wordmark">memrise</span></Link>
-            <button className="bg-icon-btn" aria-label="Hide sidebar" onClick={() => (window.innerWidth <= 860 ? setOpen(false) : setCollapsed(true))}><PanelIcon /></button>
+            <button className="bg-icon-btn" aria-label="Hide sidebar" onClick={() => (window.innerWidth <= 767 ? setOpen(false) : setCollapsed(true))}><PanelIcon /></button>
           </div>
           <label className="bg-search"><SearchIcon /><input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the guidelines" /></label>
           <nav className="bg-nav">
@@ -213,7 +213,7 @@ export function Shell({ children }) {
           </nav>
           <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the app ↗</a></div>
         </aside>
-        <main style={{ minWidth: 0 }}>{children}</main>
+        <main className="bg-main"><div className="bg-scale">{children}</div></main>
       </div>
     </div>
   );
@@ -241,6 +241,37 @@ function CoverArt({ c }) {
   return null;
 }
 
+// Gleam's g-reveal: the cover title rises word by word, each line 90ms after the one above.
+function RevealTitle({ text, className }) {
+  const ref = useRef(null);
+  const [isIn, setIn] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const mark = () => {
+      let top = null, line = -1;
+      el.querySelectorAll(".g-word").forEach((w) => { const t = w.offsetTop; if (top === null || Math.abs(t - top) > 4) { line += 1; top = t; } w.style.setProperty("--line-i", String(line)); });
+    };
+    mark();
+    const ro = new ResizeObserver(mark); ro.observe(el); document.fonts?.ready.then(mark);
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); setIn(true); } }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    io.observe(el);
+    return () => { ro.disconnect(); io.disconnect(); };
+  }, [text]);
+  const lines = text.split("\n");
+  return (
+    <h1 ref={ref} aria-label={text} className={`${className} g-reveal${isIn ? " is-in" : ""}`}>
+      {lines.map((ln, i) => (
+        <Fragment key={i}>
+          {ln.split(" ").filter(Boolean).map((w, j, a) => (
+            <Fragment key={j}><span className="g-word" aria-hidden="true"><span className="g-word-in">{w}</span></span>{j < a.length - 1 ? " " : ""}</Fragment>
+          ))}
+          {i < lines.length - 1 && <br />}
+        </Fragment>
+      ))}
+    </h1>
+  );
+}
+
 export function Page({ title, lede, children, extra }) {
   const path = usePathname();
   const i = Math.max(0, PAGES.findIndex((p) => href(p) === path));
@@ -264,7 +295,7 @@ export function Page({ title, lede, children, extra }) {
             </div>
           )}
           {!c.full && page.group && <div className="bg-cover-group">{page.group}</div>}
-          <h1 className="bg-h1">{page.coverTitle || title}</h1>
+          <RevealTitle key={page.slug} className="bg-h1" text={page.coverTitle || title} />
         </header>
       )}
       <div className="bg-page">
@@ -277,14 +308,23 @@ export function Page({ title, lede, children, extra }) {
         )}
         {children}
         <nav className="bg-pn">
-          {prev ? <Link href={href(prev)}><strong>{prev.title}</strong><span className="arr">←</span></Link> : <div />}
-          {next ? <Link href={href(next)} className="next"><strong>{next.title}</strong><span className="arr">→</span></Link> : <div />}
+          {prev ? <Link href={href(prev)}><strong>{prev.title}</strong><span className="arr" style={{ "--dx": -1 }}><span>←</span><span>←</span></span></Link> : <div />}
+          {next ? <Link href={href(next)} className="next"><strong>{next.title}</strong><span className="arr" style={{ "--dx": 1 }}><span>→</span><span>→</span></span></Link> : <div />}
         </nav>
       </div>
     </>
   );
 }
 
+// where an element sits in the layout, ignoring the reveal's translateY on it and its parents
+function layTop(el) {
+  let t = el.getBoundingClientRect().top;
+  for (let n = el; n && n.id !== "bg-root"; n = n.parentElement) {
+    const tr = getComputedStyle(n).transform;
+    if (tr && tr !== "none") { const m = tr.match(/matrix\(([^)]+)\)/); if (m) t -= parseFloat(m[1].split(",")[5]) || 0; }
+  }
+  return t;
+}
 // Gleam-style tile: grey, 20px padding, content centred, small caption inside at the bottom left.
 export function Tile({ cap, children, big, bg, dark, className = "", style, inStyle }) {
   return (
