@@ -21,13 +21,13 @@ export default function Prototype() {
   const [src, setSrc] = useState("/home");
   const play = (url) => { setSrc(url); document.getElementById("try-it")?.scrollIntoView({ behavior: "smooth" }); };
   return (
-    <Page title="Prototype" lede="Four scenarios, one live app. Everything below is the real prototype — tap through it right here, or open it on your phone.">
+    <Page title="Prototype">
       <section id="try-it" className="bg-sec">
-        <div className="bg-grid g2 bg-tryrow" style={{ alignItems: "start", gap: 48 }}>
+        <div className="bg-grid g2 bg-tryrow" style={{ alignItems: "start", gap: 24, padding: "76px 0" }}>
           <div className="bg-live bg-try" style={{ justifySelf: "center" }}><Phone key={src} src={src} live cap="Live prototype · tap through it" /></div>
           <div>
-            <h2 className="bg-h2">Try it</h2>
-            <p className="bg-p">This phone is running the actual app. Pick a scenario to jump straight to its first screen.</p>
+            <h2 className="bg-h2" style={{ marginBottom: 16 }}>Try it</h2>
+            <p className="bg-p">Four scenarios, one live app. This phone is running the actual prototype: tap through it right here, or pick a scenario to jump straight to its first screen.</p>
             <div style={{ display: "grid", gap: 10, marginTop: 20 }}>
               {SCENARIOS.map((s) => (
                 <button key={s.id} className="bg-btn light" style={{ justifyContent: "space-between", height: 52, ...(src === s.start ? { background: "var(--plum)", color: "var(--paper)" } : {}) }} onClick={() => play(s.start)}>
@@ -46,15 +46,15 @@ export default function Prototype() {
             <div><span className="bg-eyebrow">{`Scenario ${s.n}`}</span><h2 className="bg-h2" style={{ marginTop: 4 }}>{s.title}</h2></div>
             <div><p className="bg-p">{s.text}</p><button className="bg-btn" style={{ marginTop: 18 }} onClick={() => play(s.start)}>Play this scenario ▶</button></div>
           </div>
-          <div className="bg-strip">
+          <div className="bg-strip" style={{ margin: "-20px 0 0", paddingBottom: 76 }}>
             {s.shots.map(([f, c], i) => <Phone key={f} src={`/brand/screens/${f}.webp`} cap={`${i + 1} · ${c}`} />)}
           </div>
         </section>
       ))}
 
       <section id="iphone" className="bg-sec">
-        <div className="bg-sec-head"><h2 className="bg-h2">On iPhone</h2><p className="bg-p">The same app runs as a native iPhone app: a small SwiftUI shell built in Xcode wraps the live prototype, so it opens full screen with its own icon and picks up every design update without a rebuild. It can also be added to the home screen from Safari.</p></div>
-        <div className="bg-grid g3" style={{ marginTop: 48 }}>
+        <div className="bg-sec-head" style={{ paddingBottom: 0 }}><h2 className="bg-h2">On iPhone</h2><p className="bg-p">The same app runs as a native iPhone app: a small SwiftUI shell built in Xcode wraps the live prototype, so it opens full screen with its own icon and picks up every design update without a rebuild. It can also be added to the home screen from Safari.</p></div>
+        <div className="bg-grid g3" style={{ margin: "56px 0 76px" }}>
           <div className="bg-card"><span className="bg-num">01</span><h4>Live on the web</h4><p>memrise-prototype.vercel.app — Next.js, deployed on Vercel.</p></div>
           <div className="bg-card"><span className="bg-num">02</span><h4>Native shell</h4><p>SwiftUI + WKWebView, built and signed in Xcode, installed on iPhone Air.</p></div>
           <div className="bg-card"><span className="bg-num">03</span><h4>Real speech</h4><p>Korean text-to-speech and the phone’s speech recognition in every scene.</p></div>

@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { Page, Sec, Note } from "../kit";
 import { TYPE } from "@/lib/type";
 
@@ -13,49 +14,86 @@ const ROLES = {
 };
 const SAMPLE = { serif: "coffee order", dm: "Practice with native speakers" };
 
+const FACES2 = [
+  ["Primary", "FAIRE Octave", "var(--serif)", "Display serif", [["Regular", 400]], "Headlines, taglines and brand moments."],
+  ["Secondary", "DM Sans", "var(--dm)", "Geometric sans", [["Regular", 400], ["Medium", 500], ["SemiBold", 600]], "Buttons, body copy and labels in the app."],
+  ["Other scripts", "Noto Sans KR", "var(--ko)", "Sans · Hangul and more", [["Regular", 400], ["Medium", 500], ["Bold", 700]], "Korean, Japanese, Arabic and every other script."],
+];
+
+const MAIN = [["Display", "serif", 48, "Say the real thing"], ["Heading", "serif", 34, "A headline that leads the screen"], ["Subheading", "dm", 22, "A subheading sets up what follows"], ["Body", "dm", 17, "Body text is for reading. Keep it at a comfortable size with generous spacing, and let the headings above it do the talking."], ["Caption", "dm", 12, "Eyebrows, labels and small print"]];
+function Row({ label, font, size, text }) {
+  const t = TYPE[font][size];
+  const fam = font === "serif" ? "var(--serif)" : "var(--dm)";
+  return (
+    <div>
+      <div><b>{label}</b><span>{font === "serif" ? "FAIRE Octave · Regular" : "DM Sans · Regular"}</span><span>{`${size}pt  ↕ ${t.lh}  ↔ ${t.ls}em`}</span></div>
+      <div style={{ fontFamily: fam, fontSize: Math.min(size, 64), lineHeight: `${Math.min(t.lh, 68)}px`, letterSpacing: `${t.ls}em`, color: "var(--ink)", maxWidth: font === "dm" && size < 20 ? 640 : undefined }}>{text}</div>
+    </div>
+  );
+}
+function Hierarchy() {
+  const [all, setAll] = useState(false);
+  return (
+    <>
+      <div className="bg-hier">
+        {MAIN.map(([l, f, s, t]) => <Row key={l} label={l} font={f} size={s} text={t} />)}
+        {all && ["serif", "dm"].flatMap((font) => ROLES[font].map(([size, role]) => <Row key={font + size} label={role} font={font} size={size} text={size === 80 ? "42 days" : SAMPLE[font]} />))}
+      </div>
+      <button className="bg-btn light" style={{ marginTop: 20 }} onClick={() => setAll(!all)}>{all ? "Show the five main steps" : "Show all 14 steps in the app"}</button>
+    </>
+  );
+}
+
+function TryIt() {
+  const [f, setF] = useState(0);
+  const [size, setSize] = useState(96);
+  const fam = ["var(--serif)", "var(--dm)", "var(--ko)"][f];
+  return (
+    <div className="bg-try">
+      <div className="bg-try-bar">
+        <div className="bg-seg" style={{ background: "#e0e0e0" }}>{["Primary", "Secondary", "Korean"].map((l, i) => <button key={l} className={f === i ? "on" : ""} onClick={() => setF(i)}>{l}</button>)}</div>
+        <label style={{ flex: 1, display: "flex", alignItems: "center", gap: 12, height: 30, padding: "0 12px", borderRadius: 999, background: "#e0e0e0", fontSize: 12, color: "var(--ink2)" }}>
+          Size<input type="range" min="16" max="160" value={size} onChange={(e) => setSize(+e.target.value)} aria-label="Size" />
+        </label>
+        <span style={{ fontSize: 12, color: "var(--ink2)", width: 32, textAlign: "right" }}>{size}</span>
+      </div>
+      <div className="bg-try-text" contentEditable suppressContentEditableWarning style={{ fontFamily: fam, fontSize: size, lineHeight: 1.02, letterSpacing: f === 0 ? "-0.03em" : "-0.02em" }}>
+        {f === 2 ? "아이스 아메리카노 한 잔 주세요." : "More than hello. Say it like you mean it."}
+      </div>
+    </div>
+  );
+}
+
 export default function Typography() {
   return (
-    <Page title="Typography" lede="FAIRE Octave for the brand’s voice, DM Sans for the English interface, Noto Sans for every other script. Sizes follow Apple’s iOS text styles.">
-      <Sec id="typefaces" title="Typefaces">
-        <div className="bg-grid g3">
-          {FACES.map(([n, f, role, d, s, fg, bg]) => (
-            <div key={n} className="bg-card" style={{ background: bg, display: "grid", gap: 12, minHeight: 360, alignContent: "space-between" }}>
-              <div>
-                <span className="bg-eyebrow" style={{ color: fg, opacity: .7 }}>{role}</span>
-                <div style={{ fontFamily: f, fontSize: 30, color: fg, marginTop: 6 }}>{n}</div>
+    <Page title="Typography">
+      <Sec id="typeface" title="Typeface"
+        intro="Three typefaces, each with one job. FAIRE Octave for the brand’s voice: headlines, taglines, anything that should feel editorial and grown-up. DM Sans for the English interface. Noto Sans for every other script. Numbers get Faustina. The test: does it read like a good magazine, not a game?">
+        <div className="bg-grid">
+          {FACES2.map(([role, name, fam, cls, weights, use]) => (
+            <div key={name} className="bg-face">
+              <div className="bg-face-l">
+                <small>{role}</small>
+                <div className="bg-face-name" style={{ fontFamily: fam }}>{name}</div>
+                <div className="bg-face-abc" style={{ fontFamily: fam }}>{fam === "var(--ko)" ? <>가나다라마바사아자차카타파하<br />안녕하세요 · こんにちは<br />0123456789</> : <>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />0123456789</>}</div>
+                <div className="bg-face-meta" style={{ marginTop: 32 }}><span>Classification</span><b>{cls}</b><span style={{ marginTop: 8 }}>Use</span><b>{use}</b></div>
               </div>
-              <div style={{ fontFamily: f, fontSize: 64, lineHeight: 1, color: fg, letterSpacing: "-0.02em" }}>{s}</div>
-              <div>
-                <div style={{ fontFamily: f, fontSize: 18, color: fg, opacity: .8, wordBreak: "break-all" }}>Aa Bb Cc 123 · 가나다</div>
-                <p style={{ color: fg, opacity: .85, marginTop: 10 }}>{d}</p>
+              <div className="bg-face-r">
+                {weights.map(([w, n]) => <div key={w}><small>{w}</small><i style={{ fontFamily: fam, fontWeight: n }}>{fam === "var(--ko)" ? "가" : "a"}</i></div>)}
               </div>
             </div>
           ))}
         </div>
       </Sec>
 
-      <Sec id="scale" title="Type scale" intro="Every text in the app snaps to one of these steps. Sizes and line heights come from Apple’s Dynamic Type table; tracking from SF Pro (DM Sans) and New York (FAIRE Octave).">
-        {["serif", "dm"].map((font) => (
-          <div key={font} className="bg-scroll-x">
-            <h3 className="bg-h3">{font === "serif" ? "FAIRE Octave" : "DM Sans"}</h3>
-            <table className="bg-table">
-              <thead><tr><th style={{ width: 90 }}>Size</th><th style={{ width: 110 }}>Line height</th><th style={{ width: 110 }}>Tracking</th><th style={{ width: 170 }}>Role</th><th>Example</th></tr></thead>
-              <tbody>
-                {ROLES[font].map(([size, role]) => {
-                  const t = TYPE[font][size];
-                  return (
-                    <tr key={size}>
-                      <td>{size}pt</td><td>{t.lh}</td><td>{t.ls}em</td><td>{role}</td>
-                      <td style={{ fontFamily: font === "serif" ? "var(--serif)" : "var(--dm)", fontSize: Math.min(size, 56), lineHeight: `${Math.min(t.lh, 60)}px`, letterSpacing: `${t.ls}em`, color: "#222121", whiteSpace: "nowrap" }}>{size === 80 ? "42 days" : SAMPLE[font]}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        ))}
+      <Sec id="try-it" title="Try it" intro="Set anything in the brand’s typefaces. Change the size to see how each behaves at every scale. Click the line to type your own.">
+        <TryIt />
       </Sec>
 
+      <Sec id="hierarchy" title="Hierarchy"
+        intro="Every text in the app snaps to one of these steps. Sizes and line heights come from Apple’s Dynamic Type table; tracking from SF Pro (DM Sans) and New York (FAIRE Octave). Use these steps and nothing in between.">
+        <Hierarchy />
+      </Sec>
       <Sec id="korean" title="Korean & other scripts" intro="Hangul runs on Noto Sans KR at the same sizes as DM Sans, with roomier leading so the blocks don’t crowd. Romanization sits underneath in DM Sans, then fades as the learner levels up.">
         <div className="bg-tile pad" style={{ marginTop: 24, display: "grid", gap: 6 }}>
           <div style={{ fontFamily: "var(--ko)", fontSize: "clamp(36px, 6vw, 64px)", lineHeight: 1.25, color: "var(--plum)", fontWeight: 500 }}>아이스 아메리카노 한 잔 주세요.</div>

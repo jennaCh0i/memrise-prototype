@@ -1,6 +1,19 @@
 "use client";
-import { Page, Sec, Fig, Note, Items } from "../kit";
+import { Page, Sec, Fig, Note } from "../kit";
 
+const OFFER = [
+  ["Video lessons", "Short clips of native speakers saying real words and phrases."],
+  ["MemBot", "A chatbot you type or talk to in your target language; it corrects you and keeps the chat going."],
+  ["Flashcard review", "Spaced-repetition quizzing, the original 2010 feature, still in the app."],
+  ["AI Buddies", "Grammar, Culture and Translator Buddy: small AI tools added in 2025."],
+];
+const PAINS = [
+  ["Lost content", "Removing community-made courses in 2024 cut off long-time users who had built their own decks for years."],
+  ["Slow pacing", "Lessons feel slow, with no way to skip ahead."],
+  ["Inconsistent AI", "MemBot and the Buddies read as repetitive and mismatched to the learner’s real level."],
+  ["Unresponsive support", "Slow or missing replies, especially around cancelling and billing."],
+  ["Unstable experience", "Bugs, broken video playback and lost streaks show up again and again in reviews."],
+];
 const COMPETITORS = [["Duolingo", "owns play", "#58cc02"], ["Babbel", "owns structure", "#ff6f2c"], ["Rosetta Stone", "owns immersion", "#f2b705"], ["Memrise", "owns real human voices", "var(--plum)"]];
 const GOALS = [
   ["Features", "Goal-based onboarding. Short daily sessions sized for real attention spans. Real-world milestones instead of XP. A defined outcome with an end point."],
@@ -36,8 +49,12 @@ const IA_WHY = [
 
 export default function Strategy() {
   return (
-    <Page title="Strategy" lede="From a passive study app to an active speaking habit. Memrise stops competing on games and starts claiming the serious learner.">
-      <Sec id="rebrand" title="Rebrand strategy" intro="Everyone else already owns a lane. The one Memrise has always had — real people, real voices — is the one nobody else can copy.">
+    <Page title="Strategy" lede="From a passive study app to an active speaking habit. Memrise stops competing on games and starts claiming the serious learner: real people, real voices, the one lane nobody else can copy.">
+      <Sec id="mission" title="Mission"
+        intro="Memrise exists for the conversations that come after hello. We teach language the way people actually speak it, from the people who speak it, so committed learners arrive ready to be understood." />
+
+      <Sec id="brand" title="Brand"
+        intro={["Duolingo teaches you to play. Memrise teaches you to talk.", "Every serious learner has a reason bigger than a streak: a grandmother, a client, a new city. Everyone else already owns a lane. Duolingo owns play, Babbel owns structure, Rosetta Stone owns immersion. Memrise owns real human voices, and the brand finally says so: grown-up, editorial and warm, never gamified."]}>
         <div className="bg-grid g4 keep2">
           {COMPETITORS.map(([n, l, c]) => (
             <div key={n} className="bg-card" style={n === "Memrise" ? { background: "var(--plum)" } : undefined}>
@@ -48,20 +65,26 @@ export default function Strategy() {
           ))}
         </div>
         <div className="bg-grid g3">{GOALS.map(([t, d]) => <div key={t} className="bg-card"><span className="bg-eyebrow">Strategic goal</span><h4>{t}</h4><p>{d}</p></div>)}</div>
-        <div className="bg-tile pad" style={{ marginTop: 16, background: "var(--yellow)" }}>
-          <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>Brand story</span>
-          <div className="bg-quote" style={{ marginTop: 10 }}>Duolingo teaches you to play. Memrise teaches you to talk.</div>
-          <p className="bg-p" style={{ marginTop: 14, color: "var(--plum)" }}>Every serious learner has a reason bigger than a streak: a grandmother, a client, a new city. Memrise is for the conversations that come after hello.</p>
+      </Sec>
+
+      <Sec id="current-state" title="Current state"
+        intro="Memrise has something its competitors don’t, real people saying real things, but the brand and the app don’t make that strength clear. Here is what it offers today, and where it falls short.">
+        <div className="bg-grid g4 keep2">{OFFER.map(([t, d]) => <div key={t} className="bg-card"><span className="bg-eyebrow">Today</span><h4>{t}</h4><p>{d}</p></div>)}</div>
+        <div className="bg-grid g2">
+          <div className="bg-card" style={{ background: "var(--plum)" }}><span className="bg-eyebrow" style={{ color: "#d9c6cf" }}>Behavioral</span><h4 style={{ color: "var(--paper)" }}>No structure</h4><p style={{ color: "#e9dde3" }}>Short attention spans meet a self-paced app with no built-in rhythm. People start strong, drift in week three, then stop.</p></div>
+          <div className="bg-card" style={{ background: "var(--yellow)" }}><span className="bg-eyebrow" style={{ color: "var(--plum)" }}>Positional</span><h4>No clear identity</h4><p style={{ color: "var(--plum)" }}>Memrise owns real human voices and has never said so, so it reads as a less fun Duolingo.</p></div>
         </div>
       </Sec>
 
-      <Sec id="mission" title="Mission">
-        <div className="bg-tile pad" style={{ background: "var(--plum)", marginTop: 20 }}>
-          <div className="bg-quote" style={{ color: "var(--paper)" }}>Memrise exists for the conversations that come after hello. We teach language the way people actually speak it, from the people who speak it, so committed learners arrive ready to be understood.</div>
+      <Sec id="pain-points" title="Pain points" intro="From App Store reviews, Reddit threads and a walk through the current app." items={PAINS}>
+        <div className="bg-tile pad" style={{ background: "var(--yellow)", padding: "48px 24px" }}>
+          <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>The need, in one line</span>
+          <div className="bg-quote" style={{ fontSize: "clamp(28px, 3.4vw, 44px)", marginTop: 10, color: "var(--plum)" }}>Turn Memrise from a passive study app into an active language habit, built around real human voices, daily structure and visible progress.</div>
         </div>
+        <Note>Stats and pain points are from your week 2 research page in Figma. Double-check the user numbers before presenting, because sources disagree.</Note>
       </Sec>
 
-      <Sec id="keywords" title="Key words" intro="Five words we’re taking forward.">
+      <Sec id="key-words" title="Key words" intro="Five words we’re taking forward.">
         <div className="bg-grid g5">
           {KEYWORDS.map(([w, d], i) => (
             <div key={w} className="bg-card" style={{ background: KW_COLORS[i] }}>
@@ -74,43 +97,16 @@ export default function Strategy() {
         <Note>In week 4 the words became Memorable · Human · Fearless · Committed · Warm, but the descriptions under them were kept from week 3 (Real · Ready). Check “Memorable” and “Fearless” still read right.</Note>
       </Sec>
 
-      <Sec id="tagline" title="Tagline" intro="The line that positions Memrise for committed learners — going past the basics. Set in FAIRE Octave, sentence case, with the full stop.">
-        <div className="bg-tile" style={{ marginTop: 24, padding: "clamp(40px, 8vw, 110px) 24px", textAlign: "center", background: "#f3f2ec" }}>
-          <div className="bg-quote" style={{ margin: "0 auto", fontSize: "clamp(48px, 8vw, 112px)", color: "#222121" }}>More than hello.</div>
-        </div>
-        <div className="bg-grid g2">
-          <Fig src="/brand/supporting-line.webp" cap="Supporting line — “Seriously. You can go past ‘gracias’.”" />
-          <Fig src="/brand/hellos.webp" cap="Hello, in many languages — the multilingual texture" />
-        </div>
-      </Sec>
-
-      <Sec id="voice" title="Voice" intro="Same lessons, two voices. Learners pick one in onboarding and can switch any time in Profile › Tone.">
-        <div className="bg-grid g2">
-          <div className="bg-card" style={{ background: "var(--plum)" }}>
-            <span className="bg-eyebrow" style={{ color: "#d9c6cf" }}>Tone</span>
-            <h4 style={{ color: "var(--paper)" }}>Warm & educational</h4>
-            <p style={{ color: "#e9dde3" }}>Encouraging and clear — explains why, celebrates progress.</p>
-            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "rgba(254,255,248,.08)", color: "var(--paper)", fontFamily: "var(--ko)" }}>Nice — 포장 means “to go.” You’ll say it at every café counter.</p>
-          </div>
-          <div className="bg-card" style={{ background: "var(--yellow)" }}>
-            <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>Tone</span>
-            <h4>Sarcastic but supportive</h4>
-            <p style={{ color: "var(--plum)" }}>Like an auntie — teases you to keep going because she believes you can.</p>
-            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "rgba(67,11,39,.08)", color: "var(--plum)", fontFamily: "var(--ko)" }}>포장. Again? Honey, this is the fourth time. Say it like you mean it.</p>
-          </div>
-        </div>
-      </Sec>
-
-      <Sec id="people" title="Who it’s for" intro="Three people with a real reason and a real date. The prototype follows the first one — Korean, Seoul.">
+      <Sec id="who-its-for" title="Who it’s for" intro="Three people with a real reason and a real date. The prototype follows the first one: Korean, Seoul.">
         <div className="bg-grid g3">
           {PEOPLE.map(([t, s, d]) => (
             <div key={t} className="bg-card"><span className="bg-eyebrow">{s}</span><h4>{t}</h4><p>{d}</p></div>
           ))}
         </div>
-        <Note>Persona details are drafted from your notes — swap in your own persona names, ages and quotes if you have them.</Note>
+        <Note>Persona details are drafted from your notes. Swap in your own persona names, ages and quotes if you have them.</Note>
       </Sec>
 
-      <Sec id="scenarios" title="User scenarios" intro="The four moments the rebrand is built around. Each one is playable in the prototype.">
+      <Sec id="user-scenarios" title="User scenarios" intro="The four moments the rebrand is built around. Each one is playable in the prototype.">
         <div className="bg-grid g4 keep2">
           {SCENARIOS.map(([t, d, img], i) => (
             <div key={t} className="bg-card" style={{ display: "grid", gap: 14, alignContent: "start" }}>
@@ -123,15 +119,13 @@ export default function Strategy() {
         </div>
       </Sec>
 
-      <Sec id="ia" title="IA & user flow" intro="Four tabs, a first-run onboarding, and system surfaces outside the app. The structure follows the learner’s calendar: the situations they’ll face, in the order they’ll face them.">
-        <h3 className="bg-h3" style={{ marginTop: 40 }}>Why it’s built this way</h3>
-        <Items items={IA_WHY} />
-        <div className="bg-grid" style={{ marginTop: 48 }}>
-          <Fig src="/brand/ia-map.webp" cap="IA map — onboarding, plan, pocket, explore, me, and outside the app" />
-          <Fig src="/brand/user-flow.webp" cap="User flow — from first open to ready in real life" />
-          <Fig src="/brand/lesson-flow.webp" cap="Lesson flow — one scene, Memrise today (A) vs. the rebrand (B), plus the language layer" />
+      <Sec id="ia" title="IA & user flow" intro="Four tabs, a first-run onboarding, and system surfaces outside the app. The structure follows the learner’s calendar: the situations they’ll face, in the order they’ll face them. Here is why it’s built this way." items={IA_WHY}>
+        <div className="bg-grid">
+          <Fig src="/brand/ia-map.webp" cap="IA map: onboarding, plan, pocket, explore, me, and outside the app" />
+          <Fig src="/brand/user-flow.webp" cap="User flow: from first open to ready in real life" />
+          <Fig src="/brand/lesson-flow.webp" cap="Lesson flow: one scene, Memrise today (A) vs. the rebrand (B), plus the language layer" />
         </div>
-        <Note>The IA map still shows Plan · Pocket · Explore · Me. The app ships with Home · Lessons · Flash cards · Community (decided in week 8) — worth updating the map so they match.</Note>
+        <Note>The IA map still shows Plan · Pocket · Explore · Me. The app ships with Home · Lessons · Flash cards · Community (decided in week 8). Worth updating the map so they match.</Note>
       </Sec>
     </Page>
   );

@@ -21,8 +21,8 @@ const ink = (bg) => (lum(bg) > 0.4 ? "#430B27" : "#FEFFF8");
 export default function Color() {
   const [mode, setMode] = useState("HEX");
   return (
-    <Page title="Color" lede="Less colorful, more polished. Plum and cream carry the brand; yellow and tomato do the talking; lilac and periwinkle keep lessons easy to tell apart.">
-      <Sec id="palette" title="Palette" intro="Three families. Plum and the warm accents carry the brand; lilac and periwinkle soften it and color-code lessons; the neutrals hold the text. Cream is the page, plum is the ink.">
+    <Page title="Color">
+      <Sec id="palette" title="Palette" intro="Less colorful, more polished. Three families. Plum and the warm accents carry the brand; lilac and periwinkle soften it and color-code lessons; the neutrals hold the text. Cream is the page, plum is the ink.">
         <div style={{ display: "flex", justifyContent: "flex-end" }}><div className="bg-seg">{["HEX", "RGB"].map((m) => <button key={m} className={mode === m ? "on" : ""} onClick={() => setMode(m)}>{m}</button>)}</div></div>
         {GROUPS.map(([g, d, list]) => (
           <div key={g}>
@@ -53,13 +53,13 @@ export default function Color() {
         <Note>These percentages are a starting point I estimated from the app and posters — adjust them to how you want the brand to feel.</Note>
       </Sec>
 
-      <Sec id="pairings" title="Pairings" intro="Approved text and background combinations, with their WCAG contrast ratio.">
-        <div className="bg-grid g4 keep2">
+      <Sec id="combinations" title="Combinations" intro="Approved text and background pairs, with their WCAG contrast ratio. Yellow and tomato do the talking; plum and cream carry the brand.">
+        <div className="bg-grid g5 keep2">
           {PAIRS.map(([fg, bg, n]) => {
             const r = ratio(fg, bg);
             return (
               <div key={n} className="bg-sw">
-                <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 150, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center" }}>Aa</div>
+                <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 221, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center" }}>Aa</div>
                 <div className="bg-sw-meta"><div className="r"><span style={{ color: "#4a4640" }}>{n}</span><span>{`${r.toFixed(1)}:1 ${r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "AA large"}`}</span></div></div>
               </div>
             );
@@ -67,6 +67,16 @@ export default function Color() {
         </div>
       </Sec>
 
+      <Sec id="misuse" title="Misuse" intro="Combinations to avoid: not enough contrast to read comfortably.">
+        <div className="bg-grid g5 keep2">
+          {MISUSE.map(([fg, bg, n]) => (
+            <div key={n} className="bg-sw">
+              <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 221, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center", boxShadow: "inset 0 0 0 1px #e8e5de" }}>Aa</div>
+              <div className="bg-sw-meta"><div className="r"><span style={{ color: "#4a4640" }}>✕ {n}</span><span>{`${ratio(fg, bg).toFixed(1)}:1`}</span></div></div>
+            </div>
+          ))}
+        </div>
+      </Sec>
       <Sec id="lesson-colors" title="Lesson colors" intro="Each kind of practice has its own color, so learners know what a scene asks of them before they read a word.">
         <div className="bg-grid g4 keep2">
           {LESSONS.map(([n, h, d]) => (
@@ -78,16 +88,6 @@ export default function Color() {
         </div>
       </Sec>
 
-      <Sec id="misuse" title="Misuse" intro="Pairs to avoid — not enough contrast to read comfortably.">
-        <div className="bg-grid g4 keep2">
-          {MISUSE.map(([fg, bg, n]) => (
-            <div key={n} className="bg-sw">
-              <div className="bg-sw-chip" style={{ background: bg, color: fg, minHeight: 150, fontFamily: "var(--serif)", fontSize: 44, lineHeight: 1, alignItems: "center", justifyContent: "center", boxShadow: "inset 0 0 0 1px #e8e5de" }}>Aa</div>
-              <div className="bg-sw-meta"><div className="r"><span style={{ color: "#4a4640" }}>✕ {n}</span><span>{`${ratio(fg, bg).toFixed(1)}:1`}</span></div></div>
-            </div>
-          ))}
-        </div>
-      </Sec>
     </Page>
   );
 }

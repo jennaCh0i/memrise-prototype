@@ -123,7 +123,7 @@ export function Page({ title, lede, children, extra }) {
   const path = usePathname();
   const i = Math.max(0, PAGES.findIndex((p) => href(p) === path));
   const page = PAGES[i];
-  const c = page.cover || { bg: "#e9e9e9", fg: "#111" };
+  const c = page.cover;
   const prev = PAGES[i - 1], next = PAGES[i + 1];
   useEffect(() => { // land at the top of a new page, or at its #anchor
     const root = document.getElementById("bg-root"); if (!root) return;
@@ -133,56 +133,86 @@ export function Page({ title, lede, children, extra }) {
   }, [path]);
   return (
     <>
-      <header className={`bg-cover${c.full ? " full" : ""}`} style={{ background: c.bg, color: c.fg }}>
-        <CoverArt c={c} />
-        <div className="bg-cover-top">
-          {c.full ? <Lockup size={30} dark /> : <span />}
-          <span style={{ opacity: .8, textAlign: "right" }}>{c.full ? <>{BYLINE}<br /></> : null}{UPDATED}</span>
-        </div>
-        <h1 className="bg-h1">{page.coverTitle || title}</h1>
-      </header>
+      {c && (
+        <header className={`bg-cover${c.full ? " full" : ""}`} style={{ background: c.bg, color: c.fg }}>
+          <CoverArt c={c} />
+          {c.full && (
+            <div className="bg-cover-top">
+              <Lockup size={30} dark />
+              <span style={{ opacity: .8, textAlign: "right" }}>{BYLINE}<br />{UPDATED}</span>
+            </div>
+          )}
+          <h1 className="bg-h1">{page.coverTitle || title}</h1>
+        </header>
+      )}
       <div className="bg-page">
         {lede && (
-          <section id={page.anchors[0]?.[0] === "overview" ? "overview" : undefined} className="bg-sec bg-reveal" style={{ borderTop: 0 }}>
+          <section id="overview" className="bg-sec bg-over bg-reveal" style={{ borderTop: 0 }}>
             <div className="bg-over-label">Overview</div>
             <p className="bg-lede">{lede}</p>
-            {extra && <div className="bg-sec-body">{extra}</div>}
+            {extra && <div className="bg-sec-body" style={{ marginBottom: 0 }}>{extra}</div>}
           </section>
         )}
         {children}
         <nav className="bg-pn">
-          {prev ? <Link href={href(prev)}><small>Previous</small><span><strong>{prev.title}</strong><br />←</span></Link> : <div />}
-          {next ? <Link href={href(next)} className="next"><small>Next</small><span><strong>{next.title}</strong><br />→</span></Link> : <div />}
+          {prev ? <Link href={href(prev)}><strong>{prev.title}</strong><span className="arr">←</span></Link> : <div />}
+          {next ? <Link href={href(next)} className="next"><strong>{next.title}</strong><span className="arr">→</span></Link> : <div />}
         </nav>
       </div>
     </>
   );
 }
 
-// Two-column section, as on Gleam: serif label left, grey copy right, visuals full width below.
-export function Sec({ id, title, children, intro }) {
+// Gleam-style tile: grey, 20px padding, content centred, small caption inside at the bottom left.
+export function Tile({ cap, children, big, bg, dark, className = "", style, inStyle }) {
+  return (
+    <div className={`bg-t${big ? " big" : ""}${dark ? " dark" : ""} ${className}`} style={{ background: bg, ...style }}>
+      <div className="bg-t-in" style={inStyle}>{children}</div>
+      {cap && <div className="bg-t-cap">{cap}</div>}
+    </div>
+  );
+}
+// Gleam's image rhythm: one full-width, then halves, then thirds.
+export function Mosaic({ items }) {
+  const R = { full: "2 / 1", half: "3 / 2", third: "4 / 5" };
+  return (
+    <div className="bg-mosaic">
+      {items.map(([src, size, alt, pos, ratio]) => (
+        <figure key={src + size} className={`m-${size}`} style={{ aspectRatio: ratio || R[size] }}>
+          <img src={src} alt={alt || ""} loading="lazy" style={pos ? { objectPosition: pos } : undefined} />
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+// Two-column section, as on Gleam: serif label left, grey copy right (numbered list under it), visuals below.
+export function Sec({ id, title, children, intro, items }) {
   return (
     <section id={id} className="bg-sec bg-reveal">
       <div className="bg-sec-head">
         <h2 className="bg-h2">{title}</h2>
-        <div>{intro && <p className="bg-p">{intro}</p>}</div>
+        <div>
+          {[].concat(intro || []).map((t, i) => <p key={i} className="bg-p">{t}</p>)}
+          {items && <ItemList items={items} />}
+        </div>
       </div>
-      <div className="bg-sec-body">{children}</div>
+      {children && <div className="bg-sec-body">{children}</div>}
     </section>
   );
 }
-// Numbered list in the right column (Gleam's "What we stand for")
-export function Items({ items }) {
+function ItemList({ items }) {
   return (
-    <div className="bg-sec-head">
-      <div />
-      <div className="bg-items" style={{ marginTop: 0 }}>
-        {items.map(([t, d], i) => (
-          <div key={t} className="bg-item"><span className="bg-num">{String(i + 1).padStart(2, "0")}</span><div><b>{t}</b><p>{d}</p></div></div>
-        ))}
-      </div>
+    <div className="bg-items">
+      {items.map(([t, d], i) => (
+        <div key={t} className="bg-item"><span className="bg-num">{String(i + 1).padStart(2, "0")}</span><div><b>{t}</b><p>{d}</p></div></div>
+      ))}
     </div>
   );
+}
+// Numbered list on its own, in the right column
+export function Items({ items }) {
+  return <div className="bg-sec-head" style={{ padding: 0 }}><div /><ItemList items={items} /></div>;
 }
 export function Fig({ src, cap, alt, pad, bg, style, contain, ratio, pos }) {
   return (
