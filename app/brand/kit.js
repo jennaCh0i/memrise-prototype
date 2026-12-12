@@ -296,12 +296,21 @@ export function Tile({ cap, children, big, bg, dark, className = "", style, inSt
 }
 // Gleam's image rhythm: one full-width, then halves, then thirds.
 export function Mosaic({ items }) {
-  const R = { full: "2 / 1", half: "3 / 2", third: "4 / 5" }, PER = { full: 1, half: 2, third: 3 };
+  const R = { full: "2 / 1", half: "3 / 2", third: "4 / 5" }, PER = { full: 1, half: 2, third: 3, row: 3 };
   const rows = [];
   items.forEach((it) => { const last = rows[rows.length - 1]; if (last && last[0][1] === it[1] && last.length < PER[it[1]]) last.push(it); else rows.push([it]); });
   return (
     <div className="bg-mosaic-rows bg-rows">
       {rows.map((row, r) => (
+        row[0][1] === "row" ? (
+          // a row of images at one height, widths from their own ratios (as laid out on the boards)
+          <div key={r} style={{ display: "flex", gap: 8 }}>
+            {row.map(([src, , alt, pos, ratio]) => {
+              const [w, h] = ratio.split("/").map(Number);
+              return <figure key={src} style={{ flex: `${w / h} 1 0`, aspectRatio: ratio, margin: 0, minWidth: 0 }}><img src={src} alt={alt || ""} loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", borderRadius: 4, objectPosition: pos || undefined }} /></figure>;
+            })}
+          </div>
+        ) :
         <div key={r} className="bg-mosaic">
           {row.map(([src, size, alt, pos, ratio]) => (
             <figure key={src + size} className={`m-${size}`} style={{ aspectRatio: ratio || R[size] }}>

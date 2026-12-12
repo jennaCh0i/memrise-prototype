@@ -1,28 +1,27 @@
 "use client";
 import { Page, Sec, Tile } from "../kit";
-import Icon from "@/components/Icons";
+import { BrandIcon, ICON_SET } from "../board";
 
-const ICONS = ["home", "lessons", "cards", "chat", "mic", "play", "plus", "check", "send", "lock", "back", "next"];
-const PRINCIPLES = [["mic", "Filled glyphs, never outlines."], ["cards", "Soft corners, drawn on a 24 × 24 grid."], ["chat", "One color at a time: plum on light, cream on dark."]];
+const PRINCIPLES = [
+  ["chat", "Two colors only: Memrise yellow and plum."],
+  ["calendar", "Filled and rounded, never outlined."],
+  ["search", "Simple enough to read at a glance."],
+];
 
 export default function Iconography() {
   return (
-    <Page title="Iconography" lede="Icons help people find their way without reading twice. Ours are a quiet set of filled glyphs with soft corners, with no strokes anywhere in the UI, so they sit calmly beside the bubble.">
-      <Sec id="icons" title="Icons" intro="The set the app runs on: tabs, practice actions and navigation. Plum on light, cream on dark.">
-        <div className="bg-grid g2">
-          {[["#ececec", "var(--plum)", "On light"], ["var(--plum)", "var(--paper)", "On plum"]].map(([bg, fg, l], k) => (
-            <Tile key={k} big cap={l} bg={bg} dark={k === 1} inStyle={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "36px 44px", alignContent: "center" }}>
-              {ICONS.map((n) => <span key={n} style={{ color: fg }} title={n}><Icon name={n} size={32} /></span>)}
-            </Tile>
-          ))}
-        </div>
+    <Page title="Iconography" lede="Icons help people find their way without reading twice. Ours are filled, rounded and stroke-free, drawn in Memrise yellow and plum, and simple enough to read at a glance.">
+      <Sec id="icons" title="Icons" intro="The set the app runs on: lessons, reminders, streaks, the community and the profile. Yellow carries the shape, plum picks out the detail.">
+        <Tile big cap="The set · 14 icons" bg="#f3f4ef" inStyle={{ padding: "56px 6%" }}>
+          <div className="bd-icons" style={{ width: "100%" }}>{ICON_SET.map((n) => <BrandIcon key={n} name={n} size={64} />)}</div>
+        </Tile>
       </Sec>
 
       <Sec id="principles" title="Principles" intro="A few qualities run through the whole set. New icons should follow them so they sit comfortably next to the rest.">
         <div className="bg-grid g3">
           {PRINCIPLES.map(([n, t]) => (
             <figure key={n} className="bg-fig">
-              <Tile><span style={{ color: "var(--plum)" }}><Icon name={n} size={56} /></span></Tile>
+              <Tile bg="#f3f4ef"><BrandIcon name={n} size={96} /></Tile>
               <p style={{ fontSize: 14, lineHeight: "19.6px", color: "var(--ink)", marginTop: 10 }}>{t}</p>
             </figure>
           ))}

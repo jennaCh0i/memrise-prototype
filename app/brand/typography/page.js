@@ -108,7 +108,7 @@ export default function Typography() {
       </Sec>
 
       <Sec id="numbers" title="Numbers" intro="Every number is set in Faustina — the countdown, streaks, scores. It’s a little warmer and steadier than FAIRE Octave’s figures at big sizes.">
-        <div className="bg-tile pad" style={{ marginTop: 24, background: "var(--yellow)", display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
+        <div className="bg-tile pad" style={{ marginTop: 24, display: "flex", alignItems: "baseline", gap: 16, flexWrap: "wrap" }}>
           <span style={{ fontFamily: "var(--columba)", fontSize: "clamp(96px, 14vw, 180px)", lineHeight: .9, color: "#2a2a28" }}>42</span>
           <span style={{ fontFamily: "var(--serif)", fontSize: "clamp(34px, 4vw, 52px)", color: "#2a2a28" }}>days to Seoul</span>
         </div>

@@ -1,7 +1,8 @@
 "use client";
-import { Page, Sec, Fig } from "../kit";
+import { Page, Sec, Fig, Mark } from "../kit";
+import { BrandIcon } from "../board";
 
-const COMPETITORS = [["Duolingo", "owns play", "#58cc02"], ["Babbel", "owns structure", "#ff6f2c"], ["Rosetta Stone", "owns immersion", "#f2b705"], ["Memrise", "owns real human voices", "var(--plum)"]];
+const COMPETITORS = [["Duolingo", "owns play", "#58cc02"], ["Babbel", "owns structure", "#ff6f2c"], ["Rosetta Stone", "owns immersion", "#f2b705"], ["Memrise", "owns real situations", "var(--plum)"]];
 const GOALS = [
   ["Features", "Goal-based onboarding. Short daily sessions sized for real attention spans. Real-world milestones instead of XP. A defined outcome with an end point."],
   ["Mood & tone", "Real faces and voices as the visual signature. An editorial serif identity that signals grown-up, not gamified. Encouraging notifications instead of guilt."],
@@ -14,11 +15,10 @@ const KEYWORDS = [
   ["Committed", "Built for people with a reason, not a whim."],
   ["Warm", "Serious about your goal, never cold about you."],
 ];
-const KW_COLORS = ["var(--yellow)", "var(--lilac)", "var(--periwinkle)", "var(--plum)", "var(--tomato)"];
 const PEOPLE = [
-  ["The young international student", "Korean · moving to Seoul", "A semester at Yonsei. Wants to order food alone, ride the subway and actually talk to a roommate — not just survive.", "/brand/screens/10-home.webp"],
-  ["The relocating professional", "French · moving to Lyon", "Moving for work. Needs to handle a lease, a bank and client small talk in a language she studied once and froze in.", null],
-  ["The long-term traveler", "Any language · months abroad", "Not a two-week tourist. Wants to be the person who can ask, joke and say thanks properly in every place they stay.", null],
+  ["The young international student", "Korean · moving to Seoul", "A semester at Yonsei. Wants to order food alone, ride the subway and actually talk to a roommate — not just survive.", "student", "book", "70% 40%"],
+  ["The relocating professional", "French · moving to Lyon", "Moving for work. Needs to handle a lease, a bank and client small talk in a language she studied once and froze in.", "professional", "chat", "50% 35%"],
+  ["The long-term traveler", "Any language · months abroad", "Not a two-week tourist. Wants to be the person who can ask, joke and say thanks properly in every place they stay.", "traveler", "camera", "50% 30%"],
 ];
 const SCENARIOS = [
   ["Tell the app your life", "Onboarding asks one open question — what’s happening in your life? AI reads the answer, picks the situations that matter, and builds a plan that counts down to the date you’ll need them.", "/brand/screens/02-onboarding-where.webp"],
@@ -38,37 +38,39 @@ export default function Strategy() {
   return (
     <Page title="Strategy" lede="Every language app competes on games. Nobody has built for the serious learner, the person with a real reason and a real date, through real scenarios. That is the lane Memrise takes: from a passive study app to an active speaking habit.">
       <Sec id="rebrand" title="Rebrand strategy"
-        intro={["No structure. No position. Duolingo owns play, Babbel owns structure, Rosetta Stone owns immersion. Memrise owns real human voices and has never said so, so it reads as a less fun Duolingo. Nothing out there is built for the serious learner who needs a language in real situations.", "So the rebrand stops pushing streaks, XP and guilt, and claims the serious learner: real faces and voices, real scenarios, and a plan with an end point. From a passive study app to an active speaking habit."]}>
+        intro={["No structure. No position. Duolingo owns play, Babbel owns structure, Rosetta Stone owns immersion. Memrise owns real situations and has never said so, so it reads as a less fun Duolingo. Nothing out there is built for the serious learner with a real place and a real date to be ready for.", "So the rebrand stops pushing streaks, XP and guilt, and claims the serious learner: real faces and voices, real scenarios, and a plan with an end point. From a passive study app to an active speaking habit."]}>
         <div className="bg-grid g4 keep2">
           {COMPETITORS.map(([n, l, c]) => (
-            <div key={n} className="bg-card" style={n === "Memrise" ? { background: "var(--plum)" } : undefined}>
-              <span style={{ display: "block", width: 14, height: 14, borderRadius: 4, background: n === "Memrise" ? "var(--yellow)" : c }} />
-              <h4 style={n === "Memrise" ? { color: "var(--paper)" } : undefined}>{n}</h4>
-              <p style={n === "Memrise" ? { color: "#e9dde3" } : undefined}>{l}</p>
+            <div key={n} className="bg-card">
+              {n === "Memrise" ? <span style={{ display: "block", width: 40, height: 40 }}><Mark size={40} bottom="#4F002B" /></span> : <img src={`/brand/comp/${{ Duolingo: "duolingo", Babbel: "babbel", "Rosetta Stone": "rosetta" }[n]}.webp`} alt={n} style={{ display: "block", width: 40, height: 40, borderRadius: 4 }} />}
+              <h4>{n}</h4>
+              <p>{l}</p>
             </div>
           ))}
         </div>
         <div className="bg-grid g3">{GOALS.map(([t, d]) => <div key={t} className="bg-card"><span className="bg-eyebrow">Strategic goal · claim the serious learner</span><h4>{t}</h4><p>{d}</p></div>)}</div>
-        <div className="bg-tile pad" style={{ marginTop: 8, background: "var(--yellow)", padding: "48px 24px" }}>
-          <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>Brand story</span>
-          <div className="bg-quote" style={{ marginTop: 10, color: "var(--plum)" }}>Duolingo teaches you to play. Memrise teaches you to talk.</div>
-          <p className="bg-p" style={{ marginTop: 14, color: "var(--plum)" }}>Every serious learner has a reason bigger than a streak: a grandmother, a client, a new city. Memrise is for the conversations that come after hello.</p>
+      </Sec>
+
+      <Sec id="brand-story" title="Brand story">
+        <div className="bg-tile pad" style={{ padding: "48px 24px" }}>
+          <div className="bg-quote">Duolingo teaches you to play. Memrise teaches you to talk.</div>
+          <p className="bg-p" style={{ marginTop: 14 }}>Every serious learner has a reason bigger than a streak: a grandmother, a client, a new city. Memrise is for the conversations that come after hello.</p>
         </div>
       </Sec>
 
       <Sec id="mission" title="Mission statement">
-        <div className="bg-tile pad" style={{ background: "var(--plum)", padding: "48px 24px" }}>
-          <div className="bg-quote" style={{ color: "var(--paper)" }}>Memrise exists for the conversations that come after hello. We teach language the way people actually speak it, from the people who speak it, so committed learners arrive ready to be understood.</div>
+        <div className="bg-tile pad" style={{ padding: "48px 24px" }}>
+          <div className="bg-quote">Memrise exists for the conversations that come after hello. We teach language the way people actually speak it, from the people who speak it, so committed learners arrive ready to be understood.</div>
         </div>
       </Sec>
 
       <Sec id="key-words" title="Key words" intro="Five key attributes the new brand is built on.">
         <div className="bg-grid g5">
           {KEYWORDS.map(([w, d], i) => (
-            <div key={w} className="bg-card" style={{ background: KW_COLORS[i] }}>
-              <span className="bg-num" style={{ color: i === 3 ? "#d9c6cf" : "var(--plum)" }}>{String(i + 1).padStart(2, "0")}</span>
-              <h4 style={{ color: i === 3 ? "var(--paper)" : "var(--plum)", fontSize: 30 }}>{w}</h4>
-              <p style={{ color: i === 3 ? "#e9dde3" : "var(--plum)" }}>{d}</p>
+            <div key={w} className="bg-card">
+              <span className="bg-num">{String(i + 1).padStart(2, "0")}</span>
+              <h4 style={{ fontSize: 30 }}>{w}</h4>
+              <p>{d}</p>
             </div>
           ))}
         </div>
@@ -81,9 +83,18 @@ export default function Strategy() {
       </Sec>
 
       <Sec id="who-its-for" title="Who it’s for" intro="Three people with a real reason and a real date. The prototype follows the first one: Korean, Seoul.">
-        <div className="bg-grid g3">
-          {PEOPLE.map(([t, s, d]) => (
-            <div key={t} className="bg-card"><span className="bg-eyebrow">{s}</span><h4>{t}</h4><p>{d}</p></div>
+        <div className="bd-persona">
+          {PEOPLE.map(([t, s, d, img, icon, pos], i) => (
+            <figure key={t} className="bd-persona-card">
+              <img src={`/brand/persona/${img}.webp`} alt={t} loading="lazy" style={{ objectPosition: pos }} />
+              <figcaption>
+                <div className="bd-persona-top"><h4>{t}</h4><BrandIcon name={icon} size={26} /></div>
+                <div className="bd-persona-bot">
+                  <div><span className="bd-persona-n">[ {String(i + 1).padStart(2, "0")} ]</span><span className="bd-persona-s">{s}</span></div>
+                  <p>{d}</p>
+                </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </Sec>

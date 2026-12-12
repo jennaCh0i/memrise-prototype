@@ -33,17 +33,17 @@ export default function Language() {
     <Page title="Language" lede="How we write is part of how we teach. Memrise sounds like someone who believes you can do it: warm, direct, and never cold about your goal. Same lessons, two voices.">
       <Sec id="voice" title="Voice" intro="Learners pick a voice in onboarding and can switch any time in Profile › Tone. Both teach the same thing; they just talk to you differently.">
         <div className="bg-grid g2">
-          <div className="bg-card" style={{ background: "var(--plum)" }}>
-            <span className="bg-eyebrow" style={{ color: "#d9c6cf" }}>Tone</span>
-            <h4 style={{ color: "var(--paper)" }}>Warm & educational</h4>
-            <p style={{ color: "#e9dde3" }}>Encouraging and clear. Explains why, celebrates progress.</p>
-            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "rgba(254,255,248,.08)", color: "var(--paper)", fontFamily: "var(--ko)" }}>Nice! 포장 means “to go.” You’ll say it at every café counter.</p>
+          <div className="bg-card">
+            <span className="bg-eyebrow">Tone</span>
+            <h4>Warm & educational</h4>
+            <p>Encouraging and clear. Explains why, celebrates progress.</p>
+            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "var(--paper)", color: "var(--ink)", fontFamily: "var(--ko)" }}>Nice! 포장 means “to go.” You’ll say it at every café counter.</p>
           </div>
-          <div className="bg-card" style={{ background: "var(--yellow)" }}>
-            <span className="bg-eyebrow" style={{ color: "var(--plum)" }}>Tone</span>
+          <div className="bg-card">
+            <span className="bg-eyebrow">Tone</span>
             <h4>Sarcastic but supportive</h4>
-            <p style={{ color: "var(--plum)" }}>Like an auntie: teases you to keep going because she believes you can.</p>
-            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "rgba(67,11,39,.08)", color: "var(--plum)", fontFamily: "var(--ko)" }}>포장. Again? Honey, this is the fourth time. Say it like you mean it.</p>
+            <p>Like an auntie: teases you to keep going because she believes you can.</p>
+            <p style={{ marginTop: 16, padding: 16, borderRadius: 14, background: "var(--paper)", color: "var(--ink)", fontFamily: "var(--ko)" }}>포장. Again? Honey, this is the fourth time. Say it like you mean it.</p>
           </div>
         </div>
       </Sec>

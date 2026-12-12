@@ -1,5 +1,6 @@
 "use client";
 import { Page, Sec, Phone, Mosaic, Tile, Mark } from "../kit";
+import { BoardWidgets } from "../board";
 
 const POSTERS = [["01", "memrise, unscripted"], ["02", "Learn the words that locals live by."], ["03", "Get the joke!"], ["04", "Memorize it. Memrise it. Master it."], ["05", "For conversations that change direction"], ["06", "For everyday life"], ["07", "Real phrases for real moments."], ["08", "Hello · everything in between · Goodbye"], ["13", "Learn → Live it"], ["14", "Practice everyday language."]];
 const HERO = [["10-home", "Home · countdown to Seoul"], ["11-lessons", "Lessons · day by day"], ["22-scene-listen", "Scene · listen to a local"], ["23-scene-speak", "Scene · your turn"], ["12-flashcards", "Flash cards · decks"], ["40-live-room", "Community · speaking room"]];
@@ -17,13 +18,11 @@ export default function Applications() {
     <Page title="Applications" lede="A selection of the brand in use, showing how the bubble, the colors and real faces come together: on walls, on billboards, on the phone in your pocket and on your lock screen.">
       <section id="in-use" className="bg-sec bg-reveal" style={{ borderTop: 0, paddingBottom: 76 }}>
         <Mosaic items={[
-          ["/brand/poster-wall.webp", "full", "Poster wall, street mockup", "center 55%"],
-          ["/brand/billboard-11.webp", "half", "Seriously. You can go past ‘gracias’.", null, "2000 / 619"],
-          ["/brand/billboard-12.webp", "half", "The best dishes aren’t on the English menu.", null, "2000 / 619"],
-          ["/brand/poster-01.webp", "third", "memrise, unscripted", null, "2 / 3"],
-          ["/brand/poster-04.webp", "third", "Memorize it. Memrise it. Master it.", null, "2 / 3"],
-          ["/brand/poster-13.webp", "third", "Learn → Live it", null, "2 / 3"],
-          ["/brand/billboard-10.webp", "full", "Learn the words that locals live by.", "center 40%"],
+          ["/brand/mockup/poster-street.webp", "full", "Five posters on a street hoarding", null, "1672 / 941"],
+          ["/brand/mockup/billboard-hello.webp", "full", "Hello, everything in between, goodbye. Billboard on a street fence", null, "1933 / 814"],
+          ["/brand/mockup/banner-words.webp", "row", "Learn the words that locals live by, on a building", null, "1758 / 1979"],
+          ["/brand/mockup/billboard-gracias.webp", "row", "Seriously. You can go past gracias. Roadside billboard", null, "1981 / 1188"],
+          ["/brand/mockup/phone-table.webp", "full", "The app on a phone, on a wooden table", "center 55%", "16 / 9"],
         ]} />
       </section>
 
@@ -50,10 +49,12 @@ export default function Applications() {
         </div>
       </Sec>
 
-      <Sec id="widgets" title="Widgets & lock screen" intro="The phrase you need next, before you need it. Widgets show the word of the day, today’s lesson, or the countdown and how ready you are.">
-        <div className="bg-grid g3 pres-w" style={{ alignItems: "start" }}>
-          <figure className="bg-fig span2"><img src="/brand/widgets.webp" alt="Widgets" loading="lazy" style={{ display: "block", width: "100%", borderRadius: 4, background: "#444" }} /><figcaption className="bg-cap2">Widgets · word, lesson, app, small and large</figcaption></figure>
+      <Sec id="widgets" title="Widgets & lock screen" intro="Korean on your home and lock screen, so a quick glance becomes a tiny lesson: the word of the day, the countdown, today’s lesson, a live room, a game turn, a nudge and Pro.">
+        <BoardWidgets />
+        <div className="bg-grid g3" style={{ marginTop: 20, alignItems: "start" }}>
+          <div />
           <Phone src="/brand/screens/05-onboarding-widget.webp" cap="Lock screen · set up in onboarding" />
+          <div />
         </div>
       </Sec>
     </Page>

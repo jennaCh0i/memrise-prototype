@@ -54,9 +54,9 @@ export default function WrapUp() {
       </section>
 
       <section id="thank-you" className="bg-sec">
-        <div className="bg-tile" style={{ margin: "76px 0", background: "var(--yellow)", padding: "clamp(64px, 12vw, 160px) 32px", display: "grid", justifyItems: "center", gap: 24, textAlign: "center" }}>
-          <div className="bg-quote" style={{ fontSize: "clamp(56px, 9vw, 128px)", color: "var(--plum)" }}>Thank you!</div>
-          <div style={{ color: "var(--plum)", fontSize: 15 }}>More than hello.</div>
+        <div className="bg-tile" style={{ margin: "76px 0", padding: "clamp(64px, 12vw, 160px) 32px", display: "grid", justifyItems: "center", gap: 24, textAlign: "center" }}>
+          <div className="bg-quote" style={{ fontSize: "clamp(56px, 9vw, 128px)" }}>Thank you!</div>
+          <div style={{ color: "var(--ink2)", fontSize: 15 }}>More than hello.</div>
         </div>
       </section>
     </Page>

@@ -1,5 +1,6 @@
 "use client";
 import { Page, Sec, Tile } from "../kit";
+import { BoardButtons } from "../board";
 import { Button, Chip, TextField, Pill, DeckBubble, NavNew } from "@/components/ui";
 
 export default function Layout() {
@@ -11,6 +12,10 @@ export default function Layout() {
             <Tile key={l} cap={l}><div style={{ width: "80%", height: h, borderRadius: r, background: "var(--yellow)" }} /></Tile>
           ))}
         </div>
+      </Sec>
+
+      <Sec id="buttons" title="Buttons" intro="Soft pills for every action: plum for the main step, yellow for live moments, neutrals for the rest. Round buttons add, speak and mute; the input always has the mic one tap away.">
+        <div className="bg-tile pad" style={{ background: "#f3f4ef", padding: "48px 4%" }}><BoardButtons /></div>
       </Sec>
 
       <Sec id="components" title="Components" intro="The pieces every screen is built from, the same components the app is built from: pill buttons, chips and a pill input; bubble-shaped deck cards; a floating glass tab bar.">

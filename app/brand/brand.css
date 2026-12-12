@@ -230,3 +230,39 @@
   .bg-shell.collapsed .pres-w { grid-template-columns: 3fr 1fr !important; }
   .bg-shell.collapsed .pres-w > .span2 { grid-column: auto !important; }
 }
+
+/* ---------- pieces rebuilt from the FA26 Light 2 board ---------- */
+.bd-buttons { display: grid; grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1100px) { .bd-buttons { grid-template-columns: 1fr; } }
+.bd-widgets { display: grid; grid-template-columns: minmax(0, 510fr) minmax(0, 716fr); gap: 20px; align-items: start; }
+.bd-w-left { display: grid; gap: 20px; }
+.bd-w-right { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.bd-w-right > * { aspect-ratio: 348 / 329; }
+@media (max-width: 1000px) { .bd-widgets { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .bd-w-right { grid-template-columns: 1fr; } }
+.bd-icons { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 44px 24px; justify-items: center; align-items: center; }
+@media (max-width: 700px) { .bd-icons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bd-marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 700px) { .bd-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bd-photos { display: flex; gap: 8px; }
+.bd-photos img { display: block; height: 100%; width: 100%; object-fit: cover; border-radius: 4px; }
+.bd-collage { position: relative; width: 100%; }
+.bd-collage img { position: absolute; display: block; object-fit: cover; }
+.bd-comp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+.bd-comp img { display: block; width: 72px; height: 72px; border-radius: 4px; }
+.bd-comp p { margin-top: 18px; font-size: 18px; line-height: 1.4; color: var(--ink2); max-width: 440px; }
+.bd-comp b { color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .bd-comp { grid-template-columns: 1fr; } }
+/* Who it's for: photo on top, white panel below */
+.bd-persona { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .bd-persona { grid-template-columns: 1fr; } }
+.bd-persona-card { margin: 0; border-radius: 18px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.bd-persona-card > img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bd-persona-card figcaption { display: flex; flex-direction: column; gap: 28px; padding: 22px 22px 24px; flex: 1; }
+.bd-persona-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.bd-persona-top h4 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); margin: 0; max-width: 12em; }
+.bd-persona-bot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; margin-top: auto; }
+.bd-persona-bot > div { display: flex; flex-direction: column; gap: 6px; }
+.bd-persona-n { font-size: 12px; color: var(--ink); letter-spacing: .02em; }
+.bd-persona-s { font-size: 12px; color: var(--ink3); line-height: 1.35; }
+.bd-persona-bot p { font-size: 13px; line-height: 1.42; color: var(--ink2); margin: 0; }

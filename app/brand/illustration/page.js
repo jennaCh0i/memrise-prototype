@@ -15,6 +15,15 @@ export default function Illustration() {
         </div>
       </Sec>
 
+      <Sec id="marks" title="Marks" intro="Hand-drawn loops, arrows and stars, like notes in a learner’s notebook pointing to what matters. Always plum, always drawn, never a vector arrow.">
+        <div className="bd-marks">
+          {[["loop", "Loop · circle the word"], ["coil-arrow", "Coil · this way"], ["squiggle", "Squiggle · say it out loud"], ["star", "Star · the one to remember"], ["arrow-down", "Arrow · look here"], ["box", "Dashed box · fill it in"], ["swash", "Swash · an underline with a flourish"]].map(([f, c]) => (
+            <Tile key={f} cap={c} bg="#f3f4ef" inStyle={{ aspectRatio: "4 / 3", padding: "0 14%" }}><img src={`/brand/marks/${f}.png`} alt={c} style={{ display: "block", maxWidth: "100%", maxHeight: 120, objectFit: "contain" }} /></Tile>
+          ))}
+          <Tile cap="Together, on a poster" bg="#f3f4ef" inStyle={{ aspectRatio: "4 / 3", position: "relative", overflow: "hidden", borderRadius: 4 }}><img src="/brand/poster-14.webp" alt="Marks on a poster" loading="lazy" style={{ ...img, position: "absolute", inset: 0, objectFit: "contain" }} /></Tile>
+        </div>
+      </Sec>
+
       <Sec id="patterns" title="Patterns" intro="The tail of the logo’s speech bubble is the brand’s signature shape. It cuts into photos, holds headlines and turns cards into things people say.">
         <div className="bg-grid g2">
           <Tile cap="The curve · lesson headers and cards" bg="var(--plum)" dark style={{ padding: "48px 0 20px" }} inStyle={{ placeItems: "end stretch" }}>
