@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PAGES, href, UPDATED, BYLINE } from "./nav";
+import { scriptLink } from "./script/link";
 
 // ---------- logo (built from the Figma components: mark paths + FAIRE Octave wordmark) ----------
 export function Mark({ size = 48, bottom = "#4F002B", top = "#FFC500", style }) {
@@ -32,6 +33,8 @@ const PanelIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="no
 export function Shell({ children }) {
   return usePathname() === "/brand/script" ? children : <BrandShell>{children}</BrandShell>;
 }
+
+let PENDING_GOTO = null; // a slide the script asked for on another page
 
 function BrandShell({ children }) {
   const path = usePathname();
@@ -179,18 +182,21 @@ function BrandShell({ children }) {
     return () => { clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(raf); window.removeEventListener("resize", later); };
   }, [collapsed, path]);
 
-  // The speaker script, open in another window, follows the slide on screen.
+  // The speaker script, open in another window, follows the slide on screen,
+  // and moving through the script moves the slides (across pages too).
   useEffect(() => {
-    if (typeof BroadcastChannel === "undefined") return;
     const root = document.getElementById("bg-root"); if (!root) return;
-    const ch = new BroadcastChannel("memrise-brand-script");
     const secOf = (el) => (el.matches("header.bg-cover") ? "cover" : el.closest("main section[id]")?.id || "cover");
-    const where = () => {
+    const geo = () => {
       const y = root.scrollTop, rt = root.getBoundingClientRect().top;
-      let sec = "cover", i = 0;
       const frames = collapsed ? [...root.querySelectorAll("main header.bg-cover, main .bg-fr")] : [];
+      const top = (el) => layTop(el) - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - rt + y;
+      return { y, rt, frames, top };
+    };
+    const where = () => {
+      const { y, rt, frames, top } = geo();
+      let sec = "cover", i = 0;
       if (frames.length > 1) {
-        const top = (el) => layTop(el) - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - rt + y;
         let hit = frames[0];
         frames.forEach((el) => { if (top(el) <= y + 8) hit = el; });
         sec = secOf(hit);
@@ -200,13 +206,37 @@ function BrandShell({ children }) {
       }
       return { type: "slide", slug: cur.slug, sec, i };
     };
-    let last = "", t = 0;
-    const post = (force) => { const w = where(), k = JSON.stringify(w); if (force || k !== last) { last = k; ch.postMessage(w); } };
+    const go = (d, instant) => {
+      const { y, rt, frames, top } = geo();
+      let to = null;
+      if (frames.length > 1) {
+        const same = frames.filter((el) => secOf(el) === d.sec);
+        const el = same[Math.min(d.i || 0, same.length - 1)];
+        if (el) to = top(el);
+      } else {
+        const el = d.sec === "cover" ? root.querySelector("main header.bg-cover") : root.querySelector(`main section[id="${d.sec}"]`);
+        if (el) to = el.getBoundingClientRect().top - rt + y;
+      }
+      if (to !== null && Math.abs(to - y) > 2) root.scrollTo({ top: Math.max(0, Math.round(to)), behavior: instant || document.hidden ? "auto" : "smooth" });
+    };
+    let last = "", t = 0, link = null;
+    const post = (force) => { const w = where(), k = JSON.stringify(w); if (link && (force || k !== last)) { last = k; link.send(w); } };
+    link = scriptLink((d) => {
+      if (d.type === "ask") post(true);
+      if (d.type === "goto") {
+        if (d.slug === cur.slug) go(d);
+        else { const p = PAGES.find((q) => q.slug === d.slug); if (p) { PENDING_GOTO = d; router.push(href(p)); } }
+      }
+    });
     const onScroll = () => { clearTimeout(t); t = setTimeout(() => post(), 160); };
-    ch.onmessage = (e) => { if (e.data?.type === "ask") post(true); };
     root.addEventListener("scroll", onScroll, { passive: true });
-    const t0 = setTimeout(() => post(true), 700), t1 = setTimeout(() => post(), 2000);
-    return () => { clearTimeout(t); clearTimeout(t0); clearTimeout(t1); root.removeEventListener("scroll", onScroll); ch.close(); };
+    // a slide asked for from another page: jump once the page is laid out, then snap again after late images
+    let arrived = null;
+    const t0 = setTimeout(() => {
+      if (PENDING_GOTO && PENDING_GOTO.slug === cur.slug) { arrived = PENDING_GOTO; PENDING_GOTO = null; go(arrived, true); } else post(true);
+    }, 700);
+    const t1 = setTimeout(() => { if (arrived) go(arrived, true); post(); }, 2100);
+    return () => { clearTimeout(t); clearTimeout(t0); clearTimeout(t1); root.removeEventListener("scroll", onScroll); link.close(); };
   }, [cur, collapsed]);
 
   const list = useMemo(() => {
