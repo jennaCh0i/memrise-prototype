@@ -137,8 +137,7 @@ export function Page({ title, lede, children, extra }) {
         <header className={`bg-cover${c.full ? " full" : ""}`} style={{ background: c.bg, color: c.fg }}>
           <CoverArt c={c} />
           {c.full && (
-            <div className="bg-cover-top">
-              <Lockup size={30} dark />
+            <div className="bg-cover-top" style={{ justifyContent: "flex-end" }}>
               <span style={{ opacity: .8, textAlign: "right" }}>{BYLINE}<br />{UPDATED}</span>
             </div>
           )}
