@@ -26,7 +26,7 @@ export default function Introduction() {
         intro="This guide shows how Memrise looks, sounds and behaves after the rebrand. Use it whenever you make something in the brand’s name, from a poster to a lesson screen. It ends with the prototype itself, so you can see every rule at work in the app." />
 
       <Sec id="contact" title="Contact"
-        intro={["Made by Jenna Choi for Communication Design 5: Visual IxD, ArtCenter College of Design, Fall 2026.", "The design files live in Figma and the app’s code on GitHub. Both are linked under Resources."]} />
+        intro="Questions about the brand, or need a file that isn’t here? Write to the Memrise brand team and we’ll help. Logos, fonts and design files are all under Resources." />
     </Page>
   );
 }
