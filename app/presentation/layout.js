@@ -1,3 +1,4 @@
+import "../brand/brand.css";
 import "./deck.css";
 
 export const metadata = {
