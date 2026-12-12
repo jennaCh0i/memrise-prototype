@@ -28,7 +28,12 @@ const SearchIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="n
 const PanelIcon = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>;
 
 // ---------- page shell: sidebar + content ----------
+// The speaker script (/brand/script) is a plain page for a second window: no sidebar, no presenting.
 export function Shell({ children }) {
+  return usePathname() === "/brand/script" ? children : <BrandShell>{children}</BrandShell>;
+}
+
+function BrandShell({ children }) {
   const path = usePathname();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);       // mobile drawer
@@ -174,6 +179,36 @@ export function Shell({ children }) {
     return () => { clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(raf); window.removeEventListener("resize", later); };
   }, [collapsed, path]);
 
+  // The speaker script, open in another window, follows the slide on screen.
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const root = document.getElementById("bg-root"); if (!root) return;
+    const ch = new BroadcastChannel("memrise-brand-script");
+    const secOf = (el) => (el.matches("header.bg-cover") ? "cover" : el.closest("main section[id]")?.id || "cover");
+    const where = () => {
+      const y = root.scrollTop, rt = root.getBoundingClientRect().top;
+      let sec = "cover", i = 0;
+      const frames = collapsed ? [...root.querySelectorAll("main header.bg-cover, main .bg-fr")] : [];
+      if (frames.length > 1) {
+        const top = (el) => layTop(el) - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - rt + y;
+        let hit = frames[0];
+        frames.forEach((el) => { if (top(el) <= y + 8) hit = el; });
+        sec = secOf(hit);
+        i = frames.slice(0, frames.indexOf(hit)).filter((el) => secOf(el) === sec).length;
+      } else {
+        root.querySelectorAll("main section[id]").forEach((el) => { if (el.getBoundingClientRect().top - rt < root.clientHeight * 0.35) sec = el.id; });
+      }
+      return { type: "slide", slug: cur.slug, sec, i };
+    };
+    let last = "", t = 0;
+    const post = (force) => { const w = where(), k = JSON.stringify(w); if (force || k !== last) { last = k; ch.postMessage(w); } };
+    const onScroll = () => { clearTimeout(t); t = setTimeout(() => post(), 160); };
+    ch.onmessage = (e) => { if (e.data?.type === "ask") post(true); };
+    root.addEventListener("scroll", onScroll, { passive: true });
+    const t0 = setTimeout(() => post(true), 700), t1 = setTimeout(() => post(), 2000);
+    return () => { clearTimeout(t); clearTimeout(t0); clearTimeout(t1); root.removeEventListener("scroll", onScroll); ch.close(); };
+  }, [cur, collapsed]);
+
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return PAGES;
@@ -211,7 +246,7 @@ export function Shell({ children }) {
             })}
             {!list.length && <div style={{ fontSize: 13, color: "#707070", padding: "4px" }}>No matches.</div>}
           </nav>
-          <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the app ↗</a></div>
+          <div className="bg-side-foot">{UPDATED}<br /><a href="/home" target="_blank" rel="noreferrer">Open the app ↗</a><br /><a href="/brand/script" onClick={(e) => { e.preventDefault(); window.open("/brand/script", "memrise-script", "width=640,height=900"); }}>Speaker script ↗</a></div>
         </aside>
         <main className="bg-main"><div className="bg-scale">{children}</div></main>
       </div>
