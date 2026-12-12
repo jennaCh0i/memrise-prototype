@@ -120,3 +120,20 @@ html[data-splash] #status-tint { display: none !important; }
 .sc-link.on { font-weight: 600; }
 .sc-foot { padding: 12px 20px 20px; font-size: 11px; line-height: 1.5; color: #707070; }
 .sc-foot a { color: #5c5c5c; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- native-style screens (mirroring the iPhone app's SwiftUI pages) ---------- */
+@keyframes num-roll { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
+.num-roll { animation: num-roll .35s cubic-bezier(.34, 1.28, .64, 1) both; }
+@keyframes n-shake { 0%, 100% { transform: translateX(0); } 17% { transform: translateX(7px); } 33% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 67% { transform: translateX(-7px); } 83% { transform: translateX(4px); } }
+.n-shake { animation: n-shake .4s linear; }
+@keyframes n-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+.n-pop { animation: n-pop .45s cubic-bezier(.34, 1.28, .64, 1) both; }
+@keyframes n-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.n-in { animation: n-in .42s cubic-bezier(.34, 1.2, .64, 1) both; }
+@keyframes n-count { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; transform: none; } 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.3); } }
+.n-count { animation: n-count .8s cubic-bezier(.34, 1.28, .64, 1) both; }
+@keyframes n-dot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.n-dot { animation: n-dot .8s ease-in-out infinite; }
+@keyframes n-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.n-sheet { animation: n-sheet .45s cubic-bezier(.34, 1.2, .64, 1) both; }
+@media (prefers-reduced-motion: reduce) { .num-roll, .n-shake, .n-pop, .n-in, .n-count, .n-dot, .n-sheet { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }

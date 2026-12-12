@@ -1,75 +1,175 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Screen, Box, T, Button, Avatar, P3, ME } from "@/components/ui";
-import { BackBtn, C } from "@/components/kit";
+// Community / Play · 끝말잇기 word relay — the same game as the iPhone app (WordRelayView.swift).
+// Start your word with the last syllable of Mina's. The chain grows as a chat between you and Mina.
+import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { say } from "@/components/scene";
+import { N, dm, serif, ko, Bubble, NativePage, Pill, PLAYERS, PlayerPhoto, Num } from "@/components/native";
 
-// Community / Play · 끝말잇기 word relay — start your word with the last syllable of theirs.
-// [Mina's word, its meaning, [your options: ko, en, correct?]]
+const r = (korean, english, points, choices) => ({ word: { korean, english }, points, choices: choices.map(([k, e]) => ({ korean: k, english: e })) });
+// Every answer ends in the syllable Mina's next word starts with.
 const ROUNDS = [
-  ["기차", "train", [["버스", "bus"], ["차표", "ticket", true], ["지하철", "subway"]]],
-  ["표지판", "sign", [["우유", "milk"], ["택시", "taxi"], ["판다", "panda", true]]],
-  ["다리", "bridge", [["리본", "ribbon", true], ["공항", "airport"], ["커피", "coffee"]]],
+  r("기차", "train", 2, [["버스", "bus"], ["차표", "ticket"], ["지하철", "subway"]]),
+  r("표지판", "sign", 3, [["우유", "milk"], ["택시", "taxi"], ["판다", "panda"]]),
+  r("다리", "bridge", 2, [["리본", "ribbon"], ["공항", "airport"], ["커피", "coffee"]]),
+  r("본점", "main store", 3, [["사과", "apple"], ["점심", "lunch"], ["시장", "market"]]),
+  r("심장", "heart", 2, [["장미", "rose"], ["구름", "cloud"], ["학교", "school"]]),
+  r("미소", "smile", 2, [["나무", "tree"], ["가방", "bag"], ["소금", "salt"]]),
 ];
-const last = (w) => w[w.length - 1];
+const lastSyl = (w) => w[w.length - 1];
+const fits = (round, c) => c.korean.startsWith(lastSyl(round.word.korean));
 
-export default function Relay() {
+export default function WordRelay() {
+  const router = useRouter();
   const [round, setRound] = useState(0);
-  const [chain, setChain] = useState([[ROUNDS[0][0], ROUNDS[0][1], "Mina"]]);
+  const [chain, setChain] = useState([]);
+  const [mine, setMine] = useState(0);
+  const [minas, setMinas] = useState(0);
   const [wrong, setWrong] = useState(null);
-  const [score, setScore] = useState(0);
-  const done = round >= ROUNDS.length;
-  useEffect(() => { if (!done) { const t = setTimeout(() => say(ROUNDS[round][0], 0.8), 400); return () => clearTimeout(t); } }, [round, done]);
-  const pick = ([ko, en, ok]) => {
-    say(ko, 0.85);
-    if (!ok) { setWrong(ko); setScore((s) => Math.max(0, s - 1)); return; }
-    setWrong(null); setScore((s) => s + 3);
-    const nextMina = ROUNDS[round + 1];
-    setChain((c) => [...c, [ko, en, "You"], ...(nextMina ? [[nextMina[0], nextMina[1], "Mina"]] : [])]);
-    setTimeout(() => setRound((r) => r + 1), 700);
+  const [right, setRight] = useState(null);
+  const [typing, setTyping] = useState(false);
+  const [done, setDone] = useState(false);
+  const [shakes, setShakes] = useState(0);
+  const [game, setGame] = useState(0);
+  const gameRef = useRef(0);
+  const scroller = useRef(null);
+
+  const minaSays = (rd) => {
+    setChain((c) => [...c, { key: `${rd.word.korean}-m-${c.length}`, ...rd.word, mine: false }]);
+    setMinas((m) => m + rd.points); setTyping(false);
+    say(rd.word.korean);
   };
+  useEffect(() => { // Mina opens each game
+    gameRef.current = game;
+    const t = setTimeout(() => minaSays(ROUNDS[0]), 350);
+    return () => clearTimeout(t);
+  }, [game]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep the newest word in view.
+  useEffect(() => {
+    const el = scroller.current; if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    const t = setTimeout(() => el.scrollTo({ top: el.scrollHeight, behavior: "smooth" }), 450);
+    return () => clearTimeout(t);
+  }, [chain.length, typing, done]);
+
+  const tap = (choice) => {
+    if (right || typing || done || !chain.length) return;
+    const rd = ROUNDS[round];
+    if (!fits(rd, choice)) { setWrong(choice); setMine((m) => Math.max(0, m - 1)); setShakes((s) => s + 1); return; }
+    say(choice.korean);
+    setWrong(null); setRight(choice); setMine((m) => m + 3);
+    setChain((c) => [...c, { key: `${choice.korean}-y-${c.length}`, ...choice, mine: true }]);
+    const g = gameRef.current;
+    setTimeout(() => {
+      if (g !== gameRef.current) return;
+      if (round + 1 >= ROUNDS.length) { setDone(true); return; }
+      setTyping(true);
+      setTimeout(() => {
+        if (g !== gameRef.current) return;
+        setRound(round + 1); setRight(null);
+        minaSays(ROUNDS[round + 1]);
+      }, 1100);
+    }, 800);
+  };
+
+  const again = () => { setRound(0); setChain([]); setMine(0); setMinas(0); setWrong(null); setRight(null); setTyping(false); setDone(false); setGame((g) => g + 1); };
+
+  const rd = ROUNDS[round];
+  const syl = lastSyl(rd.word.korean);
+  const sheet = { background: N.paper, borderRadius: "32px 32px 0 0", padding: "20px 22px 12px", marginBottom: -30, paddingBottom: 42, flex: "none" };
   return (
-    <Screen bg={C.cream}>
-      <BackBtn href="/community/play" />
-      <T x={300} y={96} w={96} align="right" font="dm" size={13} weight={500} color={C.plum}>{`${score} pts`}</T>
-      <T x={24} y={136} font="ko" size={28} weight={500} color={C.ink2}>끝말잇기</T>
-      <T x={24} y={176} w={372} font="dm" size={13} color={C.grey2}>Word relay: start your word with the last syllable of Mina’s.</T>
-      <div style={{ position: "absolute", left: 24, top: 220, width: 372, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-        {chain.map(([ko, en, who], i) => (
-          <div key={i} className="rise" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <div style={{ padding: "8px 14px", borderRadius: 16, background: who === "You" ? C.plum : C.yellow }}>
-              <T font="ko" size={20} weight={500} color={who === "You" ? C.paper : C.plum}>{ko}</T>
-              <T font="dm" size={11} color={who === "You" ? "#d9c6cf" : C.plum}>{`${who} · ${en}`}</T>
-            </div>
-            {i < chain.length - 1 && <T font="dm" size={17} color={C.grey2}>→</T>}
-          </div>
-        ))}
+    <NativePage title="word relay" back="/community/play">
+      {/* score */}
+      <div style={{ margin: "14px 22px 0", minHeight: 56, borderRadius: 999, background: N.paper, display: "flex", alignItems: "center", gap: 10, padding: "0 10px", color: N.plum, flex: "none" }}>
+        <PlayerPhoto p={PLAYERS.mina} size={36} />
+        <span style={dm(15, 500)}>mina</span><Num n={minas} size={28} style={{ marginTop: -3 }} />
+        <span style={{ flex: 1 }} />
+        <span aria-label={`Round ${round + 1} of ${ROUNDS.length}`} style={{ display: "flex", gap: 5 }}>
+          {ROUNDS.map((_, i) => {
+            const now = i === round && !done;
+            return <span key={i} style={{ height: 6, width: now ? 16 : 6, borderRadius: 3, background: i < round || done ? N.plum : now ? N.yellow : N.khaki, transition: "width .4s cubic-bezier(.34,1.28,.64,1), background .3s ease" }} />;
+          })}
+        </span>
+        <span style={{ flex: 1 }} />
+        <Num n={mine} size={28} style={{ marginTop: -3 }} /><span style={dm(15, 500)}>you</span>
+        <PlayerPhoto p={PLAYERS.you} size={36} />
       </div>
+
+      {/* the chain — older words fade out under the score */}
+      <div ref={scroller} style={{ flex: 1, minHeight: 0, overflowY: "auto", scrollbarWidth: "none", padding: "24px 22px 12px", display: "flex", flexDirection: "column", gap: 10,
+        maskImage: "linear-gradient(180deg, transparent, #000 28px)", WebkitMaskImage: "linear-gradient(180deg, transparent, #000 28px)" }}>
+        <span style={{ flex: 1 }} />
+        {chain.map((l, i) => <ChainBubble key={l.key} link={l} first={i === 0} />)}
+        {typing && (
+          <Bubble aria-label="Mina is thinking" fill={N.yellow} corner={20} tail={14} className="n-pop" style={{ alignSelf: "flex-start", minWidth: 96, padding: "16px 22px 30px", transformOrigin: "0 100%" }}>
+            <div style={{ display: "flex", gap: 6, justifyContent: "center" }}>
+              {[0, 1, 2].map((i) => <span key={i} className="n-dot" style={{ width: 7, height: 7, borderRadius: 4, background: N.plum, animationDelay: `${i * 130}ms` }} />)}
+            </div>
+          </Bubble>
+        )}
+      </div>
+
       {done ? (
-        <div className="fade">
-          <Box x={24} y={480} w={372} h={150} r={24} bg={C.yellow} />
-          <T x={24} y={500} w={372} align="center" font="serif" size={34} color={C.plum}>{"Chain complete!"}</T>
-          <T x={24} y={548} w={372} align="center" font="dm" size={15} color={C.plum}>{`${score} points · Mina had 7`}</T>
-          <T x={24} y={576} w={372} align="center" font="dm" size={13} color={C.plum} style={{ opacity: .7 }}>{score >= 7 ? "You win this one 🎉" : "Close — rematch?"}</T>
-          <Button x={24} y={746} kind="light" label="Play again" onClick={() => { setRound(0); setChain([[ROUNDS[0][0], ROUNDS[0][1], "Mina"]]); setScore(0); setWrong(null); }} />
-          <Button x={24} y={818} label="Back to Play" href="/community/play" />
+        <div className="n-sheet" style={sheet}>
+          <Bubble fill={N.yellow} style={{ marginBottom: 6 }}>
+            <div style={{ padding: "22px 0 56px", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, color: N.plum }}>
+              <div style={{ ...serif(38), whiteSpace: "nowrap" }}>{mine > minas ? "you win this one" : mine === minas ? "it’s a tie" : "so close"}</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                <span style={dm(15)}>you</span><Num n={mine} size={44} />
+                <span style={{ ...dm(15), marginLeft: 12 }}>mina</span><Num n={minas} size={44} />
+              </div>
+              <div style={dm(15)}>{chain.length} words in one chain</div>
+            </div>
+          </Bubble>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+            <Pill label="play again" onClick={again} />
+            <Pill label="back to play" kind="secondary" onClick={() => router.push("/community/play")} />
+          </div>
         </div>
       ) : (
-        <>
-          <Avatar x={24} y={470} size={32} src={P3} />
-          <T x={66} y={476} font="dm" size={13} color={C.grey2}>{`Mina said ${ROUNDS[round][0]} — your word starts with`}</T>
-          <T x={24} y={512} font="ko" size={52} weight={500} color={C.plum}>{last(ROUNDS[round][0])}</T>
-          <Avatar x={340} y={524} size={40} src={ME} />
-          {ROUNDS[round][2].map((o, i) => (
-            <button key={o[0]} onClick={() => pick(o)} className={`press${wrong === o[0] ? " shake" : ""}`}
-              style={{ position: "absolute", left: 24, top: 600 + i * 72, width: 372, height: 60, borderRadius: 16, background: wrong === o[0] ? "#f6d3cb" : C.paper, padding: "0 20px", display: "flex", alignItems: "center", gap: 12 }}>
-              <T font="ko" size={20} weight={500} color={C.ink2}>{o[0]}</T>
-              <T font="dm" size={13} color={C.grey2}>{o[1]}</T>
-            </button>
-          ))}
-          {wrong && <T x={24} y={820} w={372} align="center" font="dm" size={13} color="#ef6b4d">{`${wrong} starts with ${wrong[0]} — you need ${last(ROUNDS[round][0])}`}</T>}
-        </>
+        <div style={{ ...sheet, pointerEvents: right ? "none" : undefined }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 16 }}>
+            <span key={round} className="n-pop" style={{ width: 72, height: 72, borderRadius: 22, background: N.lilac, color: N.plum, display: "grid", placeItems: "center", flex: "none", ...ko(40, 500) }}>{syl}</span>
+            <div>
+              <div style={{ ...dm(17, 500), color: N.plum }}>{wrong ? "not quite" : "your word starts with"}</div>
+              <div style={{ ...dm(14), color: N.ash }}>{wrong ? `${wrong.korean} starts with ${wrong.korean[0]}, you need ${syl}` : `the last syllable of ${rd.word.korean}`}</div>
+            </div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {rd.choices.map((c) => {
+              const isWrong = wrong?.korean === c.korean, isRight = right?.korean === c.korean;
+              return (
+                <button key={`${round}-${c.korean}-${isWrong ? shakes : 0}`} onClick={() => tap(c)} className={`press${isWrong ? " n-shake" : ""}`}
+                  style={{ display: "flex", alignItems: "center", gap: 12, minHeight: 60, padding: "0 20px", borderRadius: 22,
+                    background: isRight ? N.yellow : isWrong ? N.tomatoDeep : N.pageBG, color: isWrong ? "#fff" : N.plum,
+                    opacity: right && !isRight ? 0.4 : 1, transition: "background .15s ease, opacity .2s ease" }}>
+                  <span style={ko(22, 500)}>{c.korean}</span>
+                  <span style={{ flex: 1 }} />
+                  <span style={{ ...dm(16), color: isRight ? N.plum : isWrong ? "#fff" : N.ash }}>{c.english}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       )}
-    </Screen>
+    </NativePage>
+  );
+}
+
+// One word in the chain. The syllables that link to the words before and after are marked.
+function ChainBubble({ link, first }) {
+  const syl = [...link.korean];
+  return (
+    <Bubble aria-label={`${link.mine ? "You" : "Mina"}: ${link.korean}, ${link.english}`} fill={link.mine ? N.plum : N.yellow} corner={20} tail={14} flip={link.mine} className="n-pop"
+      style={{ alignSelf: link.mine ? "flex-end" : "flex-start", minWidth: 116, padding: "10px 16px 24px", color: link.mine ? N.paper : N.plum, transformOrigin: link.mine ? "100% 100%" : "0 100%" }}>
+      <div style={{ display: "flex", gap: 2 }}>
+        {syl.map((s, i) => {
+          const joins = (i === 0 && !first) || i === syl.length - 1;
+          return <span key={i} style={{ ...ko(24, 500), padding: joins ? "0 5px" : 0, borderRadius: 9, background: joins ? (link.mine ? "rgba(255,255,255,.18)" : "rgba(255,255,255,.6)") : undefined }}>{s}</span>;
+        })}
+      </div>
+      <div style={{ ...dm(14), opacity: link.mine ? 0.85 : 1, marginTop: 3 }}>{link.english}</div>
+    </Bubble>
   );
 }

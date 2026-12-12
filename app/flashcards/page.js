@@ -7,7 +7,7 @@ import { useToast } from "@/components/LessonDetail";
 // Tab / Flash cards — week 10 (420 × 1146): neutral due bar, 2-column bubbles, locked decks.
 const DECKS = [
   { x: 22, y: 339, c: "#ffcf00", t: "coffee\norder", n: "8", href: "/flashcards/coffee-order" },
-  { x: 214, y: 339, c: "#e1b3e3", t: "takeout", n: "6", href: "/flashcards/takeout" },
+  { x: 214, y: 339, c: "#b1c2fa", t: "takeout", n: "6", href: "/flashcards/takeout" },
   { x: 22, y: 515, c: "#e1b3e3", t: "t-money", n: "5", href: "/flashcards/t-money" },
   { x: 215, y: 516, c: "#430b27", t: "airport", n: "4", ink: "#deded8", href: "/flashcards/airport" },
   { x: 22, y: 698, c: "#430b27", t: "pharmacy", n: "5", ink: "#deded8", href: "/flashcards/pharmacy" },

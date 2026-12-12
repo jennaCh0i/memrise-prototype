@@ -291,7 +291,8 @@ export function GameCard({ x, y, color, ko, en, meta, href }) {
     <Wrap href={href} className={href ? "press" : undefined} style={{ position: "absolute", left: x, top: y, width: 182, height: 212, display: "block" }}>
       <Svg w={182} h={213}>
         <rect width="182" height="186" rx="20" fill={color} />
-        <path d="M30 185H60L30 213Z" fill={color} />
+        {/* the lessons-page tail, scaled to the card: drops a third of the way in, then sweeps up to the right */}
+        <path d="M157.96 185.5C124.81 185.5 94.78 192.36 56.63 211.5V187.67C56.63 186.22 55.37 185.5 52.24 185.5Z" fill={color} />
       </Svg>
       <div style={{ position: "absolute", left: 0, top: 0, width: 182, height: 186, padding: 16, display: "flex", flexDirection: "column", gap: 2 }}>
         <T font="ko" size={26} weight={500} lh={30} color="var(--plum)">{ko}</T>

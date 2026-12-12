@@ -7,10 +7,18 @@ import { Screen, T, Avatar, ME, WordStack, MenuRow, Button } from "@/components/
 import { Wordmark } from "@/components/Shapes";
 import { NotFound, say } from "@/components/scene";
 import { DECKS, lessonBySlug, lessonHref } from "@/lib/content";
+import { LESSON_WORDS } from "@/lib/lessonWords";
+import FlashLesson from "@/components/FlashLesson";
 
 // Flash cards / deck — same layout as the coffee-order deck, for every unlocked deck.
-export default function Deck() {
+export default function DeckPage() {
   const { slug } = useParams();
+  // Lessons with a full word list open the flash card page from the iPhone app (stacked cards, swipe, list view).
+  if (LESSON_WORDS[slug]) return <FlashLesson slug={slug} />;
+  return <Deck slug={slug} />;
+}
+
+function Deck({ slug }) {
   const d = DECKS[slug];
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);

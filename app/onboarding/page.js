@@ -26,8 +26,37 @@ function Welcome({ next }) {
       <Svg w={420} h={392} d={WELCOME_TOP} fill={C.yellow} />
       <Wordmark x={24} y={TOP} />
       <T x={24} y={214} font="serif" size={48} color={C.ink}>More than hello!</T>
-      <Button x={24} y={818} kind="light" label="Get started" onClick={next} />
+      <SignIn next={next} />
     </Screen>
+  );
+}
+
+// Sign-in buttons + terms line, as in the iPhone app (SignInView.swift). Sign-in is pretend: both move on.
+// Inside the iPhone app the app draws Apple's own native buttons over the page, so there the page keeps its
+// (hidden) "Get started" button for the app to find, and skips its own buttons.
+const APPLE = "M11.62 8.5c-.02-1.73 1.41-2.56 1.48-2.6-.81-1.18-2.06-1.34-2.5-1.36-1.06-.11-2.08.63-2.62.63-.54 0-1.37-.61-2.26-.6-1.16.02-2.23.68-2.83 1.71-1.21 2.09-.31 5.19.87 6.89.57.83 1.26 1.76 2.16 1.73.87-.04 1.2-.56 2.25-.56 1.05 0 1.35.56 2.26.54.93-.02 1.53-.85 2.1-1.68.66-.96.93-1.9.95-1.95-.02-.01-1.82-.7-1.86-2.75ZM9.9 3.43c.48-.58.8-1.38.71-2.18-.69.03-1.52.46-2.02 1.04-.44.51-.83 1.33-.73 2.12.77.06 1.56-.39 2.04-.98Z";
+function SignIn({ next }) {
+  const [shell, setShell] = useState(null);
+  useEffect(() => { setShell(/MemriseShell/.test(navigator.userAgent)); }, []);
+  if (shell === null) return null;
+  if (shell) return <Button x={24} y={818} kind="light" label="Get started" onClick={next} />;
+  const pill = { position: "absolute", left: 24, width: 372, height: 44, borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 };
+  return (
+    <>
+      {/* a soft shade so the small print stays readable over the photo */}
+      <div style={{ position: "absolute", left: 0, top: 674, width: 420, height: 238, background: "linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6))", pointerEvents: "none" }} />
+      <button onClick={next} className="press" style={{ ...pill, top: 722, background: "#ffffff" }}>
+        <T font="dm" size={17} weight={500} color="#2b2b2b">Continue with Phone</T>
+      </button>
+      <button onClick={next} className="press" style={{ ...pill, top: 776, background: "#000000", boxShadow: "inset 0 0 0 1px rgba(255,255,255,.18)", color: "#fff",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif", fontSize: 17, fontWeight: 500, letterSpacing: "-0.01em" }}>
+        <svg width="16" height="18" viewBox="0 0 16 16" fill="#fff" aria-hidden="true" style={{ marginTop: -3 }}><path d={APPLE} /></svg>
+        Continue with Apple
+      </button>
+      <p style={{ position: "absolute", left: 24, top: 832, width: 372, textAlign: "center", fontFamily: "var(--dm)", fontSize: 12, lineHeight: "17px", color: "rgba(255,255,255,.85)" }}>
+        By pressing on “Continue with…” you agree<br />to our <u>Terms of Service</u> and <u>Privacy Policy</u>
+      </p>
+    </>
   );
 }
 
