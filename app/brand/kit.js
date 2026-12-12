@@ -64,25 +64,115 @@ export function Shell({ children }) {
       e.preventDefault();
       const down = e.key === "ArrowDown" || e.key === "PageDown";
       const y = root.scrollTop, vh = root.clientHeight, max = root.scrollHeight - vh;
-      const tops = [...root.querySelectorAll("main header.bg-cover, main .bg-sec, main .bg-pn")]
-        .map((el) => Math.min(max, Math.round(el.getBoundingClientRect().top - root.getBoundingClientRect().top + y)))
+      const tops = [...root.querySelectorAll("main header.bg-cover, main .bg-fr")]
+        .map((el) => Math.min(max, Math.round(el.getBoundingClientRect().top - (el.classList.contains("bg-fr") && el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - root.getBoundingClientRect().top + y)))
         .filter((v, i, a) => a.indexOf(v) === i).sort((p, q) => p - q);
       const i = PAGES.findIndex((p) => href(p) === path);
       let to;
       if (down) {
         const next = tops.find((v) => v > y + 4);
         if (next === undefined || y >= max - 4) { if (PAGES[i + 1]) router.push(href(PAGES[i + 1])); return; }
-        to = next - y > vh + 4 ? y + Math.round(vh * 0.9) : next; // a frame taller than the screen: page through it
+        to = next - y > vh * 1.08 ? y + Math.round(vh * 0.9) : next; // a frame taller than the screen: page through it
       } else {
         if (y <= 4) { if (i > 0) router.push(href(PAGES[i - 1])); return; }
         const prev = [...tops].reverse().find((v) => v < y - 4) ?? 0;
-        to = y - prev > vh + 4 ? y - Math.round(vh * 0.9) : prev;
+        to = y - prev > vh * 1.08 ? y - Math.round(vh * 0.9) : prev;
       }
       root.scrollTo({ top: to, behavior: "smooth" });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [collapsed, path, router]);
+
+  // Presenting: every frame fills the screen like a slide. A section that fits is one frame, centred; one that
+  // doesn't is narrowed a little (images shrink with it), and failing that split into its parts, each its own frame.
+  useEffect(() => {
+    const root = document.getElementById("bg-root"); if (!root) return;
+    const PROPS = ["paddingTop", "paddingBottom", "marginTop", "marginBottom", "maxWidth", "marginLeft", "marginRight", "zoom"];
+    const set = (el, k, v) => {
+      if (!el.dataset.pres) el.dataset.pres = JSON.stringify(PROPS.map((p) => el.style[p]));
+      el.style[k] = v;
+    };
+    const resetAll = () => {
+      root.querySelectorAll("[data-pres]").forEach((el) => {
+        const old = JSON.parse(el.dataset.pres); PROPS.forEach((p, i) => { el.style[p] = old[i]; });
+        delete el.dataset.pres;
+      });
+      root.querySelectorAll(".bg-fr, .bg-split").forEach((el) => el.classList.remove("bg-fr", "bg-split"));
+    };
+    if (!collapsed) { resetAll(); return; }
+    const PAD = 48, SP = 40;
+    const R = (el) => el.getBoundingClientRect();
+    const clear = (el) => { ["paddingTop", "paddingBottom"].forEach((k) => set(el, k, "0px")); ["maxWidth", "marginLeft", "marginRight", "zoom"].forEach((k) => set(el, k, "")); };
+    // make el fit `avail` px tall: narrow it (images shrink with it), then scale it down a little if that's not enough
+    const fit = (el, avail, zooms = [1, 0.92, 0.84, 0.76, 0.68]) => {
+      if (R(el).height <= avail) return true;
+      const W = R(el).width;
+      for (const z of zooms) {
+        set(el, "zoom", z < 1 ? String(z) : ""); set(el, "maxWidth", "");
+        if (R(el).height <= avail) return true;
+        let lo = 0.62, hi = 1, ok = 0;
+        for (let k = 0; k < 8; k++) {
+          const m = (lo + hi) / 2; set(el, "maxWidth", Math.round(W * m / z) + "px");
+          if (R(el).height <= avail) { ok = m; lo = m; } else hi = m;
+        }
+        if (ok) { set(el, "maxWidth", Math.round(W * ok / z) + "px"); set(el, "marginLeft", "auto"); set(el, "marginRight", "auto"); return true; }
+      }
+      ["maxWidth", "marginLeft", "marginRight", "zoom"].forEach((k) => set(el, k, ""));
+      return false;
+    };
+    const place = (sec, vh) => {
+      const avail = vh - 2 * PAD;
+      clear(sec);
+      if (fit(sec, avail, [1])) {
+        const h = R(sec).height, pt = Math.max(PAD, Math.floor((vh - h) / 2));
+        set(sec, "paddingTop", pt + "px"); set(sec, "paddingBottom", Math.max(PAD, vh - h - pt) + "px");
+        sec.classList.add("bg-fr"); return;
+      }
+      ["maxWidth", "marginLeft", "marginRight", "zoom"].forEach((k) => set(sec, k, ""));
+      sec.classList.add("bg-split");
+      const head = sec.querySelector(":scope > .bg-sec-head"), body = sec.querySelector(":scope > .bg-sec-body");
+      let items = [...sec.children];
+      if (head && body) { body.classList.add("bg-split"); items = [head, ...body.children]; }
+      // containers marked bg-rows may break between their rows
+      items = items.flatMap((it) => (it.classList.contains("bg-rows") && R(it).height > avail ? (it.classList.add("bg-split"), [...it.children]) : [it]));
+      // split items are flex children, so their margins don't collapse: margins place them, padding never paints a tile bigger
+      items.forEach((it) => { clear(it); set(it, "marginTop", ""); set(it, "marginBottom", ""); });
+      if (head && body && items[1]) set(items[1], "marginTop", SP + "px");
+      items.forEach((it) => { if (R(it).height > avail) fit(it, avail); });
+      const groups = []; let cur = [];
+      items.forEach((it) => {
+        if (cur.length && R(it).bottom - R(cur[0]).top > avail) { groups.push(cur); cur = []; }
+        cur.push(it);
+      });
+      if (cur.length) groups.push(cur);
+      groups.map((g) => [g, R(g[g.length - 1]).bottom - R(g[0]).top]).forEach(([g, gh]) => {
+        const mt = Math.max(PAD, Math.floor((vh - gh) / 2));
+        set(g[0], "marginTop", mt + "px"); set(g[g.length - 1], "marginBottom", Math.max(PAD, vh - gh - mt) + "px");
+        g[0].classList.add("bg-fr");
+      });
+    };
+    const frameTop = (el) => R(el).top - (el.closest(".bg-split") ? parseFloat(getComputedStyle(el).marginTop) || 0 : 0) - R(root).top + root.scrollTop;
+    const run = () => {
+      // keep the frame on screen where it is while sizes are recomputed (images arriving, window resized)
+      const frames = [...root.querySelectorAll("main header.bg-cover, main .bg-fr")];
+      const y = root.scrollTop;
+      let anchor = null, off = 0;
+      frames.forEach((el) => { const t = frameTop(el); if (t <= y + 4) { anchor = el; off = y - t; } });
+      resetAll();
+      const vh = root.clientHeight;
+      root.querySelectorAll("main .bg-sec").forEach((s) => place(s, vh));
+      if (anchor && anchor.isConnected && (anchor.classList.contains("bg-fr") || anchor.matches("header.bg-cover"))) root.scrollTop = Math.round(frameTop(anchor) + off);
+    };
+    let raf = 0;
+    const later = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(run); };
+    root.querySelectorAll("img[loading=lazy]").forEach((im) => { im.loading = "eager"; });
+    run();
+    const t1 = setTimeout(later, 500), t2 = setTimeout(later, 1800);
+    window.addEventListener("resize", later);
+    root.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", later, { once: true }); });
+    return () => { clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(raf); window.removeEventListener("resize", later); };
+  }, [collapsed, path]);
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -206,13 +296,19 @@ export function Tile({ cap, children, big, bg, dark, className = "", style, inSt
 }
 // Gleam's image rhythm: one full-width, then halves, then thirds.
 export function Mosaic({ items }) {
-  const R = { full: "2 / 1", half: "3 / 2", third: "4 / 5" };
+  const R = { full: "2 / 1", half: "3 / 2", third: "4 / 5" }, PER = { full: 1, half: 2, third: 3 };
+  const rows = [];
+  items.forEach((it) => { const last = rows[rows.length - 1]; if (last && last[0][1] === it[1] && last.length < PER[it[1]]) last.push(it); else rows.push([it]); });
   return (
-    <div className="bg-mosaic">
-      {items.map(([src, size, alt, pos, ratio]) => (
-        <figure key={src + size} className={`m-${size}`} style={{ aspectRatio: ratio || R[size] }}>
-          <img src={src} alt={alt || ""} loading="lazy" style={pos ? { objectPosition: pos } : undefined} />
-        </figure>
+    <div className="bg-mosaic-rows bg-rows">
+      {rows.map((row, r) => (
+        <div key={r} className="bg-mosaic">
+          {row.map(([src, size, alt, pos, ratio]) => (
+            <figure key={src + size} className={`m-${size}`} style={{ aspectRatio: ratio || R[size] }}>
+              <img src={src} alt={alt || ""} loading="lazy" style={pos ? { objectPosition: pos } : undefined} />
+            </figure>
+          ))}
+        </div>
       ))}
     </div>
   );

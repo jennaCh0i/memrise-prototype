@@ -34,13 +34,13 @@ function Row({ label, font, size, text }) {
 function Hierarchy() {
   const [all, setAll] = useState(false);
   return (
-    <>
+    <div>
       <div className="bg-hier">
         {MAIN.map(([l, f, s, t]) => <Row key={l} label={l} font={f} size={s} text={t} />)}
         {all && ["serif", "dm"].flatMap((font) => ROLES[font].map(([size, role]) => <Row key={font + size} label={role} font={font} size={size} text={size === 80 ? "42 days" : SAMPLE[font]} />))}
       </div>
       <button className="bg-btn light" style={{ marginTop: 20 }} onClick={() => setAll(!all)}>{all ? "Show the five main steps" : "Show all 14 steps in the app"}</button>
-    </>
+    </div>
   );
 }
 
@@ -69,7 +69,7 @@ export default function Typography() {
     <Page title="Typography">
       <Sec id="typeface" title="Typeface"
         intro="Three typefaces, each with one job. FAIRE Octave for the brand’s voice: headlines, taglines, anything that should feel editorial and grown-up. DM Sans for the English interface. Noto Sans for every other script. Numbers get Faustina. The test: does it read like a good magazine, not a game?">
-        <div className="bg-grid">
+        <div className="bg-grid bg-rows">
           {FACES2.map(([role, name, fam, cls, weights, use]) => (
             <div key={name} className="bg-face">
               <div className="bg-face-l">

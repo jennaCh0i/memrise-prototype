@@ -169,6 +169,7 @@
 /* image mosaic: full 2:1, two halves 3:2, three thirds */
 .bg-mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .bg-mosaic > * { margin: 0; }
+.bg-mosaic-rows { display: grid; gap: 8px; }
 .bg-mosaic .m-full { grid-column: span 6; } .bg-mosaic .m-half { grid-column: span 3; } .bg-mosaic .m-third { grid-column: span 2; }
 .bg-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; background: #ececec; }
 @media (max-width: 700px) { .bg-mosaic .m-half, .bg-mosaic .m-third { grid-column: span 6; } }
@@ -212,3 +213,20 @@
 
 .bg-cover-group { position: absolute; top: 24px; left: 20px; z-index: 1; font-size: 13px; line-height: 1.5; opacity: .8; }
 .bg-wordmark { font-family: var(--serif); font-size: 26px; line-height: 1; letter-spacing: -0.01em; color: #4F002B; }
+
+/* ---------- presenting (sidebar collapsed, wide screens): one frame = one screen (sizes set in kit.js) ---------- */
+@media (min-width: 861px) {
+  .bg-shell.collapsed .bg-cover { height: 100vh; }
+  .bg-shell.collapsed .bg-cover:not(.full) { padding: 80px 40px 32px; }
+  .bg-shell.collapsed .bg-cover-group { top: 48px; left: 40px; }
+  .bg-shell.collapsed .bg-sec:not(.bg-split) { display: flex; flex-direction: column; gap: 44px; }
+  .bg-shell.collapsed .bg-sec > .bg-sec-head { padding: 0; }
+  .bg-shell.collapsed .bg-sec > .bg-sec-body { margin: 0; }
+  .bg-shell.collapsed .bg-split { display: flex; flex-direction: column; gap: 0; }
+  .bg-shell.collapsed .bg-split > * { flex: none; }
+  .bg-shell.collapsed .bg-over .bg-lede { max-width: 1080px; font-size: clamp(28px, 2.7vw, 40px); }
+  .bg-shell.collapsed .bg-pn { display: none; }
+  .bg-shell.collapsed .pres-6 { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .bg-shell.collapsed .pres-w { grid-template-columns: 3fr 1fr !important; }
+  .bg-shell.collapsed .pres-w > .span2 { grid-column: auto !important; }
+}

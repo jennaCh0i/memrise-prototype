@@ -15,7 +15,7 @@ function AppIcon({ size, dark }) {
 export default function Applications() {
   return (
     <Page title="Applications" lede="A selection of the brand in use, showing how the bubble, the colors and real faces come together: on walls, on billboards, on the phone in your pocket and on your lock screen.">
-      <section id="in-use" className="bg-sec bg-reveal" style={{ borderTop: 0 }}>
+      <section id="in-use" className="bg-sec bg-reveal" style={{ borderTop: 0, paddingBottom: 76 }}>
         <Mosaic items={[
           ["/brand/poster-wall.webp", "full", "Poster wall, street mockup", "center 55%"],
           ["/brand/billboard-11.webp", "half", "Seriously. You can go past ‘gracias’.", null, "2000 / 619"],
@@ -25,7 +25,6 @@ export default function Applications() {
           ["/brand/poster-13.webp", "third", "Learn → Live it", null, "2 / 3"],
           ["/brand/billboard-10.webp", "full", "Learn the words that locals live by.", "center 40%"],
         ]} />
-        <div style={{ height: 76 }} />
       </section>
 
       <Sec id="posters" title="Posters" intro="Each poster leads with one real moment and one line. Yellow, plum and cream do most of the work; photos carry the warmth.">
@@ -46,13 +45,13 @@ export default function Applications() {
       </Sec>
 
       <Sec id="screens" title="App screens" intro="The app as it runs today, from the live app. Cream backgrounds, plum type, one yellow moment per screen, and the bubble tail wherever a photo meets the page.">
-        <div className="bg-grid g3 keep2" style={{ gap: 28 }}>
+        <div className="bg-grid g3 keep2 pres-6" style={{ gap: 28 }}>
           {HERO.map(([f, c]) => <Phone key={f} src={`/brand/screens/${f}.webp`} cap={c} />)}
         </div>
       </Sec>
 
       <Sec id="widgets" title="Widgets & lock screen" intro="The phrase you need next, before you need it. Widgets show the word of the day, today’s lesson, or the countdown and how ready you are.">
-        <div className="bg-grid g3" style={{ alignItems: "start" }}>
+        <div className="bg-grid g3 pres-w" style={{ alignItems: "start" }}>
           <figure className="bg-fig span2"><img src="/brand/widgets.webp" alt="Widgets" loading="lazy" style={{ display: "block", width: "100%", borderRadius: 4, background: "#444" }} /><figcaption className="bg-cap2">Widgets · word, lesson, app, small and large</figcaption></figure>
           <Phone src="/brand/screens/05-onboarding-widget.webp" cap="Lock screen · set up in onboarding" />
         </div>
