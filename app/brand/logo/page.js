@@ -1,5 +1,7 @@
 "use client";
+import { useEffect, useState } from "react";
 import { Page, Sec, Fig, Mark, Lockup } from "../kit";
+import { LogoReveal } from "@/components/Splash";
 
 const center = { display: "grid", placeItems: "center", minHeight: 300, padding: 32 };
 const MISUSE = [
@@ -8,6 +10,13 @@ const MISUSE = [
   ["Don’t rotate it", { transform: "rotate(-18deg)" }],
   ["Don’t add effects", { filter: "drop-shadow(6px 8px 0 #222)" }],
 ];
+
+// The logo reveal from the app's splash, replayed on a loop (live vectors, same code as the app).
+function LogoLoop({ style }) {
+  const [run, setRun] = useState(0);
+  useEffect(() => { const t = setInterval(() => setRun((r) => r + 1), 3600); return () => clearInterval(t); }, []);
+  return <LogoReveal key={run} style={style} />;
+}
 
 function AppIcon({ size, dark }) {
   return (
@@ -65,6 +74,19 @@ export default function Logo() {
             <div style={{ display: "flex", gap: 22, alignItems: "flex-end" }}>{[120, 76, 48].map((s) => <AppIcon key={s} size={s} dark />)}</div>
           </div><figcaption className="bg-cap">sizes · dark mode</figcaption></figure>
           <Fig src="/brand/screens/01-onboarding-welcome.webp" cap="first open — the welcome screen" bg="#f3f4ef" />
+        </div>
+      </Sec>
+
+      <Sec id="motion" title="Logo animation & splash" intro="The mark builds itself: the yellow bubble rises out of a full plum screen, then the plum closes in to the app icon with a tomato echo behind it, and lands on cream. It plays once every time the app opens, then fades into the first screen.">
+        <div className="bg-grid g3">
+          <figure className="bg-fig" style={{ gridColumn: "span 2" }}>
+            <div className="bg-tile" style={{ aspectRatio: "16 / 10", background: "#f3f4ef" }}><LogoLoop style={{ position: "absolute", inset: 0 }} /></div>
+            <figcaption className="bg-cap">logo animation · about 2 seconds, on a loop here</figcaption>
+          </figure>
+          <figure className="bg-fig">
+            <div className="bg-phone-tile" style={{ height: "100%" }}><div className="bg-phone" style={{ width: "min(100%, 230px)", lineHeight: 0 }}><div style={{ aspectRatio: "420 / 912", borderRadius: 36, overflow: "hidden", background: "#f6f4f0" }}><LogoLoop /></div></div></div>
+            <figcaption className="bg-cap">splash screen · first open, before the welcome screen</figcaption>
+          </figure>
         </div>
       </Sec>
 

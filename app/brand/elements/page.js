@@ -1,6 +1,7 @@
 "use client";
 import { Page, Sec, Fig } from "../kit";
 import Icon from "@/components/Icons";
+import { Button, Chip, TextField, Pill, DeckBubble, NavNew } from "@/components/ui";
 
 // The bubble tail, drawn the way it appears in the lesson header curve and the cards.
 const TAIL = "M0 0H120.565C127.783 0 130.675 2.59375 130.675 7.7793V93.333C218.728 24.6238 288.026 0 364.532 0C367.419 0 370.279 0.0278 373.11 0.0977L373.333 0H420V200H0Z";
@@ -54,6 +55,33 @@ export default function Elements() {
             </div>
           ))}
         </div>
+      </Sec>
+
+      <Sec id="components" title="UI components" intro="The pieces every screen is built from — the same components the prototype runs on. Pill buttons, chips and a pill input; bubble-shaped deck cards; a floating glass tab bar.">
+        <div className="bg-grid g3">
+          <figure className="bg-fig"><div className="bg-tile pad" style={{ background: "#f3f4ef", display: "grid", gap: 12, alignContent: "center", minHeight: 300 }}>
+            <Button label="Start learning" w="100%" />
+            <Button label="Practice the scene" kind="accent" w="100%" />
+            <Button label="Not now" kind="light" w="100%" />
+          </div><figcaption className="bg-cap">buttons · primary, accent, quiet</figcaption></figure>
+          <figure className="bg-fig"><div className="bg-tile pad" style={{ background: "#f3f4ef", display: "grid", gap: 16, alignContent: "center", minHeight: 300 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Chip label="Day 13" /><Chip label="Seoul" kind="brand" /><Chip label="Listen" kind="tag" /></div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Pill ko="아이스" en="iced" on /><Pill ko="따뜻한" en="hot" /></div>
+            <TextField w="100%" value="" onChange={() => {}} placeholder="Say it, or type it" />
+          </div><figcaption className="bg-cap">chips, word pills and the input</figcaption></figure>
+          <figure className="bg-fig"><div className="bg-tile pad" style={{ background: "#f3f4ef", display: "grid", placeItems: "center", minHeight: 300 }}>
+            <div style={{ position: "relative", width: 376, height: 164, zoom: .8 }}>
+              <DeckBubble x={0} y={0} color="var(--yellow)" title="coffee order" count="8" />
+              <DeckBubble x={192} y={0} color="var(--plum)" ink="var(--paper)" title="t-money" count="5" />
+            </div>
+          </div><figcaption className="bg-cap">deck cards · the bubble tail as a card</figcaption></figure>
+        </div>
+        <figure className="bg-fig" style={{ marginTop: 8 }}>
+          <div className="bg-tile" style={{ background: "linear-gradient(180deg, #e9e3d6, #d9d0c0)", display: "grid", placeItems: "center", padding: "28px 0" }}>
+            <div style={{ position: "relative", width: 420, height: 118, pointerEvents: "none" }}><NavNew active="Home" /></div>
+          </div>
+          <figcaption className="bg-cap">tab bar · Home, Lessons, Flash cards, Community</figcaption>
+        </figure>
       </Sec>
 
       <Sec id="corners" title="Corners" intro="iOS continuous corners — 100% smoothing — on every card, button and photo. Pills for actions, 20px for cards, 30px+ for big surfaces.">

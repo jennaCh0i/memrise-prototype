@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { PAGES, href, UPDATED } from "./nav";
+import { PAGES, href, UPDATED, BYLINE } from "./nav";
 
 // ---------- logo (built from the Figma components: mark paths + FAIRE Octave wordmark) ----------
 export function Mark({ size = 48, bottom = "#4F002B", top = "#FFC500", style }) {
@@ -137,7 +137,7 @@ export function Page({ title, lede, children, extra }) {
         <CoverArt c={c} />
         <div className="bg-cover-top">
           {c.full ? <Lockup size={30} dark /> : <span />}
-          <span style={{ opacity: .8 }}>{UPDATED}</span>
+          <span style={{ opacity: .8, textAlign: "right" }}>{c.full ? <>{BYLINE}<br /></> : null}{UPDATED}</span>
         </div>
         <h1 className="bg-h1">{page.coverTitle || title}</h1>
       </header>

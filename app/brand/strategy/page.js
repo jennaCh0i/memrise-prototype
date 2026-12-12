@@ -1,5 +1,5 @@
 "use client";
-import { Page, Sec, Fig, Note } from "../kit";
+import { Page, Sec, Fig, Note, Items } from "../kit";
 
 const COMPETITORS = [["Duolingo", "owns play", "#58cc02"], ["Babbel", "owns structure", "#ff6f2c"], ["Rosetta Stone", "owns immersion", "#f2b705"], ["Memrise", "owns real human voices", "var(--plum)"]];
 const GOALS = [
@@ -24,6 +24,14 @@ const SCENARIOS = [
   ["Tell the app your life", "Onboarding asks one open question — what’s happening in your life? AI reads the answer, picks the situations that matter, and builds a plan that counts down to the date you’ll need them.", "/brand/screens/02-onboarding-where.webp"],
   ["Rehearse with a local", "Each situation is a set of short scenes. Watch a local say it, say it back, build the line, then handle the curveball (“드시고 가세요?”).", "/brand/screens/22-scene-listen.webp"],
   ["Take it with you", "Every line you rehearse becomes a pocket card — reviewed in quick sessions and pinned to your lock screen the day you need it.", "/brand/screens/31-review-prompt.webp"],
+  ["Talk to real people", "A live speaking room with a prompt, a timer and a turn order. Learners speak (or type), get a gentle fix, and ask natives what textbooks skip.", "/brand/screens/40-live-room.webp"],
+];
+// How the structure answers the pain points (deck: explain why the IA is built this way).
+const IA_WHY = [
+  ["Home counts down to a real date", "Fixes no structure: the plan is built from the learner’s own reason and ends on the day they need it, so every day has a lesson and an end point. (Scenario 1)"],
+  ["Lessons are situations, cut into short scenes", "Fixes slow pacing: one situation is five scenes you can finish in a few minutes, in the order you’ll meet them in real life. (Scenario 2)"],
+  ["Flash cards are your own lines", "Fixes lost content: every line you rehearse becomes a card in your deck, so your work is never taken away. (Scenario 3)"],
+  ["Community puts people back in the loop", "Fixes inconsistent AI: AI only sets up the plan; real learners and native speakers do the talking and the correcting. (Scenario 4)"],
 ];
 
 export default function Strategy() {
@@ -102,8 +110,8 @@ export default function Strategy() {
         <Note>Persona details are drafted from your notes — swap in your own persona names, ages and quotes if you have them.</Note>
       </Sec>
 
-      <Sec id="scenarios" title="User scenarios" intro="The three moments the rebrand is built around. Each one is playable in the prototype.">
-        <div className="bg-grid g3">
+      <Sec id="scenarios" title="User scenarios" intro="The four moments the rebrand is built around. Each one is playable in the prototype.">
+        <div className="bg-grid g4 keep2">
           {SCENARIOS.map(([t, d, img], i) => (
             <div key={t} className="bg-card" style={{ display: "grid", gap: 14, alignContent: "start" }}>
               <span className="bg-num">{`Scenario ${i + 1}`}</span>
@@ -116,7 +124,9 @@ export default function Strategy() {
       </Sec>
 
       <Sec id="ia" title="IA & user flow" intro="Four tabs, a first-run onboarding, and system surfaces outside the app. The structure follows the learner’s calendar: the situations they’ll face, in the order they’ll face them.">
-        <div className="bg-grid">
+        <h3 className="bg-h3" style={{ marginTop: 40 }}>Why it’s built this way</h3>
+        <Items items={IA_WHY} />
+        <div className="bg-grid" style={{ marginTop: 48 }}>
           <Fig src="/brand/ia-map.webp" cap="IA map — onboarding, plan, pocket, explore, me, and outside the app" />
           <Fig src="/brand/user-flow.webp" cap="User flow — from first open to ready in real life" />
           <Fig src="/brand/lesson-flow.webp" cap="Lesson flow — one scene, Memrise today (A) vs. the rebrand (B), plus the language layer" />

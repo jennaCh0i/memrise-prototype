@@ -11,9 +11,8 @@ const Ctx = createContext({ height: 912 });
 export const usePhone = () => useContext(Ctx);
 
 export default function Phone({ children }) {
-  // The brand-guidelines site (/brand) and the slide deck (/presentation) are normal web pages, not phone screens.
-  const path = usePathname() || "";
-  if (path.startsWith("/brand") || path.startsWith("/presentation")) return children;
+  // The brand-guidelines site (/brand) is a normal web page, not a phone screen.
+  if (usePathname()?.startsWith("/brand")) return children;
   return <PhoneFrame>{children}</PhoneFrame>;
 }
 

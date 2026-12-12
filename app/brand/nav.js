@@ -8,8 +8,8 @@ export const PAGES = [
     anchors: [["rebrand", "Rebrand strategy"], ["mission", "Mission"], ["keywords", "Key words"], ["tagline", "Tagline"], ["voice", "Voice"], ["people", "Who it’s for"], ["scenarios", "User scenarios"], ["ia", "IA & user flow"]],
     keywords: "positioning mission statement keywords attributes tagline more than hello tone voice auntie warm personas scenarios ia information architecture user flow" },
   { slug: "logo", cover: { bg: "#F3F4EF", fg: "#430B27", mark: true }, title: "Logo", group: "Brand identity",
-    anchors: [["mark", "Mark"], ["origin", "Origin"], ["lockups", "Lockups"], ["clear-space", "Clear space"], ["scale", "Scale"], ["app-icon", "App icon"], ["misuse", "Misuse"]],
-    keywords: "logo mark speech bubble wordmark lockup clearspace clear space app icon splash" },
+    anchors: [["mark", "Mark"], ["origin", "Origin"], ["lockups", "Lockups"], ["clear-space", "Clear space"], ["scale", "Scale"], ["app-icon", "App icon"], ["motion", "Logo animation & splash"], ["misuse", "Misuse"]],
+    keywords: "logo mark speech bubble wordmark lockup clearspace clear space app icon splash animation motion" },
   { slug: "color", cover: { bg: "#E1B3E3", fg: "#111111" }, title: "Color", group: "Brand identity",
     anchors: [["palette", "Palette"], ["proportion", "Proportion"], ["pairings", "Pairings"], ["lesson-colors", "Lesson colors"], ["misuse", "Misuse"]],
     keywords: "color colour palette plum yellow tomato lilac periwinkle cream khaki hex rgb contrast pairings" },
@@ -17,8 +17,8 @@ export const PAGES = [
     anchors: [["typefaces", "Typefaces"], ["scale", "Type scale"], ["korean", "Korean & other scripts"], ["numbers", "Numbers"]],
     keywords: "typography type font faire octave dm sans faustina noto sans kr korean scale" },
   { slug: "elements", cover: { bg: "#EC4E32", fg: "#FEFFF8", bubbles: true }, title: "Brand elements", group: "Brand identity",
-    anchors: [["bubble", "The bubble tail"], ["marks", "Hand-drawn marks"], ["photography", "Photography"], ["iconography", "Iconography"], ["corners", "Corners"]],
-    keywords: "brand elements shapes texture speech bubble tail illustration iconography icons photography corners" },
+    anchors: [["bubble", "The bubble tail"], ["marks", "Hand-drawn marks"], ["photography", "Photography"], ["iconography", "Iconography"], ["components", "UI components"], ["corners", "Corners"]],
+    keywords: "brand elements shapes texture speech bubble tail illustration iconography icons photography corners ui components buttons chips tab bar" },
   { slug: "applications", cover: { bg: "#222121", fg: "#FEFFF8", img: "/brand/poster-wall.webp" }, title: "Applications", group: "Applications",
     anchors: [["overview", "Overview"], ["posters", "Posters"], ["billboards", "Billboards"], ["screens", "Hero UI screens"], ["widgets", "Widgets & lock screen"]],
     keywords: "applications posters billboard mockup ui screens hero widgets lock screen" },
@@ -30,4 +30,5 @@ export const PAGES = [
     keywords: "wrap up mission ai acknowledgments resources thank you links figma github" },
 ];
 export const href = (p) => (p.slug ? `/brand/${p.slug}` : "/brand");
-export const UPDATED = "Updated Dec 5, 2026";
+export const UPDATED = "Updated Dec 12, 2026";
+export const BYLINE = "Jenna Choi · Communication Design 5: Visual IxD · Fall 2026";
